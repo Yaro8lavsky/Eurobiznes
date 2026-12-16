@@ -74,3 +74,27 @@
  .ux-layout[data-replaying="true"] .ux-side{display:none}
 }
 @media(prefers-reduced-motion:reduce){.camera-stage{transition:none}.card-arrival{animation:none}}
+
+/* Playtest cleanup: players first, board, one action, no duplicate START. */
+body:has(#app.game-running)>header{display:none}
+#app.game-running{display:flex;flex-direction:column}
+#app.game-running>.ux-players{order:0}
+#app.game-running>.error{order:1}
+#app.game-running>.ux-layout{order:2}
+#app.game-running>.ux-toolbar{order:3;margin-top:12px}
+.roll-actions .primary{flex:1;min-height:48px}
+.live-board-hud:empty{display:none}
+.event-stack .event{padding:8px}
+.event-stack .event-art,.held-card .event-art{width:min(100%,390px);max-width:100%;height:auto;margin:0 auto 10px}
+.held-confirm{padding:8px;background:#e5efce;border-radius:5px;font-weight:650}
+.held-card{padding:12px 0;border-bottom:1px solid var(--line)}
+.held-card:last-child{border-bottom:0}
+@media(max-width:850px){
+ #app.game-running{padding-top:6px}
+ .ux-layout .cards-panel{order:3;width:100%;scroll-margin-top:8px}
+ .ux-layout .decision .roll-actions{display:flex}
+ .ux-layout .decision .roll-actions .primary{width:100%;min-height:48px}
+ .ux-board .board-tools strong{font-size:14px}
+ .ux-layout .decision:has(.roll-actions){padding:8px}
+ .ux-layout .decision .event-stack .event-art,.held-card .event-art{width:100%;max-width:390px}
+}
