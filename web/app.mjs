@@ -77,7 +77,7 @@ app.addEventListener("click",ev=>{
   if(action==="skipReplay"){if(playback)finishReplay();return}
   if(playback)return;
   if(action==="reset"){reset();return}
-  if(action==="resume"){const saved=readSaved();if(!saved)throw Error("Brak poprawnego zapisu.");state=saved.state;deadline=saved.deadline;selected=saved.selected??1;error="";ui={tab:state.phase==="debt"?"assets":"turn",draws:[],zoom:false};render();tick();return}
+  if(action==="resume"){const saved=readSaved();if(!saved)throw Error("Brak poprawnego zapisu.");state=saved.state;deadline=saved.deadline;selected=saved.selected??1;error="";ui={tab:state.phase==="debt"?"assets":"turn",draws:[],zoom:false};render();tick();scrollToPart(".ux-players",false);return}
   if(!state)return;
   if(action==="inspect"){selected=Number(el.dataset.field);error="";ui.tab="field";render();scrollToPart(".selection");return}
   if(action==="tab"){if(["turn","field","assets","cards","log"].includes(el.dataset.tab)){ui.tab=el.dataset.tab;render();scrollToPart(ui.tab==="turn"?".ux-players":ui.tab==="field"?".selection":ui.tab==="assets"?".assets-panel":ui.tab==="cards"?".cards-panel":".log-panel")}return}
@@ -103,7 +103,7 @@ app.addEventListener("submit",ev=>{
    const names=Array.from({length:count},(_,i)=>String(fd.get("name"+i)).trim());
    if(names.some(n=>!n)||new Set(names.map(n=>n.toLocaleLowerCase("pl-PL"))).size!==names.length)throw Error("Wpisz różne, niepuste nazwy graczy.");
    const mode=fd.get("mode"),seed=crypto.getRandomValues(new Uint32Array(1))[0]||1;
-   state=E.start(names,seed,{roundLimit:mode==="short"?20:null,quickStart:fd.has("quickStart")});deadline=mode==="time"?Date.now()+90*60*1000:null;selected=1;partner=null;error="";ui={tab:"turn",draws:[],zoom:false};save();render();return
+   state=E.start(names,seed,{roundLimit:mode==="short"?20:null,quickStart:fd.has("quickStart")});deadline=mode==="time"?Date.now()+90*60*1000:null;selected=1;partner=null;error="";ui={tab:"turn",draws:[],zoom:false};save();render();scrollToPart(".ux-players",false);return
   }
   if(form.dataset.form==="bid"){dispatch({type:"bid",amount:Number(fd.get("amount"))});return}
   if(form.dataset.form==="trade"){const side=k=>({cash:Number(fd.get(k+"Cash")),fields:fd.getAll(k+"Field").map(Number),cards:fd.getAll(k+"Card")});dispatch({type:"offer",to:Number(form.dataset.partner),give:side("give"),take:side("take"),credit:Number(fd.get("credit")||0)})}
