@@ -63,8 +63,13 @@ export function renderBoard(s,selected){
  return `<button class="graphic-field ${owner!=null?"graphic-owned":""} ${selected===f.id?"graphic-selected":""}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;--owner:${COLORS[owner]??"#888"}" data-action="inspect" data-field="${f.id}" title="${esc(f.name)}" aria-label="${esc(f.id+". "+f.name+(owner!=null?", właściciel: "+name(s,owner):"")+(status?", "+status:""))}">${owner!=null?`<span class="graphic-owner" title="${esc(name(s,owner))}">${owner+1}</span>`:""}${status?`<span class="graphic-status">${status}</span>`:""}<span class="graphic-tokens">${tokens}</span></button>`
  }).join("")+'</div>';
 }
+export function visibleDice(s){
+ const turn=s.events.findLast(e=>e.type==="turn"),roll=s.events.findLast(e=>e.type==="roll");
+ return roll&&(!turn||roll.seq>turn.seq)?roll.dice:[0,0];
+}
+export function freshDraws(s,before){return s.events.filter(e=>e.seq>before&&e.type==="draw");}
 function boardHud(s){
- return `<div class="board-hud"><div class="dice" aria-label="Wynik kostek">${s.dice.map(d=>`<span class="die">${d||"?"}</span>`).join("")}</div><div><strong>Runda ${s.round}</strong><div class="muted">${esc(LABELS[s.phase])}</div></div></div>`;
+ return `<div class="board-hud"><div class="dice" aria-label="Wynik kostek">${visibleDice(s).map(d=>`<span class="die">${d||"?"}</span>`).join("")}</div><div><strong>Runda ${s.round}</strong><div class="muted">${esc(LABELS[s.phase])}</div></div></div>`;
 }
 function details(s,id){
  const f=R.field(id),a=s.assets[id];
@@ -94,6 +99,16 @@ function decision(s){
  return `<h2>${esc(LABELS[s.phase])}</h2><p><strong>${id===null?"Wynik końcowy":esc(p.name)}</strong></p><p>${esc(prompt)}</p><div class="actions">${actions}</div>`;
 }
 function describeSide(x){return [x.cash?money(x.cash):"",...x.fields.map(f=>R.field(f).name),...x.cards.map(c=>CARDS[c].title)].filter(Boolean).join(", ")||"nic"}
+function upgradeHint(s,f,id){
+ const a=s.assets[f.id],g=R.groupFields(f.id);
+ if(a.level===5)return "Osiągnięto poziom Premium.";
+ if(!g.every(q=>s.assets[q.id].owner===id))return "Do modernizacji potrzebujesz całej grupy kolorystycznej.";
+ if(g.some(q=>s.assets[q.id].mortgaged))return "Najpierw wykup hipoteki w całej grupie.";
+ if(g.some(q=>s.assets[q.id].level<a.level))return "Najpierw rozbuduj pozostałe stacje do tego poziomu.";
+ if(s.players[id].cash<f.upgrade)return "Brakuje gotówki na modernizację.";
+ if((s.builds??0)>=3)return "Wykorzystano limit modernizacji w tej turze.";
+ return "Brak dostępnych znaczników rozwoju.";
+}
 function assets(s,id){
  if(id===null)return "";
  const p=s.players[id],manage=s.phase==="manage",debt=s.phase==="debt";
@@ -104,7 +119,7 @@ function assets(s,id){
  button("Sprzedaj modernizację","sell",'data-field="'+f.id+'"',!R.upgradeAllowed(s,f.id,id,-1))+
  (a.mortgaged?button("Wykup "+money(R.redemption(f.id)),"redeem",'data-field="'+f.id+'"',!manage||p.cash<R.redemption(f.id)):button("Hipoteka +"+money(f.mortgage),"mortgage",'data-field="'+f.id+'"',!R.mortgageAllowed(s,f.id,id)))+
  (debt&&p.cash<s.pending.amount&&g.some(q=>s.assets[q.id].level===5)&&R.supply(s).modernizations<4?button("Awaryjna likwidacja grupy","liquidateGroup",'data-field="'+f.id+'"',false,"danger"):""):"";
- return `<div class="asset"><strong>${esc(f.name)}</strong> <span class="muted">${a.mortgaged?"HIPOTEKA":a.level===5?"Premium":"Poziom "+a.level}</span><div class="actions">${controls}</div></div>`
+ return `<div class="asset"><strong>${esc(f.name)}</strong> <span class="muted">${a.mortgaged?"HIPOTEKA":a.level===5?"Premium":"Poziom "+a.level}</span><div class="actions">${controls}</div>${manage&&f.type==="station"&&!R.upgradeAllowed(s,f.id,id)?`<p class="muted">${esc(upgradeHint(s,f,id))}</p>`:""}</div>`
  }).join("")+(owned.length?"":"<p>Brak nieruchomości.</p>")+`<p class="muted">Karty zachowane: ${esc(p.held.map(c=>CARDS[c].title).join(", ")||"brak")}</p>`;
 }
 const GROUP_NAMES={brown:"Małopolska",lightblue:"Kujawy",pink:"Poznań",orange:"Dolny Śląsk",red:"Konin",yellow:"Włocławek",green:"Golina i okolice",navy:"Wielkopolska Premium"};
@@ -120,7 +135,7 @@ export function groupProgress(s,id){
 function groupPanel(s,id){
  const groups=groupProgress(s,id);
  if(!groups.length)return '<p class="muted">Kup pierwszą stację, aby śledzić postęp kompletowania grup.</p>';
- return '<details open><summary>Grupy stacji i możliwości negocjacji</summary>'+groups.map(g=>`<div class="asset"><strong>${esc(g.name)} • ${g.owned}/${g.size}</strong><p class="muted">${g.complete?"Komplet aktywny: możliwa równomierna rozbudowa.":g.missing.length===0?"Komplet obciążony hipoteką.":"Brakuje "+g.missing.length+" stacji."}</p>${g.blocked.length?'<p class="muted">Hipoteki: '+esc(g.blocked.join(", "))+'</p>':""}${g.missing.map(f=>'<p class="muted">'+esc(f.name)+' — '+esc(f.owner===null?"wolna, cena "+money(f.price):name(s,f.owner)+(f.tradable?" (można negocjować)":" (grupa zabudowana)"))+'</p>').join("")}${g.complete?'<p class="muted">Nakłady do poziomu 3 na wszystkich stacjach: '+money(g.buildCost)+'</p>':""}</div>`).join("")+'</details>';
+ return '<details><summary>Grupy stacji i możliwości negocjacji</summary>'+groups.map(g=>`<div class="asset"><strong>${esc(g.name)} • ${g.owned}/${g.size}</strong><p class="muted">${g.complete?"Komplet aktywny: możliwa równomierna rozbudowa.":g.missing.length===0?"Komplet obciążony hipoteką.":"Brakuje "+g.missing.length+" stacji."}</p>${g.blocked.length?'<p class="muted">Hipoteki: '+esc(g.blocked.join(", "))+'</p>':""}${g.missing.map(f=>'<p class="muted">'+esc(f.name)+' — '+esc(f.owner===null?"wolna, cena "+money(f.price):name(s,f.owner)+(f.tradable?" (można negocjować)":" (grupa zabudowana)"))+'</p>').join("")}${g.complete?'<p class="muted">Nakłady do poziomu 3 na wszystkich stacjach: '+money(g.buildCost)+'</p>':""}</div>`).join("")+'</details>';
 }
 function tradeForm(s,id,partner){
  if(!["manage","debt"].includes(s.phase))return "";
@@ -130,11 +145,24 @@ function tradeForm(s,id,partner){
  const side=(who,key)=>`<fieldset><legend>${esc(name(s,who))}</legend><label>Gotówka W<input name="${key}Cash" type="number" min="0" max="${s.players[who].cash}" value="0" step="1" required></label>${BOARD.filter(f=>s.assets[f.id]?.owner===who&&R.groupFields(f.id).every(g=>!s.assets[g.id].level)).map(f=>`<label class="check"><input type="checkbox" name="${key}Field" value="${f.id}">${esc(f.name)}${s.assets[f.id].mortgaged?" (hipoteka)":""}</label>`).join("")}${s.players[who].held.map(c=>`<label class="check"><input type="checkbox" name="${key}Card" value="${c}">${esc(CARDS[c].title)}</label>`).join("")}</fieldset>`;
  return `<details class="trade"><summary>Handel z innym graczem</summary><label>Partner<select data-change="partner">${rivals.map(q=>`<option value="${q.id}" ${q.id===partner?"selected":""}>${esc(q.name)}</option>`).join("")}</select></label><form data-form="trade" data-partner="${partner}"><div class="trade-columns">${side(id,"give")}${side(partner,"take")}</div>${s.phase==="debt"&&s.pending.to===partner?`<label>Uzgodniona spłata długu majątkiem (W)<input name="credit" type="number" min="0" max="${s.pending.amount}" value="0" step="1"></label>`:""}<p class="muted">Nabycie obciążonego pola: opłata 10% hipoteki do banku.</p><button class="primary">Złóż ofertę</button></form></details>`;
 }
-export function renderGame(s,selected=1,partner=null,error="",remaining=null){
- const id=actor(s),last=s.events.filter(e=>e.type==="draw").at(-1),ev=last?CARDS[last.card]:null;
- const result=s.phase==="finished"?'<p class="muted">Klasyfikacja końcowa</p>':"";
+function eventNotice(s,draws){
+ if(!draws.length)return "";
+ return '<div class="event-stack" aria-label="Nowe zdarzenia">'+draws.map((last,i)=>{
+ const ev=CARDS[last.card];if(!ev)return "";
+ const until=draws[i+1]?.seq??Infinity;
+ const effects=s.events.filter(e=>e.seq>last.seq&&e.seq<until&&["gain","payment","service","useCard","land"].includes(e.type)).map(e=>eventText(s,e));
+ return `<article class="event ${last.card[0]==="A"?"failure":"control"}"><div class="event-heading"><div><small>${last.card[0]==="A"?"AWARIA":"KONTROLA"} • ${esc(last.card)} • ${esc(name(s,last.id))}</small><h3>${esc(ev.title)}</h3></div>${button("Zamknij","dismissEvent",'data-seq="'+last.seq+'"',false,"small-button")}</div>${effects.length?'<p class="event-effects">'+esc(effects.join(" • "))+'</p>':""}<details class="event-preview"><summary>Pokaż kartę</summary><img class="event-art" src="${ASSET}events/${esc(last.card)}.webp" alt="${esc(ev.title)}"></details></article>`
+ }).join("")+'</div>';
+}
+export function renderGame(s,selected=1,partner=null,error="",remaining=null,ui={}){
+ const id=actor(s),tab=["turn","field","assets","log"].includes(ui.tab)?ui.tab:"turn",draws=Array.isArray(ui.draws)?ui.draws:[];
  const ordered=s.phase==="finished"?[...s.players].sort((a,b)=>Number(a.bankrupt)-Number(b.bankrupt)||R.netWorth(s,b.id)-R.netWorth(s,a.id)):s.players;
- return `<div class="toolbar"><strong>Runda ${s.round} • Tura: ${esc(name(s,s.turn))}</strong><span class="ticker">${remaining===null?"Tryb klasyczny":remaining<=0?"Kończymy rundę":Math.floor(remaining/60)+":"+String(remaining%60).padStart(2,"0")}</span>${button("Zakończ po rundzie","timeEnd","",s.stopAfterRound||s.phase==="finished")}${button("Nowa gra","reset")}</div>${error?`<p class="error" role="alert">${esc(error)}</p>`:""}<div class="layout"><div class="left"><section class="panel board-panel">${renderBoard(s,selected)}${boardHud(s)}<label class="mobile-fields">Podgląd dowolnego pola<select data-change="field">${BOARD.map(f=>`<option value="${f.id}" ${f.id===selected?"selected":""}>${esc(f.id+". "+f.name)}</option>`).join("")}</select></label></section><section class="panel selection">${details(s,selected)}</section></div><div class="right"><section class="panel decision" aria-live="polite">${decision(s)}${ev?`<div class="event ${last.card[0]==="A"?"failure":"control"}"><small>OSTATNIA KARTA • ${esc(last.card)}</small><h3>${esc(ev.title)}</h3><img class="event-art" src="${ASSET}events/${esc(last.card)}.webp" alt="${esc(ev.title)}"><span class="muted">${esc(name(s,last.id))} • szczegóły w dzienniku</span></div>`:""}</section><section class="panel players-panel"><h2>Gracze</h2>${result}<div class="players">${ordered.map(p=>`<div class="player ${p.id===id?"active":""} ${p.bankrupt?"out":""}" style="--player:${COLORS[p.id]}"><div class="player-name">${tokenImage(p)}<strong>${esc(p.name)}</strong></div><div class="money">${money(p.cash)}</div><div class="muted">Netto ${money(R.netWorth(s,p.id))} • ${p.bankrupt?"Bankrut":p.waiting?"Serwis":esc(R.field(p.position).name)}</div></div>`).join("")}</div></section><section class="panel assets-panel">${assets(s,id)}${id===null?"":groupPanel(s,id)+tradeForm(s,id,partner)}</section><section class="panel log-panel"><h2>Dziennik zdarzeń</h2><ol class="log">${s.events.slice(-35).reverse().map(e=>`<li>${esc(eventText(s,e))}</li>`).join("")}</ol></section></div></div>`;
+ const f=R.field(selected);
+ const tabs=[["turn","Tura / plansza"],["field","Pole"],["assets","Majątek i handel"],["log","Dziennik"]];
+ const nav=tabs.map(([key,label])=>`<button type="button" class="ux-tab ${key===tab?"chosen":""}" data-action="tab" data-tab="${key}" aria-pressed="${key===tab}">${label}</button>`).join("");
+ const history=n=>s.events.slice(-n).reverse().map(e=>`<li>${esc(eventText(s,e))}</li>`).join("");
+ const hide=key=>tab===key?"":" hidden";
+ return `<div class="toolbar ux-toolbar"><strong>Runda ${s.round} • Tura: ${esc(name(s,s.turn))}</strong><span class="ticker">${remaining===null?"Tryb klasyczny":remaining<=0?"Kończymy rundę":Math.floor(remaining/60)+":"+String(remaining%60).padStart(2,"0")}</span><details class="game-menu"><summary>Opcje gry</summary><div class="actions">${button("Zakończ po rundzie","timeEnd","",s.stopAfterRound||s.phase==="finished")}${button("Nowa gra","reset")}</div></details></div>${error?`<p class="error" role="alert">${esc(error)}</p>`:""}<section class="panel players-panel ux-players" aria-label="Gracze"><div class="players">${ordered.map(p=>`<div class="player ${p.id===id?"active":""} ${p.bankrupt?"out":""}" style="--player:${COLORS[p.id]}"><div class="player-name">${tokenImage(p)}<strong>${esc(p.name)}</strong></div><div class="money">${money(p.cash)}</div><div class="muted">Netto ${money(R.netWorth(s,p.id))} • ${p.bankrupt?"Bankrut":p.waiting?"Serwis":esc(R.field(p.position).name)}</div></div>`).join("")}</div></section><div class="layout ux-layout" data-tab="${tab}"><section class="panel board-panel ux-board"><div class="board-tools"><strong>Plansza</strong>${button(ui.zoom?"Dopasuj":"Powiększ","zoom","",false,"small-button")}</div><div class="board-scroll ${ui.zoom?"zoomed":""}">${renderBoard(s,selected)}</div>${boardHud(s)}<label class="mobile-fields">Podgląd dowolnego pola<select data-change="field">${BOARD.map(f=>`<option value="${f.id}" ${f.id===selected?"selected":""}>${esc(f.id+". "+f.name)}</option>`).join("")}</select></label></section><div class="ux-side"><section class="panel decision" aria-live="polite">${decision(s)}${s.phase==="debt"?button("Przejdź do majątku","tab",'data-tab="assets"',false,""):""}${eventNotice(s,draws)}</section><nav class="ux-tabs" aria-label="Widoki gry">${nav}</nav><section class="panel turn-panel"${hide("turn")}><h2>Ostatnie ruchy</h2><ol class="log">${history(4)}</ol>${button("Pokaż pełny dziennik","tab",'data-tab="log"')}</section><section class="panel selection"${hide("field")}>${details(s,selected)}</section><section class="panel assets-panel"${hide("assets")}>${assets(s,id)}${id===null?"":groupPanel(s,id)+tradeForm(s,id,partner)}</section><section class="panel log-panel"${hide("log")}><h2>Dziennik zdarzeń</h2><ol class="log">${history(100)}</ol></section></div></div>`;
 }
 export function renderSetup(count=2,error="",saved=false){
  return `<section class="panel setup"><h1>Gra o przetrwanie na stacji</h1><p>Buduj sieć, kompletuj grupy i przeżyj kolejną kontrolę. Gra lokalna: gracze przekazują sobie urządzenie.</p>${error?`<p role="alert" class="error">${esc(error)}</p>`:""}${saved?button("Wznów zapisaną grę","resume","",false,"primary"):""}<form data-form="start"><label>Liczba graczy<select data-change="count">${[2,3,4].map(n=>`<option value="${n}" ${count===n?"selected":""}>${n}</option>`).join("")}</select></label>${Array.from({length:count},(_,i)=>`<label>Gracz ${i+1}<input name="name${i}" value="Gracz ${i+1}" required maxlength="30"></label>`).join("")}<label>Tryb<select name="mode"><option value="classic">Klasyczny (do bankructwa)</option><option value="time">90 minut + dokończenie rundy</option><option value="short">Testowy (20 rund)</option></select></label><label class="check"><span><input type="checkbox" name="quickStart"> Szybki start: 2 losowe nieruchomości kupione po cenie katalogowej przez każdego</span></label><button class="primary">Rozpocznij grę</button></form></section>`;
