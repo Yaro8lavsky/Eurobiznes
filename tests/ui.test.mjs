@@ -138,3 +138,35 @@ function replayTests(E,V){
  return n;
 }
 console.log("PASS",replayTests(E,V),"replay assertions");
+
+function cameraFlowTests(E,V,BOARD){
+ let n=0;const check=(x,m)=>{if(!x)throw Error(m);n++};
+ const s=E.start(["A","B"],11),p=s.players[s.turn];
+ for(const f of BOARD){
+  const c=V.cameraFor(f.id,2.1);check(Math.abs(c.x)<=55.00001&&Math.abs(c.y)<=55.00001,"bounded camera "+f.id);
+  const [x,y,w,h]=V.boardRect(f.id),cx=(x+w/2-50)*c.scale+50+c.x,cy=(y+h/2-50)*c.scale+50+c.y;
+  check(cx>=0&&cx<=100&&cy>=0&&cy<=100,"field center visible "+f.id);
+  p.position=f.id;s.phase="manage";
+  const html=V.renderGame(s,1);
+  if(s.assets[f.id])check(html.includes('class="landing-art" src="./assets/watis/properties/'+String(f.id).padStart(2,"0")+'.webp"'),"card stays visible "+f.id);
+ }
+ p.position=15;s.phase="purchase";s.pending={id:p.id,field:15};
+ let h=V.renderGame(s,15,null,"",null,{focus:15,reveal:true});
+ check(h.indexOf('class="panel board-panel')<h.indexOf('class="panel decision'),"board before card");
+ check(h.includes("camera-active")&&h.includes("--cam-scale:2"),"focused board");
+ check(h.includes("card-arrival"),"arrival transition");
+ check(h.indexOf('class="landing-art"')<h.indexOf('data-action="purchase"'),"original card before purchase");
+ check(h.includes("Cała plansza"),"reset camera");
+ s.phase="roll";s.pending=null;
+ const frame={kind:"rolling",id:p.id,positions:s.players.map(q=>q.position)};
+ h=V.renderGame(s,15,null,"",null,{replaying:true,frame});
+ check(h.includes('data-replaying="true"')&&h.includes("inline-replay-status"),"inline playback");
+ check(h.includes('data-action="skipReplay"')&&!h.includes('class="replay-screen"'),"no modal replay");
+ check(h.includes('class="ux-side" inert'),"decision blocked during playback");
+ check(V.boardFrame(s,frame).includes('data-field="15"'),"inline board frame");
+ const draw={type:"draw",seq:++s.eventSeq,id:p.id,card:"A01"};s.events.push(draw);s.phase="manage";
+ h=V.renderGame(s,15,null,"",null,{draws:[draw]});
+ check(h.indexOf("events/A01.webp")<h.indexOf('data-action="end"'),"event card before decision");
+ return n;
+}
+console.log("PASS",cameraFlowTests(E,V,BOARD),"board-first camera assertions");
