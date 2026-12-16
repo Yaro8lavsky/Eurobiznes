@@ -48,3 +48,29 @@
 @keyframes dice-tumble{from{transform:rotate(-18deg) translateY(-4px)}to{transform:rotate(18deg) translateY(3px)}}@keyframes card-reveal{from{transform:perspective(700px) rotateY(-80deg);opacity:.3}to{transform:perspective(700px) rotateY(0);opacity:1}}
 @media(max-width:850px){.replay-content{grid-template-columns:1fr;gap:8px}.replay-board .graphic-board{width:min(100%,44dvh)}.replay-info{padding:10px}.replay-info h2{font-size:22px}.replay-position{font-size:17px}.replay-card{max-height:37dvh}.replay-info>img:not(.replay-card){width:52px;height:52px}.replay-dice{font-size:72px}}
 @media(prefers-reduced-motion:reduce){.rolling span,.card-reveal{animation:none}}
+
+/* Mobile board-first flow, camera remains within the original board viewport. */
+.camera-stage{width:min(100%,max(400px,calc(100dvh - 255px)));margin:auto;transform:translate(var(--cam-x,0%),var(--cam-y,0%)) scale(var(--cam-scale,1));transform-origin:50% 50%;transition:transform .28s ease-out;will-change:transform}
+.board-scroll .camera-stage .graphic-board{width:100%;max-width:none;margin:0}
+.board-scroll.zoomed .camera-stage{width:max(100%,760px);max-width:none}
+.board-scroll.camera-active{overflow:hidden;isolation:isolate;border-radius:4px}
+.inline-replay-status{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:60px;padding:8px 0}
+.inline-replay-status>div{display:grid;gap:2px}.inline-replay-status small{color:#62695c}.inline-dice{font-size:38px;line-height:1.05;display:flex;gap:5px}.inline-dice span{display:inline-block}
+.ux-layout[data-replaying="true"] .ux-side{visibility:hidden}.ux-layout[data-replaying="true"] .ux-board{display:block}
+.location-panel .landing-art{width:min(100%,520px);max-width:100%;height:auto;margin:10px auto}
+.card-arrival{animation:land-card .28s ease-out both}
+@keyframes land-card{from{transform:translateY(20px);opacity:.2}to{transform:translateY(0);opacity:1}}
+@media(max-width:850px){
+ .ux-layout .ux-board{order:0}.ux-layout .decision{order:1}.ux-layout .ux-tabs{order:2;position:static}
+ .ux-layout:not([data-tab="turn"]) .ux-board{display:block}
+ .ux-layout .selection,.ux-layout .assets-panel,.ux-layout .log-panel{order:3;scroll-margin-top:8px}
+ .ux-board,.decision{scroll-margin-top:8px}.camera-stage{width:100%}.board-scroll.zoomed .camera-stage{width:max(100%,720px)}
+ .ux-players .player{grid-template-columns:minmax(0,1fr) auto;gap:2px 4px;padding:5px}
+ .ux-players .player .muted{display:none}.ux-players .money{font-size:16px}.ux-players .player-name{font-size:12px}.ux-players .player-name img{width:20px;height:20px}
+ .ux-players{padding:5px;margin-bottom:6px}.ux-toolbar{margin-bottom:4px}
+ .ux-board .mobile-fields{display:none}.ux-board .board-tools{margin-bottom:4px}
+ .location-panel{padding:8px;margin-bottom:8px}.location-panel .landing-art{width:100%}
+ .ux-layout .decision .actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}.ux-layout .decision .actions form{grid-column:1/-1}
+ .ux-layout[data-replaying="true"] .ux-side{display:none}
+}
+@media(prefers-reduced-motion:reduce){.camera-stage{transition:none}.card-arrival{animation:none}}
