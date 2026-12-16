@@ -1,0 +1,1028 @@
+{
+  "version": "MASTER-2.0",
+  "board": {
+    "path": "assets/watis/board.webp",
+    "width": 2048,
+    "height": 2048,
+    "bytes": 906744,
+    "sha256": "99cb5fcb95a0b8c8a873461a0f6b2f19e9ba4a43d28649cda8b996e5a2aebf2d",
+    "source": "c4dea7bc-94c9-40b9-a6f9-b0e07cd1245e.webp",
+    "source_sha256": "1650c01aa1b3bf432388abe7a086d57037e2fd5abb3442edce99e266ae2ff701",
+    "crop": null
+  },
+  "properties": {
+    "2": {
+      "path": "assets/watis/properties/02.webp",
+      "width": 682,
+      "height": 571,
+      "bytes": 89552,
+      "sha256": "ab0ca991ba2f11ff4c0d5aa7c9532bd0f18f0acf8f97ecc523e60c4b0848b4db",
+      "source": "Gemini_Generated_Image_4946412b30b21ade.webp",
+      "source_sha256": "97d8f4eb9bcad5e8c227f618956d7ad2630b677a3726385ef5bd067f0339ac4b",
+      "crop": [
+        75,
+        208,
+        682,
+        571
+      ]
+    },
+    "4": {
+      "path": "assets/watis/properties/04.webp",
+      "width": 682,
+      "height": 571,
+      "bytes": 90362,
+      "sha256": "dced445c0e2fe84d0a260024eaed7c9254aecc57469e9bbd2407ad3b2b48e86e",
+      "source": "Gemini_Generated_Image_4946412b30b21ade.webp",
+      "source_sha256": "97d8f4eb9bcad5e8c227f618956d7ad2630b677a3726385ef5bd067f0339ac4b",
+      "crop": [
+        779,
+        208,
+        682,
+        571
+      ]
+    },
+    "7": {
+      "path": "assets/watis/properties/07.webp",
+      "width": 682,
+      "height": 570,
+      "bytes": 94454,
+      "sha256": "104195576833b0795ca8ba6d1e3254baac0ea0093ce70e5e85d3b9a025392834",
+      "source": "Gemini_Generated_Image_4946412b30b21ade.webp",
+      "source_sha256": "97d8f4eb9bcad5e8c227f618956d7ad2630b677a3726385ef5bd067f0339ac4b",
+      "crop": [
+        75,
+        793,
+        682,
+        570
+      ]
+    },
+    "9": {
+      "path": "assets/watis/properties/09.webp",
+      "width": 682,
+      "height": 570,
+      "bytes": 97208,
+      "sha256": "47c3348433a197aa4f7b5c01ea23c1ea87904df4b49f5e1c6815b5a45a03a00d",
+      "source": "Gemini_Generated_Image_4946412b30b21ade.webp",
+      "source_sha256": "97d8f4eb9bcad5e8c227f618956d7ad2630b677a3726385ef5bd067f0339ac4b",
+      "crop": [
+        779,
+        793,
+        682,
+        570
+      ]
+    },
+    "10": {
+      "path": "assets/watis/properties/10.webp",
+      "width": 682,
+      "height": 559,
+      "bytes": 97716,
+      "sha256": "216d1995c8ddb3a31c95517064060df1b961235fe2628641432975a580d9a269",
+      "source": "Gemini_Generated_Image_4946412b30b21ade.webp",
+      "source_sha256": "97d8f4eb9bcad5e8c227f618956d7ad2630b677a3726385ef5bd067f0339ac4b",
+      "crop": [
+        75,
+        1377,
+        682,
+        559
+      ]
+    },
+    "12": {
+      "path": "assets/watis/properties/12.webp",
+      "width": 682,
+      "height": 559,
+      "bytes": 99156,
+      "sha256": "77d964a117fdfbd779859f221babc1a5478563cd18ba2683e9e68029731170fa",
+      "source": "Gemini_Generated_Image_4946412b30b21ade.webp",
+      "source_sha256": "97d8f4eb9bcad5e8c227f618956d7ad2630b677a3726385ef5bd067f0339ac4b",
+      "crop": [
+        779,
+        1377,
+        682,
+        559
+      ]
+    },
+    "14": {
+      "path": "assets/watis/properties/14.webp",
+      "width": 682,
+      "height": 571,
+      "bytes": 92380,
+      "sha256": "dad9f2652c787f723d45661a4c5777c14dc0971b878b6ed24ae0ba78e5e527c7",
+      "source": "Gemini_Generated_Image_a04fe6b595775b4a.webp",
+      "source_sha256": "6b7ac32b4a65254207b492837df280857201d4122113d4f30d691edd12a1e6a1",
+      "crop": [
+        75,
+        208,
+        682,
+        571
+      ]
+    },
+    "15": {
+      "path": "assets/watis/properties/15.webp",
+      "width": 682,
+      "height": 571,
+      "bytes": 87904,
+      "sha256": "2a7bc71b715c2f409746232d0f3ad7bc09377c1ed32aac0e4bc44e8e84e72de5",
+      "source": "Gemini_Generated_Image_a04fe6b595775b4a.webp",
+      "source_sha256": "6b7ac32b4a65254207b492837df280857201d4122113d4f30d691edd12a1e6a1",
+      "crop": [
+        779,
+        208,
+        682,
+        571
+      ]
+    },
+    "17": {
+      "path": "assets/watis/properties/17.webp",
+      "width": 682,
+      "height": 570,
+      "bytes": 85670,
+      "sha256": "d6421ccd4fb750d7edd7d0426738d0d76873fae868405e30e9712c46c99aa7a0",
+      "source": "Gemini_Generated_Image_a04fe6b595775b4a.webp",
+      "source_sha256": "6b7ac32b4a65254207b492837df280857201d4122113d4f30d691edd12a1e6a1",
+      "crop": [
+        75,
+        793,
+        682,
+        570
+      ]
+    },
+    "19": {
+      "path": "assets/watis/properties/19.webp",
+      "width": 682,
+      "height": 570,
+      "bytes": 90204,
+      "sha256": "40132a057af805e1f71c4402fe096a88e132c435e9efbcb675b7dd6555406dd3",
+      "source": "Gemini_Generated_Image_a04fe6b595775b4a.webp",
+      "source_sha256": "6b7ac32b4a65254207b492837df280857201d4122113d4f30d691edd12a1e6a1",
+      "crop": [
+        779,
+        793,
+        682,
+        570
+      ]
+    },
+    "20": {
+      "path": "assets/watis/properties/20.webp",
+      "width": 682,
+      "height": 559,
+      "bytes": 94618,
+      "sha256": "f5d42240dc2c3c27ebe95d72481df7f9e71b592766443330c8405e0fe87303f8",
+      "source": "Gemini_Generated_Image_a04fe6b595775b4a.webp",
+      "source_sha256": "6b7ac32b4a65254207b492837df280857201d4122113d4f30d691edd12a1e6a1",
+      "crop": [
+        75,
+        1377,
+        682,
+        559
+      ]
+    },
+    "22": {
+      "path": "assets/watis/properties/22.webp",
+      "width": 682,
+      "height": 559,
+      "bytes": 91988,
+      "sha256": "62a7f3f1e712094c4c74835e15dc0c5ef8769f2293bb7858c1a91f23ee4a02be",
+      "source": "Gemini_Generated_Image_a04fe6b595775b4a.webp",
+      "source_sha256": "6b7ac32b4a65254207b492837df280857201d4122113d4f30d691edd12a1e6a1",
+      "crop": [
+        779,
+        1377,
+        682,
+        559
+      ]
+    },
+    "24": {
+      "path": "assets/watis/properties/24.webp",
+      "width": 682,
+      "height": 571,
+      "bytes": 87492,
+      "sha256": "c19026f86ec1a3b5ca13724fa24804b758ff64b4a64ed3294402b5ea93c945de",
+      "source": "Gemini_Generated_Image_0b37ac8b840154cb.webp",
+      "source_sha256": "945ca48bf74f4c0e62e90a0c316e073a573ef74f9ed0b6e4332c15160f19e3bf",
+      "crop": [
+        75,
+        208,
+        682,
+        571
+      ]
+    },
+    "25": {
+      "path": "assets/watis/properties/25.webp",
+      "width": 682,
+      "height": 571,
+      "bytes": 86392,
+      "sha256": "759ad2869129d2894d4878f7212d8a4f0bdde41d51f4e8879ad3327804256466",
+      "source": "Gemini_Generated_Image_0b37ac8b840154cb.webp",
+      "source_sha256": "945ca48bf74f4c0e62e90a0c316e073a573ef74f9ed0b6e4332c15160f19e3bf",
+      "crop": [
+        779,
+        208,
+        682,
+        571
+      ]
+    },
+    "27": {
+      "path": "assets/watis/properties/27.webp",
+      "width": 682,
+      "height": 570,
+      "bytes": 95224,
+      "sha256": "40cceb15798119fd684c5a6051fb25c5052f51f8fe5f617e80df880ffd04dfe1",
+      "source": "Gemini_Generated_Image_0b37ac8b840154cb.webp",
+      "source_sha256": "945ca48bf74f4c0e62e90a0c316e073a573ef74f9ed0b6e4332c15160f19e3bf",
+      "crop": [
+        75,
+        793,
+        682,
+        570
+      ]
+    },
+    "28": {
+      "path": "assets/watis/properties/28.webp",
+      "width": 682,
+      "height": 570,
+      "bytes": 98598,
+      "sha256": "576dd0e8754a193e3b016a31d6777f4e4e98d4165bad8e9c4589469f6b8eece6",
+      "source": "Gemini_Generated_Image_0b37ac8b840154cb.webp",
+      "source_sha256": "945ca48bf74f4c0e62e90a0c316e073a573ef74f9ed0b6e4332c15160f19e3bf",
+      "crop": [
+        779,
+        793,
+        682,
+        570
+      ]
+    },
+    "30": {
+      "path": "assets/watis/properties/30.webp",
+      "width": 682,
+      "height": 559,
+      "bytes": 98812,
+      "sha256": "a3e6ba630267ff446559c02634c7c686c347d6454715d986d4550e2c11be3107",
+      "source": "Gemini_Generated_Image_0b37ac8b840154cb.webp",
+      "source_sha256": "945ca48bf74f4c0e62e90a0c316e073a573ef74f9ed0b6e4332c15160f19e3bf",
+      "crop": [
+        75,
+        1377,
+        682,
+        559
+      ]
+    },
+    "32": {
+      "path": "assets/watis/properties/32.webp",
+      "width": 682,
+      "height": 559,
+      "bytes": 89686,
+      "sha256": "8e1a5b3959388966cd0f44bee5e324f2a1894ec273d25692f1446008af7ad8d7",
+      "source": "Gemini_Generated_Image_0b37ac8b840154cb.webp",
+      "source_sha256": "945ca48bf74f4c0e62e90a0c316e073a573ef74f9ed0b6e4332c15160f19e3bf",
+      "crop": [
+        779,
+        1377,
+        682,
+        559
+      ]
+    },
+    "33": {
+      "path": "assets/watis/properties/33.webp",
+      "width": 682,
+      "height": 571,
+      "bytes": 87184,
+      "sha256": "184a353e0cc21403a36ce598a1b8f5c0930b87e63936ee392f7144dcbf3b135b",
+      "source": "Gemini_Generated_Image_61c9efe951b937a7.webp",
+      "source_sha256": "eeb412b2f83acfdfee14866a3eb84f4717af37e970e00f2a18da14c206c0e922",
+      "crop": [
+        75,
+        208,
+        682,
+        571
+      ]
+    },
+    "35": {
+      "path": "assets/watis/properties/35.webp",
+      "width": 682,
+      "height": 571,
+      "bytes": 78176,
+      "sha256": "2d2a1fb56173352c178bc9c717a7754f517bf3b64f978054f43382790de6ae42",
+      "source": "Gemini_Generated_Image_61c9efe951b937a7.webp",
+      "source_sha256": "eeb412b2f83acfdfee14866a3eb84f4717af37e970e00f2a18da14c206c0e922",
+      "crop": [
+        779,
+        208,
+        682,
+        571
+      ]
+    },
+    "38": {
+      "path": "assets/watis/properties/38.webp",
+      "width": 682,
+      "height": 570,
+      "bytes": 87752,
+      "sha256": "d5d91bc46896e574444bd15d4958b7ba3056236729f6020dc78a01c42e104bca",
+      "source": "Gemini_Generated_Image_61c9efe951b937a7.webp",
+      "source_sha256": "eeb412b2f83acfdfee14866a3eb84f4717af37e970e00f2a18da14c206c0e922",
+      "crop": [
+        75,
+        793,
+        682,
+        570
+      ]
+    },
+    "40": {
+      "path": "assets/watis/properties/40.webp",
+      "width": 682,
+      "height": 570,
+      "bytes": 97468,
+      "sha256": "008a54ec8efcd3813099f9ce8315445e19df4ccbd8bdbf55fad995e8a2ae0221",
+      "source": "Gemini_Generated_Image_61c9efe951b937a7.webp",
+      "source_sha256": "eeb412b2f83acfdfee14866a3eb84f4717af37e970e00f2a18da14c206c0e922",
+      "crop": [
+        779,
+        793,
+        682,
+        570
+      ]
+    },
+    "6": {
+      "path": "assets/watis/properties/06.webp",
+      "width": 682,
+      "height": 571,
+      "bytes": 85832,
+      "sha256": "4412d9211800840e13ab5a86766058bd87d81b733c5b548202c8077294020f14",
+      "source": "Gemini_Generated_Image_d8f475ed94e7d5f2.webp",
+      "source_sha256": "4fc60f39ce3b0407f39e7f3efe1f2c625f1a9269a1a8f9fdd83b8aa6eefb6695",
+      "crop": [
+        75,
+        208,
+        682,
+        571
+      ]
+    },
+    "16": {
+      "path": "assets/watis/properties/16.webp",
+      "width": 682,
+      "height": 571,
+      "bytes": 101460,
+      "sha256": "1f9a46e84984eb8c0724f2308c6b7800a250cf8d8ba73a092fc2ac30db58ca84",
+      "source": "Gemini_Generated_Image_d8f475ed94e7d5f2.webp",
+      "source_sha256": "4fc60f39ce3b0407f39e7f3efe1f2c625f1a9269a1a8f9fdd83b8aa6eefb6695",
+      "crop": [
+        779,
+        208,
+        682,
+        571
+      ]
+    },
+    "26": {
+      "path": "assets/watis/properties/26.webp",
+      "width": 682,
+      "height": 570,
+      "bytes": 99528,
+      "sha256": "e3693557eaca8ea2fa96b6462d1690376f03e591eb707900fef32e86ba4fc3b5",
+      "source": "Gemini_Generated_Image_d8f475ed94e7d5f2.webp",
+      "source_sha256": "4fc60f39ce3b0407f39e7f3efe1f2c625f1a9269a1a8f9fdd83b8aa6eefb6695",
+      "crop": [
+        75,
+        793,
+        682,
+        570
+      ]
+    },
+    "36": {
+      "path": "assets/watis/properties/36.webp",
+      "width": 682,
+      "height": 570,
+      "bytes": 91240,
+      "sha256": "1a5c8b8c3ae13efc5b2f0fe6bf7b870cf52359be952fefa1b1f02de691c4af6d",
+      "source": "Gemini_Generated_Image_d8f475ed94e7d5f2.webp",
+      "source_sha256": "4fc60f39ce3b0407f39e7f3efe1f2c625f1a9269a1a8f9fdd83b8aa6eefb6695",
+      "crop": [
+        779,
+        793,
+        682,
+        570
+      ]
+    },
+    "13": {
+      "path": "assets/watis/properties/13.webp",
+      "width": 682,
+      "height": 559,
+      "bytes": 87774,
+      "sha256": "0ab0e8b79dd455aa40e4816b909ad2d7b30749d22a12f68b22af37b2c6c6bd31",
+      "source": "Gemini_Generated_Image_d8f475ed94e7d5f2.webp",
+      "source_sha256": "4fc60f39ce3b0407f39e7f3efe1f2c625f1a9269a1a8f9fdd83b8aa6eefb6695",
+      "crop": [
+        75,
+        1377,
+        682,
+        559
+      ]
+    },
+    "29": {
+      "path": "assets/watis/properties/29.webp",
+      "width": 682,
+      "height": 559,
+      "bytes": 97770,
+      "sha256": "90fb33274b2e8fc245bfe26dc852a04b81a5a9c1bb54d57d8aa9b19e04941f28",
+      "source": "Gemini_Generated_Image_d8f475ed94e7d5f2.webp",
+      "source_sha256": "4fc60f39ce3b0407f39e7f3efe1f2c625f1a9269a1a8f9fdd83b8aa6eefb6695",
+      "crop": [
+        779,
+        1377,
+        682,
+        559
+      ]
+    }
+  },
+  "events": {
+    "A01": {
+      "path": "assets/watis/events/A01.webp",
+      "width": 464,
+      "height": 654,
+      "bytes": 75344,
+      "sha256": "e559e652c5a7d08fa4acc77443f386553a95d3f495daec447b522a504995872d",
+      "source": "4a742974-f26f-411e-90f2-82857161ac84.webp",
+      "source_sha256": "2d0e77835e3ad9dd5545ae3053f29ecaec3a79fab7bd0f7897a7fe8ea62f636f",
+      "crop": [
+        60,
+        172,
+        464,
+        654
+      ]
+    },
+    "A02": {
+      "path": "assets/watis/events/A02.webp",
+      "width": 469,
+      "height": 654,
+      "bytes": 82982,
+      "sha256": "2678eff130f866abdf01a24f2e5ae323c5b639ecd8c8ec9050a778812c17f060",
+      "source": "4a742974-f26f-411e-90f2-82857161ac84.webp",
+      "source_sha256": "2d0e77835e3ad9dd5545ae3053f29ecaec3a79fab7bd0f7897a7fe8ea62f636f",
+      "crop": [
+        541,
+        172,
+        469,
+        654
+      ]
+    },
+    "A03": {
+      "path": "assets/watis/events/A03.webp",
+      "width": 463,
+      "height": 654,
+      "bytes": 80586,
+      "sha256": "4312f37474e848ad647fdfc2d0a365e2f9faa95071176ceb42dc7ccab06fe616",
+      "source": "4a742974-f26f-411e-90f2-82857161ac84.webp",
+      "source_sha256": "2d0e77835e3ad9dd5545ae3053f29ecaec3a79fab7bd0f7897a7fe8ea62f636f",
+      "crop": [
+        1028,
+        172,
+        463,
+        654
+      ]
+    },
+    "A04": {
+      "path": "assets/watis/events/A04.webp",
+      "width": 474,
+      "height": 654,
+      "bytes": 79426,
+      "sha256": "6ad04be11fd201a3232d00378ab9f7e992688e0f871a6e754c493b3cc149c137",
+      "source": "4a742974-f26f-411e-90f2-82857161ac84.webp",
+      "source_sha256": "2d0e77835e3ad9dd5545ae3053f29ecaec3a79fab7bd0f7897a7fe8ea62f636f",
+      "crop": [
+        1509,
+        172,
+        474,
+        654
+      ]
+    },
+    "A05": {
+      "path": "assets/watis/events/A05.webp",
+      "width": 464,
+      "height": 657,
+      "bytes": 83872,
+      "sha256": "621a30aa282c83a65e970e46c283705965e2915c6b0445297bb9cdb4e932a0f4",
+      "source": "4a742974-f26f-411e-90f2-82857161ac84.webp",
+      "source_sha256": "2d0e77835e3ad9dd5545ae3053f29ecaec3a79fab7bd0f7897a7fe8ea62f636f",
+      "crop": [
+        60,
+        843,
+        464,
+        657
+      ]
+    },
+    "A06": {
+      "path": "assets/watis/events/A06.webp",
+      "width": 469,
+      "height": 657,
+      "bytes": 90498,
+      "sha256": "5fdbb942de6e1ebc4bf6e9bf0912ba661d50bed98da7272dfefb32dd02ab01f1",
+      "source": "4a742974-f26f-411e-90f2-82857161ac84.webp",
+      "source_sha256": "2d0e77835e3ad9dd5545ae3053f29ecaec3a79fab7bd0f7897a7fe8ea62f636f",
+      "crop": [
+        541,
+        843,
+        469,
+        657
+      ]
+    },
+    "A07": {
+      "path": "assets/watis/events/A07.webp",
+      "width": 463,
+      "height": 657,
+      "bytes": 95866,
+      "sha256": "3dedfab1d6c3ae65fcb59c15567591cd208a3e8bdeb1c6fb696dcc9cb2fac6c5",
+      "source": "4a742974-f26f-411e-90f2-82857161ac84.webp",
+      "source_sha256": "2d0e77835e3ad9dd5545ae3053f29ecaec3a79fab7bd0f7897a7fe8ea62f636f",
+      "crop": [
+        1028,
+        843,
+        463,
+        657
+      ]
+    },
+    "A08": {
+      "path": "assets/watis/events/A08.webp",
+      "width": 474,
+      "height": 657,
+      "bytes": 86272,
+      "sha256": "4bab5bf1d7218eeb472bd5e6a0d8e5cb8bcec4215e4d2a4a6d418205e6d05461",
+      "source": "4a742974-f26f-411e-90f2-82857161ac84.webp",
+      "source_sha256": "2d0e77835e3ad9dd5545ae3053f29ecaec3a79fab7bd0f7897a7fe8ea62f636f",
+      "crop": [
+        1509,
+        843,
+        474,
+        657
+      ]
+    },
+    "A09": {
+      "path": "assets/watis/events/A09.webp",
+      "width": 464,
+      "height": 654,
+      "bytes": 77770,
+      "sha256": "9e20e99ab7ece1abfdbfd2afa9b070500330e043e3d4954d1ee0fa8b009eba5c",
+      "source": "Gemini_Generated_Image_8cc9939a69582dc0.webp",
+      "source_sha256": "053008efbf35843213b2bb4fbacc53528357e95c7f2b075427287f95d0e10fd9",
+      "crop": [
+        60,
+        172,
+        464,
+        654
+      ]
+    },
+    "A10": {
+      "path": "assets/watis/events/A10.webp",
+      "width": 469,
+      "height": 654,
+      "bytes": 83002,
+      "sha256": "0a2bccdbbd3bbcb9943f4eb2b6f765ed25e9b2b60032c17b4ae8119df69f0377",
+      "source": "Gemini_Generated_Image_8cc9939a69582dc0.webp",
+      "source_sha256": "053008efbf35843213b2bb4fbacc53528357e95c7f2b075427287f95d0e10fd9",
+      "crop": [
+        541,
+        172,
+        469,
+        654
+      ]
+    },
+    "A11": {
+      "path": "assets/watis/events/A11.webp",
+      "width": 463,
+      "height": 654,
+      "bytes": 82978,
+      "sha256": "45095c554e1ad77e3f73b3b25c31d938b1b9ba3ea4643e31ba2da9f1acb0b54c",
+      "source": "Gemini_Generated_Image_8cc9939a69582dc0.webp",
+      "source_sha256": "053008efbf35843213b2bb4fbacc53528357e95c7f2b075427287f95d0e10fd9",
+      "crop": [
+        1028,
+        172,
+        463,
+        654
+      ]
+    },
+    "A12": {
+      "path": "assets/watis/events/A12.webp",
+      "width": 474,
+      "height": 654,
+      "bytes": 77846,
+      "sha256": "13daee5e1c3db1a10645d859f1ee2c70157b3db97cfe9f3b0124f548ac77e0d6",
+      "source": "Gemini_Generated_Image_8cc9939a69582dc0.webp",
+      "source_sha256": "053008efbf35843213b2bb4fbacc53528357e95c7f2b075427287f95d0e10fd9",
+      "crop": [
+        1509,
+        172,
+        474,
+        654
+      ]
+    },
+    "A13": {
+      "path": "assets/watis/events/A13.webp",
+      "width": 464,
+      "height": 657,
+      "bytes": 87668,
+      "sha256": "dedfe28c55f5c7240d636db64261ab697cbdab22e189450a4c63281a86c638c7",
+      "source": "Gemini_Generated_Image_8cc9939a69582dc0.webp",
+      "source_sha256": "053008efbf35843213b2bb4fbacc53528357e95c7f2b075427287f95d0e10fd9",
+      "crop": [
+        60,
+        843,
+        464,
+        657
+      ]
+    },
+    "A14": {
+      "path": "assets/watis/events/A14.webp",
+      "width": 469,
+      "height": 657,
+      "bytes": 84950,
+      "sha256": "ead1ad8ef3b10e531482c5a114ce9f9484658d16d7bd1dd65243cc7fefa8a0dd",
+      "source": "Gemini_Generated_Image_8cc9939a69582dc0.webp",
+      "source_sha256": "053008efbf35843213b2bb4fbacc53528357e95c7f2b075427287f95d0e10fd9",
+      "crop": [
+        541,
+        843,
+        469,
+        657
+      ]
+    },
+    "A15": {
+      "path": "assets/watis/events/A15.webp",
+      "width": 463,
+      "height": 657,
+      "bytes": 77718,
+      "sha256": "b97a4c960c7f177bef65afdf5945e15f06549e87afed97d07bc6153b1a20f934",
+      "source": "Gemini_Generated_Image_8cc9939a69582dc0.webp",
+      "source_sha256": "053008efbf35843213b2bb4fbacc53528357e95c7f2b075427287f95d0e10fd9",
+      "crop": [
+        1028,
+        843,
+        463,
+        657
+      ]
+    },
+    "A16": {
+      "path": "assets/watis/events/A16.webp",
+      "width": 474,
+      "height": 657,
+      "bytes": 89298,
+      "sha256": "5860fce681dfd372c101ffe89b6fb16175ab805bc0bfe09a2999e72aaa2d8715",
+      "source": "Gemini_Generated_Image_8cc9939a69582dc0.webp",
+      "source_sha256": "053008efbf35843213b2bb4fbacc53528357e95c7f2b075427287f95d0e10fd9",
+      "crop": [
+        1509,
+        843,
+        474,
+        657
+      ]
+    },
+    "K01": {
+      "path": "assets/watis/events/K01.webp",
+      "width": 462,
+      "height": 660,
+      "bytes": 72210,
+      "sha256": "4dd927b6422b9ff0a71554264bcc11097d512a2d7de16d5193f1cc2ff22d1ba4",
+      "source": "Gemini_Generated_Image_1743302cb521d8e8.webp",
+      "source_sha256": "add074421cefe226a08711f43bb0ed46744b80a19dee54d1c99741c6ad6d06f3",
+      "crop": [
+        43,
+        160,
+        462,
+        660
+      ]
+    },
+    "K02": {
+      "path": "assets/watis/events/K02.webp",
+      "width": 488,
+      "height": 660,
+      "bytes": 71538,
+      "sha256": "1310ee4c835b65955ec3e55e9e49951bb9dadbab856d81010bd3e822009b4aa8",
+      "source": "Gemini_Generated_Image_1743302cb521d8e8.webp",
+      "source_sha256": "add074421cefe226a08711f43bb0ed46744b80a19dee54d1c99741c6ad6d06f3",
+      "crop": [
+        522,
+        160,
+        488,
+        660
+      ]
+    },
+    "K03": {
+      "path": "assets/watis/events/K03.webp",
+      "width": 489,
+      "height": 660,
+      "bytes": 69514,
+      "sha256": "d925f8b4216f0065fe0e1c784d50de131eab9fdf6beb765ff00282b25c637e4f",
+      "source": "Gemini_Generated_Image_1743302cb521d8e8.webp",
+      "source_sha256": "add074421cefe226a08711f43bb0ed46744b80a19dee54d1c99741c6ad6d06f3",
+      "crop": [
+        1027,
+        160,
+        489,
+        660
+      ]
+    },
+    "K04": {
+      "path": "assets/watis/events/K04.webp",
+      "width": 469,
+      "height": 660,
+      "bytes": 67686,
+      "sha256": "01b0c293ff656ec5393fde7e70e2c826b70ec564188e43520fe6d5af4f9f8e11",
+      "source": "Gemini_Generated_Image_1743302cb521d8e8.webp",
+      "source_sha256": "add074421cefe226a08711f43bb0ed46744b80a19dee54d1c99741c6ad6d06f3",
+      "crop": [
+        1532,
+        160,
+        469,
+        660
+      ]
+    },
+    "K05": {
+      "path": "assets/watis/events/K05.webp",
+      "width": 462,
+      "height": 649,
+      "bytes": 79780,
+      "sha256": "2101a8a9439886754c9f3c4936adcd632f19d7b5a6f763f0835a2a1231d539d5",
+      "source": "Gemini_Generated_Image_1743302cb521d8e8.webp",
+      "source_sha256": "add074421cefe226a08711f43bb0ed46744b80a19dee54d1c99741c6ad6d06f3",
+      "crop": [
+        43,
+        825,
+        462,
+        649
+      ]
+    },
+    "K06": {
+      "path": "assets/watis/events/K06.webp",
+      "width": 488,
+      "height": 649,
+      "bytes": 83090,
+      "sha256": "a3b7338d17ddd80f418608203eca3690eefbf21af19fe699f7f2fab7e5a195ce",
+      "source": "Gemini_Generated_Image_1743302cb521d8e8.webp",
+      "source_sha256": "add074421cefe226a08711f43bb0ed46744b80a19dee54d1c99741c6ad6d06f3",
+      "crop": [
+        522,
+        825,
+        488,
+        649
+      ]
+    },
+    "K07": {
+      "path": "assets/watis/events/K07.webp",
+      "width": 489,
+      "height": 649,
+      "bytes": 83170,
+      "sha256": "9cf4f2eb7dd3244aaf22ed95363dc7f8959ecfb48a157e3bcde9c91116dacc89",
+      "source": "Gemini_Generated_Image_1743302cb521d8e8.webp",
+      "source_sha256": "add074421cefe226a08711f43bb0ed46744b80a19dee54d1c99741c6ad6d06f3",
+      "crop": [
+        1027,
+        825,
+        489,
+        649
+      ]
+    },
+    "K08": {
+      "path": "assets/watis/events/K08.webp",
+      "width": 469,
+      "height": 649,
+      "bytes": 80192,
+      "sha256": "0192c525d466c2f6d7eb95274910480a04293b18a21107dbbd1cd8c0a5d4458a",
+      "source": "Gemini_Generated_Image_1743302cb521d8e8.webp",
+      "source_sha256": "add074421cefe226a08711f43bb0ed46744b80a19dee54d1c99741c6ad6d06f3",
+      "crop": [
+        1532,
+        825,
+        469,
+        649
+      ]
+    },
+    "K09": {
+      "path": "assets/watis/events/K09.webp",
+      "width": 462,
+      "height": 660,
+      "bytes": 82200,
+      "sha256": "8ce5e6cac7e6fb9d99198b460064a7d45db0b9782fd728526ed21798554ba19b",
+      "source": "Gemini_Generated_Image_94bdf09ede04cc60.webp",
+      "source_sha256": "89085b61ab31797585fdd40afc780ebb7308882deb4d68c8625b6e1a4354dcfa",
+      "crop": [
+        43,
+        160,
+        462,
+        660
+      ]
+    },
+    "K10": {
+      "path": "assets/watis/events/K10.webp",
+      "width": 488,
+      "height": 660,
+      "bytes": 78384,
+      "sha256": "b54e0867158ce561da09901fad3030bca7e4fa17bb49cbfbff82675a79ef2579",
+      "source": "Gemini_Generated_Image_94bdf09ede04cc60.webp",
+      "source_sha256": "89085b61ab31797585fdd40afc780ebb7308882deb4d68c8625b6e1a4354dcfa",
+      "crop": [
+        522,
+        160,
+        488,
+        660
+      ]
+    },
+    "K11": {
+      "path": "assets/watis/events/K11.webp",
+      "width": 489,
+      "height": 660,
+      "bytes": 90760,
+      "sha256": "1af8a079832115105d72927ed01eb9d73c130ddb0303acb3c63894be7c7c2112",
+      "source": "Gemini_Generated_Image_94bdf09ede04cc60.webp",
+      "source_sha256": "89085b61ab31797585fdd40afc780ebb7308882deb4d68c8625b6e1a4354dcfa",
+      "crop": [
+        1027,
+        160,
+        489,
+        660
+      ]
+    },
+    "K12": {
+      "path": "assets/watis/events/K12.webp",
+      "width": 469,
+      "height": 660,
+      "bytes": 72096,
+      "sha256": "85298e86ec7552ef6772322b6e8a2417e05cb72cda0ce04d9cdc1701e9fdb8e4",
+      "source": "Gemini_Generated_Image_94bdf09ede04cc60.webp",
+      "source_sha256": "89085b61ab31797585fdd40afc780ebb7308882deb4d68c8625b6e1a4354dcfa",
+      "crop": [
+        1532,
+        160,
+        469,
+        660
+      ]
+    },
+    "K13": {
+      "path": "assets/watis/events/K13.webp",
+      "width": 462,
+      "height": 649,
+      "bytes": 83700,
+      "sha256": "83a95d960275d3603ca873d846e6d5a219ea6ca6c1c997759a418d7041e40152",
+      "source": "Gemini_Generated_Image_94bdf09ede04cc60.webp",
+      "source_sha256": "89085b61ab31797585fdd40afc780ebb7308882deb4d68c8625b6e1a4354dcfa",
+      "crop": [
+        43,
+        825,
+        462,
+        649
+      ]
+    },
+    "K14": {
+      "path": "assets/watis/events/K14.webp",
+      "width": 488,
+      "height": 649,
+      "bytes": 89396,
+      "sha256": "086dc65d64b21e775c2d5dccf376012e4ec4f1c15a3b000b9bddbb69cd307ce2",
+      "source": "Gemini_Generated_Image_94bdf09ede04cc60.webp",
+      "source_sha256": "89085b61ab31797585fdd40afc780ebb7308882deb4d68c8625b6e1a4354dcfa",
+      "crop": [
+        522,
+        825,
+        488,
+        649
+      ]
+    },
+    "K15": {
+      "path": "assets/watis/events/K15.webp",
+      "width": 489,
+      "height": 649,
+      "bytes": 85450,
+      "sha256": "cae3bf6d6fdf361d93af470a928c40f8d1673305fc4130577cc955ac012b9a63",
+      "source": "Gemini_Generated_Image_94bdf09ede04cc60.webp",
+      "source_sha256": "89085b61ab31797585fdd40afc780ebb7308882deb4d68c8625b6e1a4354dcfa",
+      "crop": [
+        1027,
+        825,
+        489,
+        649
+      ]
+    },
+    "K16": {
+      "path": "assets/watis/events/K16.webp",
+      "width": 469,
+      "height": 649,
+      "bytes": 90842,
+      "sha256": "155f6c21a2ad65333a54d5b9a1394341775bf426553c8157d68c0e6a5329f6f9",
+      "source": "Gemini_Generated_Image_94bdf09ede04cc60.webp",
+      "source_sha256": "89085b61ab31797585fdd40afc780ebb7308882deb4d68c8625b6e1a4354dcfa",
+      "crop": [
+        1532,
+        825,
+        469,
+        649
+      ]
+    }
+  },
+  "backs": {
+    "property": {
+      "path": "assets/watis/backs/property.webp",
+      "width": 638,
+      "height": 995,
+      "bytes": 131198,
+      "sha256": "7e6254c1e521cab6bc575e30310190be2da1934abf4d6fae82ac33d792f058b2",
+      "source": "Gemini_Generated_Image_8c25c32d40a1a8ba.webp",
+      "source_sha256": "80f9d2493f16d07b2326dafd31a6f5b7e71780a0d6c4ea92cbe6724e434c2ad5",
+      "crop": [
+        40,
+        185,
+        638,
+        995
+      ]
+    },
+    "A": {
+      "path": "assets/watis/backs/A.webp",
+      "width": 638,
+      "height": 995,
+      "bytes": 122506,
+      "sha256": "6743ecaf246e86158eaa82612dd1d2d7f50db5058db92c9d8e2e9121ae15b389",
+      "source": "Gemini_Generated_Image_8c25c32d40a1a8ba.webp",
+      "source_sha256": "80f9d2493f16d07b2326dafd31a6f5b7e71780a0d6c4ea92cbe6724e434c2ad5",
+      "crop": [
+        705,
+        185,
+        638,
+        995
+      ]
+    },
+    "K": {
+      "path": "assets/watis/backs/K.webp",
+      "width": 638,
+      "height": 995,
+      "bytes": 126406,
+      "sha256": "ba8478457616fcbe61a3139112fed2d0c4d4a3254ead7e421604946097f8ac7a",
+      "source": "Gemini_Generated_Image_8c25c32d40a1a8ba.webp",
+      "source_sha256": "80f9d2493f16d07b2326dafd31a6f5b7e71780a0d6c4ea92cbe6724e434c2ad5",
+      "crop": [
+        1370,
+        185,
+        638,
+        995
+      ]
+    }
+  },
+  "tokens": {
+    "service": {
+      "path": "assets/watis/tokens/service.webp",
+      "width": 400,
+      "height": 400,
+      "bytes": 40522,
+      "sha256": "17dfc7246e63b52262b998033d22fee2190cb0b1fb109cfbcec486ba56f947cc",
+      "source": "Gemini_Generated_Image_a1757caae676efd8.webp",
+      "source_sha256": "4fa8d823e43334171c2bf4314cb0a48528a17383a80755b7f45a6f6be15c707f",
+      "crop": [
+        0,
+        0,
+        1024,
+        1024
+      ]
+    },
+    "dispenser": {
+      "path": "assets/watis/tokens/dispenser.webp",
+      "width": 400,
+      "height": 400,
+      "bytes": 33062,
+      "sha256": "1da2537cc766661127068af6506e09cadb308759615aa1bb9b8be2eed731c2dd",
+      "source": "Gemini_Generated_Image_a1757caae676efd8.webp",
+      "source_sha256": "4fa8d823e43334171c2bf4314cb0a48528a17383a80755b7f45a6f6be15c707f",
+      "crop": [
+        1024,
+        0,
+        1024,
+        1024
+      ]
+    },
+    "tanker": {
+      "path": "assets/watis/tokens/tanker.webp",
+      "width": 400,
+      "height": 400,
+      "bytes": 45552,
+      "sha256": "5294224b3d2f2327ed8ca09a555be8b51ff71246204e5f6a67002537aa40308e",
+      "source": "Gemini_Generated_Image_a1757caae676efd8.webp",
+      "source_sha256": "4fa8d823e43334171c2bf4314cb0a48528a17383a80755b7f45a6f6be15c707f",
+      "crop": [
+        0,
+        1024,
+        1024,
+        1024
+      ]
+    },
+    "udt": {
+      "path": "assets/watis/tokens/udt.webp",
+      "width": 400,
+      "height": 400,
+      "bytes": 36468,
+      "sha256": "d52086a0f07bf728959d98a7e6cacca389f9b45b327cc44a43fd4a54dac20512",
+      "source": "Gemini_Generated_Image_a1757caae676efd8.webp",
+      "source_sha256": "4fa8d823e43334171c2bf4314cb0a48528a17383a80755b7f45a6f6be15c707f",
+      "crop": [
+        1024,
+        1024,
+        1024,
+        1024
+      ]
+    }
+  },
+  "count": 68,
+  "total_bytes": 6640142
+}
