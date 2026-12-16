@@ -68,6 +68,39 @@ export function visibleDice(s){
  return roll&&(!turn||roll.seq>turn.seq)?roll.dice:[0,0];
 }
 export function freshDraws(s,before){return s.events.filter(e=>e.seq>before&&e.type==="draw");}
+// Presentation only: replay the authoritative engine event stream.
+export function replayFrames(before,after){
+ const frames=[],positions=before.players.map(p=>p.position);
+ let dice=null,card=null;
+ const add=(kind,id,ms,extra={})=>frames.push({kind,id,ms,positions:[...positions],...extra});
+ for(const e of after.events.filter(e=>e.seq>before.eventSeq)){
+  if(e.type==="roll"){dice=e.dice;card=null;add("rolling",e.id,360);add("dice",e.id,480,{dice:[...dice]});}
+  else if(e.type==="draw"){card=CARDS[e.card];add("cardBack",e.id,280,{card:e.card});add("cardFront",e.id,850,{card:e.card});}
+  else if(e.type==="move"){
+   const from=positions[e.id],to=e.position,forward=(to-from+40)%40;
+   let steps=card?.effect==="back"?-card.args[0]:card?.effect==="nextControl"?forward:!card&&dice&&forward===dice[0]+dice[1]?forward:0;
+   if(steps&&((from-1+steps+40)%40)+1===to){
+    const ms=Math.max(65,Math.min(135,Math.floor(1600/Math.abs(steps))));
+    for(let i=1;i<=Math.abs(steps);i++){positions[e.id]=((from-1+i*Math.sign(steps)+40)%40)+1;add("move",e.id,ms,{step:i,total:Math.abs(steps),back:steps<0});}
+   }else{positions[e.id]=to;add("transfer",e.id,380);}
+   dice=null;card=null;
+  }else if(e.type==="service"){positions[e.id]=11;add("service",e.id,650);dice=null;card=null;}
+  else if(e.type==="land"){add("land",e.id,350);}
+ }
+ return frames;
+}
+const diceFace=n=>["⚀","⚁","⚂","⚃","⚄","⚅"][n-1]??"?";
+export function renderReplayFrame(before,frame){
+ const p=before.players[frame.id],id=frame.positions[frame.id],f=R.field(id);
+ const board={...before,turn:frame.id,players:before.players.map(q=>({...q,position:frame.positions[q.id]}))};
+ const card=CARDS[frame.card],isCard=frame.kind==="cardBack"||frame.kind==="cardFront";
+ const headline=frame.kind==="rolling"?"Rzut kostkami…":frame.kind==="dice"?"Wynik rzutu":frame.kind==="cardBack"?(frame.card[0]==="A"?"AWARIA":"KONTROLA"):frame.kind==="cardFront"?card.title:frame.kind==="service"?"Czekasz na serwis":frame.kind==="land"?"Pole "+id+" • "+f.name:frame.kind==="transfer"?"Przeniesienie na pole "+id:frame.back?"Cofasz się":"Ruch pionka";
+ const body=frame.kind==="rolling"?'<div class="replay-dice rolling" aria-label="Rzut kostkami"><span>⚄</span><span>⚂</span></div>':frame.kind==="dice"?'<div class="replay-dice" aria-label="Wynik '+frame.dice.join(" i ")+'">'+frame.dice.map(n=>'<span>'+diceFace(n)+'</span>').join("")+'</div><strong class="replay-result">'+frame.dice.join(" + ")+' = '+(frame.dice[0]+frame.dice[1])+'</strong>':isCard?'<img class="replay-card '+(frame.kind==="cardFront"?"card-reveal":"")+'" src="'+ASSET+(frame.kind==="cardBack"?"backs/"+frame.card[0]:"events/"+frame.card)+'.webp" alt="'+esc(frame.kind==="cardBack"?"Rewers talii":card.title)+'">':tokenImage(p)+'<p class="replay-position">Pole '+id+' • '+esc(f.name)+'</p>'+(frame.kind==="move"?'<p>Krok '+frame.step+' / '+frame.total+'</p>':"");
+ return '<div class="replay-board" inert>'+renderBoard(board,id)+'</div><div class="replay-info"><p class="replay-player">'+esc(p.name)+'</p><h2>'+esc(headline)+'</h2>'+body+'</div>';
+}
+export function renderReplay(before,frame){
+ return '<section class="replay-screen" role="dialog" aria-modal="true" aria-label="Przebieg ruchu"><div class="replay-top"><strong>Przebieg ruchu</strong>'+button("Pomiń animację","skipReplay")+'</div><div class="replay-content" data-replay-content>'+renderReplayFrame(before,frame)+'</div></section>';
+}
 function boardHud(s){
  return `<div class="board-hud"><div class="dice" aria-label="Wynik kostek">${visibleDice(s).map(d=>`<span class="die">${d||"?"}</span>`).join("")}</div><div><strong>Runda ${s.round}</strong><div class="muted">${esc(LABELS[s.phase])}</div></div></div>`;
 }
