@@ -136,7 +136,7 @@ export function locationContext(s,ui={}){
  const f=R.field(p.position),pending=["purchase","auction"].includes(s.phase)?R.field(s.pending.field):null;
  const fresh=(ui.events??[]).filter(e=>e.id===p.id||e.from===p.id||e.to===p.id);
  const landed=fresh.some(e=>["land","service","move"].includes(e.type));
- const cash=fresh.filter(e=>["gain","payment"].includes(e.type)).map(e=>({amount:e.type==="gain"?e.amount:e.from===p.id?-e.amount:e.amount,text:eventText(s,e)}));
+ const cash=fresh.filter(e=>["gain","payment"].includes(e.type)).map(e=>({amount:e.type==="gain"?e.amount:e.from===p.id?-e.amount:e.amount,text:e.type==="gain"?"Wpłata z banku":e.from===p.id?"Dla: "+name(s,e.to):"Od: "+name(s,e.from)}));
  return {id:p.id,field:f,landed,cash,pending};
 }
 function locationPanel(s,ui){
