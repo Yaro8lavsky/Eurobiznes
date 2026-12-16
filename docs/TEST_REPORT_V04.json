@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-16",
+  "source": "Actual fetched repository source, V8 module exports adapted for test harness",
+  "rules": 215,
+  "scenarios": 29,
+  "ui": 49,
+  "classic": [
+    {
+      "n": 2,
+      "parties": 60,
+      "elimination": 17,
+      "limit": 43,
+      "meanRounds": 75.37,
+      "commands": 26790
+    },
+    {
+      "n": 3,
+      "parties": 60,
+      "elimination": 17,
+      "limit": 43,
+      "meanRounds": 75.8,
+      "commands": 37463
+    },
+    {
+      "n": 4,
+      "parties": 60,
+      "elimination": 9,
+      "limit": 51,
+      "meanRounds": 76.7,
+      "commands": 47474
+    }
+  ],
+  "quickStart": [
+    {
+      "n": 2,
+      "parties": 30,
+      "elimination": 6,
+      "limit": 24,
+      "meanRounds": 76.37,
+      "commands": 13625
+    },
+    {
+      "n": 3,
+      "parties": 30,
+      "elimination": 10,
+      "limit": 20,
+      "meanRounds": 73,
+      "commands": 18019
+    },
+    {
+      "n": 4,
+      "parties": 30,
+      "elimination": 8,
+      "limit": 22,
+      "meanRounds": 72.5,
+      "commands": 22625
+    }
+  ],
+  "uiIntegration": {
+    "games": 15,
+    "renders": 2682
+  },
+  "cards": 32,
+  "limitations": "No real browser or Node CI. Bots do not negotiate voluntary trades. 80 rounds is not 90 minutes."
+}
