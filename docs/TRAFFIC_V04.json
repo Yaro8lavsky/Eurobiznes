@@ -1,0 +1,722 @@
+{
+  "n": 4,
+  "seeds": 40,
+  "rounds": 150,
+  "rolls": 28288,
+  "landings": 27393,
+  "service": 930,
+  "traffic": [
+    {
+      "id": 1,
+      "name": "START",
+      "type": "start",
+      "visits": 625,
+      "pct": 2.2816
+    },
+    {
+      "id": 2,
+      "name": "Zabierzów",
+      "type": "station",
+      "visits": 642,
+      "pct": 2.3437
+    },
+    {
+      "id": 3,
+      "name": "KONTROLA",
+      "type": "control",
+      "visits": 654,
+      "pct": 2.3875
+    },
+    {
+      "id": 4,
+      "name": "Olkusz",
+      "type": "station",
+      "visits": 600,
+      "pct": 2.1903
+    },
+    {
+      "id": 5,
+      "name": "Opłata środowiskowa",
+      "type": "tax",
+      "visits": 685,
+      "pct": 2.5006
+    },
+    {
+      "id": 6,
+      "name": "Serwis Mobilny",
+      "type": "support",
+      "visits": 638,
+      "pct": 2.3291
+    },
+    {
+      "id": 7,
+      "name": "Barcin",
+      "type": "station",
+      "visits": 608,
+      "pct": 2.2195
+    },
+    {
+      "id": 8,
+      "name": "AWARIA",
+      "type": "failure",
+      "visits": 604,
+      "pct": 2.2049
+    },
+    {
+      "id": 9,
+      "name": "Dąbrowa Biskupia",
+      "type": "station",
+      "visits": 610,
+      "pct": 2.2268
+    },
+    {
+      "id": 10,
+      "name": "Inowrocław",
+      "type": "station",
+      "visits": 612,
+      "pct": 2.2341
+    },
+    {
+      "id": 11,
+      "name": "Czekaj na Serwis",
+      "type": "wait",
+      "visits": 623,
+      "pct": 2.2743
+    },
+    {
+      "id": 12,
+      "name": "Poznań Ziębicka",
+      "type": "station",
+      "visits": 612,
+      "pct": 2.2341
+    },
+    {
+      "id": 13,
+      "name": "Energia Elektryczna",
+      "type": "utility",
+      "visits": 673,
+      "pct": 2.4568
+    },
+    {
+      "id": 14,
+      "name": "Poznań Jawornicka",
+      "type": "station",
+      "visits": 645,
+      "pct": 2.3546
+    },
+    {
+      "id": 15,
+      "name": "Poznań Bałtycka",
+      "type": "station",
+      "visits": 682,
+      "pct": 2.4897
+    },
+    {
+      "id": 16,
+      "name": "Magazyn Części",
+      "type": "support",
+      "visits": 651,
+      "pct": 2.3765
+    },
+    {
+      "id": 17,
+      "name": "Legnica",
+      "type": "station",
+      "visits": 776,
+      "pct": 2.8328
+    },
+    {
+      "id": 18,
+      "name": "KONTROLA",
+      "type": "control",
+      "visits": 759,
+      "pct": 2.7708
+    },
+    {
+      "id": 19,
+      "name": "Lubin",
+      "type": "station",
+      "visits": 802,
+      "pct": 2.9278
+    },
+    {
+      "id": 20,
+      "name": "Złotoryja",
+      "type": "station",
+      "visits": 731,
+      "pct": 2.6686
+    },
+    {
+      "id": 21,
+      "name": "Parking Cystern",
+      "type": "parking",
+      "visits": 770,
+      "pct": 2.8109
+    },
+    {
+      "id": 22,
+      "name": "Konin Torowa",
+      "type": "station",
+      "visits": 721,
+      "pct": 2.6321
+    },
+    {
+      "id": 23,
+      "name": "AWARIA",
+      "type": "failure",
+      "visits": 723,
+      "pct": 2.6394
+    },
+    {
+      "id": 24,
+      "name": "Konin Spółdzielców",
+      "type": "station",
+      "visits": 669,
+      "pct": 2.4422
+    },
+    {
+      "id": 25,
+      "name": "Konin Przemysłowa",
+      "type": "station",
+      "visits": 714,
+      "pct": 2.6065
+    },
+    {
+      "id": 26,
+      "name": "Dział Techniczny",
+      "type": "support",
+      "visits": 993,
+      "pct": 3.625
+    },
+    {
+      "id": 27,
+      "name": "Włocławek Polna",
+      "type": "station",
+      "visits": 725,
+      "pct": 2.6467
+    },
+    {
+      "id": 28,
+      "name": "Włocławek Jana Pawła II",
+      "type": "station",
+      "visits": 751,
+      "pct": 2.7416
+    },
+    {
+      "id": 29,
+      "name": "System Sprzedażowy / Łączność",
+      "type": "utility",
+      "visits": 646,
+      "pct": 2.3583
+    },
+    {
+      "id": 30,
+      "name": "Włocławek Kazimierza Wielkiego",
+      "type": "station",
+      "visits": 725,
+      "pct": 2.6467
+    },
+    {
+      "id": 31,
+      "name": "Awaria Główna",
+      "type": "goWait",
+      "visits": 701,
+      "pct": 2.559
+    },
+    {
+      "id": 32,
+      "name": "Wola Podłężna",
+      "type": "station",
+      "visits": 741,
+      "pct": 2.7051
+    },
+    {
+      "id": 33,
+      "name": "Golina Kolonia",
+      "type": "station",
+      "visits": 741,
+      "pct": 2.7051
+    },
+    {
+      "id": 34,
+      "name": "KONTROLA",
+      "type": "control",
+      "visits": 801,
+      "pct": 2.9241
+    },
+    {
+      "id": 35,
+      "name": "Golina",
+      "type": "station",
+      "visits": 719,
+      "pct": 2.6248
+    },
+    {
+      "id": 36,
+      "name": "Ekipa Techniczna",
+      "type": "support",
+      "visits": 645,
+      "pct": 2.3546
+    },
+    {
+      "id": 37,
+      "name": "AWARIA",
+      "type": "failure",
+      "visits": 578,
+      "pct": 2.11
+    },
+    {
+      "id": 38,
+      "name": "Strzałkowo",
+      "type": "station",
+      "visits": 567,
+      "pct": 2.0699
+    },
+    {
+      "id": 39,
+      "name": "Pilna Naprawa",
+      "type": "tax",
+      "visits": 603,
+      "pct": 2.2013
+    },
+    {
+      "id": 40,
+      "name": "Słupca",
+      "type": "station",
+      "visits": 628,
+      "pct": 2.2926
+    }
+  ],
+  "groups": [
+    {
+      "group": "brown",
+      "stations": [
+        "Zabierzów",
+        "Olkusz"
+      ],
+      "visits": 1242,
+      "share": 4.534,
+      "levels": [
+        {
+          "level": 0,
+          "capex": 120,
+          "expectedRentPerOpponentRoll": 0.26,
+          "paybackOpponentRolls": 460.7,
+          "yieldPer100Rolls": 21.7
+        },
+        {
+          "level": 1,
+          "capex": 220,
+          "expectedRentPerOpponentRoll": 0.651,
+          "paybackOpponentRolls": 337.9,
+          "yieldPer100Rolls": 29.6
+        },
+        {
+          "level": 2,
+          "capex": 320,
+          "expectedRentPerOpponentRoll": 1.953,
+          "paybackOpponentRolls": 163.8,
+          "yieldPer100Rolls": 61
+        },
+        {
+          "level": 3,
+          "capex": 420,
+          "expectedRentPerOpponentRoll": 5.86,
+          "paybackOpponentRolls": 71.7,
+          "yieldPer100Rolls": 139.5
+        },
+        {
+          "level": 4,
+          "capex": 520,
+          "expectedRentPerOpponentRoll": 10.419,
+          "paybackOpponentRolls": 49.9,
+          "yieldPer100Rolls": 200.4
+        },
+        {
+          "level": 5,
+          "capex": 620,
+          "expectedRentPerOpponentRoll": 15.218,
+          "paybackOpponentRolls": 40.7,
+          "yieldPer100Rolls": 245.5
+        }
+      ]
+    },
+    {
+      "group": "lightblue",
+      "stations": [
+        "Barcin",
+        "Dąbrowa Biskupia",
+        "Inowrocław"
+      ],
+      "visits": 1830,
+      "share": 6.681,
+      "levels": [
+        {
+          "level": 0,
+          "capex": 320,
+          "expectedRentPerOpponentRoll": 0.863,
+          "paybackOpponentRolls": 370.9,
+          "yieldPer100Rolls": 27
+        },
+        {
+          "level": 1,
+          "capex": 470,
+          "expectedRentPerOpponentRoll": 2.157,
+          "paybackOpponentRolls": 217.9,
+          "yieldPer100Rolls": 45.9
+        },
+        {
+          "level": 2,
+          "capex": 620,
+          "expectedRentPerOpponentRoll": 6.039,
+          "paybackOpponentRolls": 102.7,
+          "yieldPer100Rolls": 97.4
+        },
+        {
+          "level": 3,
+          "capex": 770,
+          "expectedRentPerOpponentRoll": 18.116,
+          "paybackOpponentRolls": 42.5,
+          "yieldPer100Rolls": 235.3
+        },
+        {
+          "level": 4,
+          "capex": 920,
+          "expectedRentPerOpponentRoll": 26.958,
+          "paybackOpponentRolls": 34.1,
+          "yieldPer100Rolls": 293
+        },
+        {
+          "level": 5,
+          "capex": 1070,
+          "expectedRentPerOpponentRoll": 36.662,
+          "paybackOpponentRolls": 29.2,
+          "yieldPer100Rolls": 342.6
+        }
+      ]
+    },
+    {
+      "group": "pink",
+      "stations": [
+        "Poznań Ziębicka",
+        "Poznań Jawornicka",
+        "Poznań Bałtycka"
+      ],
+      "visits": 1939,
+      "share": 7.078,
+      "levels": [
+        {
+          "level": 0,
+          "capex": 440,
+          "expectedRentPerOpponentRoll": 1.467,
+          "paybackOpponentRolls": 299.9,
+          "yieldPer100Rolls": 33.3
+        },
+        {
+          "level": 1,
+          "capex": 740,
+          "expectedRentPerOpponentRoll": 3.668,
+          "paybackOpponentRolls": 201.7,
+          "yieldPer100Rolls": 49.6
+        },
+        {
+          "level": 2,
+          "capex": 1040,
+          "expectedRentPerOpponentRoll": 11.005,
+          "paybackOpponentRolls": 94.5,
+          "yieldPer100Rolls": 105.8
+        },
+        {
+          "level": 3,
+          "capex": 1340,
+          "expectedRentPerOpponentRoll": 32.051,
+          "paybackOpponentRolls": 41.8,
+          "yieldPer100Rolls": 239.2
+        },
+        {
+          "level": 4,
+          "capex": 1640,
+          "expectedRentPerOpponentRoll": 44.649,
+          "paybackOpponentRolls": 36.7,
+          "yieldPer100Rolls": 272.2
+        },
+        {
+          "level": 5,
+          "capex": 1940,
+          "expectedRentPerOpponentRoll": 55.025,
+          "paybackOpponentRolls": 35.3,
+          "yieldPer100Rolls": 283.6
+        }
+      ]
+    },
+    {
+      "group": "orange",
+      "stations": [
+        "Legnica",
+        "Lubin",
+        "Złotoryja"
+      ],
+      "visits": 2309,
+      "share": 8.429,
+      "levels": [
+        {
+          "level": 0,
+          "capex": 560,
+          "expectedRentPerOpponentRoll": 2.389,
+          "paybackOpponentRolls": 234.4,
+          "yieldPer100Rolls": 42.7
+        },
+        {
+          "level": 1,
+          "capex": 860,
+          "expectedRentPerOpponentRoll": 5.972,
+          "paybackOpponentRolls": 144,
+          "yieldPer100Rolls": 69.4
+        },
+        {
+          "level": 2,
+          "capex": 1160,
+          "expectedRentPerOpponentRoll": 16.842,
+          "paybackOpponentRolls": 68.9,
+          "yieldPer100Rolls": 145.2
+        },
+        {
+          "level": 3,
+          "capex": 1460,
+          "expectedRentPerOpponentRoll": 46.186,
+          "paybackOpponentRolls": 31.6,
+          "yieldPer100Rolls": 316.3
+        },
+        {
+          "level": 4,
+          "capex": 1760,
+          "expectedRentPerOpponentRoll": 62.511,
+          "paybackOpponentRolls": 28.2,
+          "yieldPer100Rolls": 355.2
+        },
+        {
+          "level": 5,
+          "capex": 2060,
+          "expectedRentPerOpponentRoll": 78.836,
+          "paybackOpponentRolls": 26.1,
+          "yieldPer100Rolls": 382.7
+        }
+      ]
+    },
+    {
+      "group": "red",
+      "stations": [
+        "Konin Torowa",
+        "Konin Spółdzielców",
+        "Konin Przemysłowa"
+      ],
+      "visits": 2104,
+      "share": 7.681,
+      "levels": [
+        {
+          "level": 0,
+          "capex": 680,
+          "expectedRentPerOpponentRoll": 2.779,
+          "paybackOpponentRolls": 244.7,
+          "yieldPer100Rolls": 40.9
+        },
+        {
+          "level": 1,
+          "capex": 1130,
+          "expectedRentPerOpponentRoll": 6.946,
+          "paybackOpponentRolls": 162.7,
+          "yieldPer100Rolls": 61.5
+        },
+        {
+          "level": 2,
+          "capex": 1580,
+          "expectedRentPerOpponentRoll": 19.856,
+          "paybackOpponentRolls": 79.6,
+          "yieldPer100Rolls": 125.7
+        },
+        {
+          "level": 3,
+          "capex": 2030,
+          "expectedRentPerOpponentRoll": 53.326,
+          "paybackOpponentRolls": 38.1,
+          "yieldPer100Rolls": 262.7
+        },
+        {
+          "level": 4,
+          "capex": 2480,
+          "expectedRentPerOpponentRoll": 66.343,
+          "paybackOpponentRolls": 37.4,
+          "yieldPer100Rolls": 267.5
+        },
+        {
+          "level": 5,
+          "capex": 2930,
+          "expectedRentPerOpponentRoll": 79.359,
+          "paybackOpponentRolls": 36.9,
+          "yieldPer100Rolls": 270.8
+        }
+      ]
+    },
+    {
+      "group": "yellow",
+      "stations": [
+        "Włocławek Polna",
+        "Włocławek Jana Pawła II",
+        "Włocławek Kazimierza Wielkiego"
+      ],
+      "visits": 2201,
+      "share": 8.035,
+      "levels": [
+        {
+          "level": 0,
+          "capex": 800,
+          "expectedRentPerOpponentRoll": 3.526,
+          "paybackOpponentRolls": 226.9,
+          "yieldPer100Rolls": 44.1
+        },
+        {
+          "level": 1,
+          "capex": 1250,
+          "expectedRentPerOpponentRoll": 8.815,
+          "paybackOpponentRolls": 141.8,
+          "yieldPer100Rolls": 70.5
+        },
+        {
+          "level": 2,
+          "capex": 1700,
+          "expectedRentPerOpponentRoll": 26.445,
+          "paybackOpponentRolls": 64.3,
+          "yieldPer100Rolls": 155.6
+        },
+        {
+          "level": 3,
+          "capex": 2150,
+          "expectedRentPerOpponentRoll": 63.527,
+          "paybackOpponentRolls": 33.8,
+          "yieldPer100Rolls": 295.5
+        },
+        {
+          "level": 4,
+          "capex": 2600,
+          "expectedRentPerOpponentRoll": 77.143,
+          "paybackOpponentRolls": 33.7,
+          "yieldPer100Rolls": 296.7
+        },
+        {
+          "level": 5,
+          "capex": 3050,
+          "expectedRentPerOpponentRoll": 90.759,
+          "paybackOpponentRolls": 33.6,
+          "yieldPer100Rolls": 297.6
+        }
+      ]
+    },
+    {
+      "group": "green",
+      "stations": [
+        "Wola Podłężna",
+        "Golina Kolonia",
+        "Golina"
+      ],
+      "visits": 2201,
+      "share": 8.035,
+      "levels": [
+        {
+          "level": 0,
+          "capex": 920,
+          "expectedRentPerOpponentRoll": 4.148,
+          "paybackOpponentRolls": 221.8,
+          "yieldPer100Rolls": 45.1
+        },
+        {
+          "level": 1,
+          "capex": 1520,
+          "expectedRentPerOpponentRoll": 10.623,
+          "paybackOpponentRolls": 143.1,
+          "yieldPer100Rolls": 69.9
+        },
+        {
+          "level": 2,
+          "capex": 2120,
+          "expectedRentPerOpponentRoll": 31.87,
+          "paybackOpponentRolls": 66.5,
+          "yieldPer100Rolls": 150.3
+        },
+        {
+          "level": 3,
+          "capex": 2720,
+          "expectedRentPerOpponentRoll": 72.568,
+          "paybackOpponentRolls": 37.5,
+          "yieldPer100Rolls": 266.8
+        },
+        {
+          "level": 4,
+          "capex": 3320,
+          "expectedRentPerOpponentRoll": 88.129,
+          "paybackOpponentRolls": 37.7,
+          "yieldPer100Rolls": 265.4
+        },
+        {
+          "level": 5,
+          "capex": 3920,
+          "expectedRentPerOpponentRoll": 102.381,
+          "paybackOpponentRolls": 38.3,
+          "yieldPer100Rolls": 261.2
+        }
+      ]
+    },
+    {
+      "group": "navy",
+      "stations": [
+        "Strzałkowo",
+        "Słupca"
+      ],
+      "visits": 1195,
+      "share": 4.362,
+      "levels": [
+        {
+          "level": 0,
+          "capex": 750,
+          "expectedRentPerOpponentRoll": 3.623,
+          "paybackOpponentRolls": 207,
+          "yieldPer100Rolls": 48.3
+        },
+        {
+          "level": 1,
+          "capex": 1150,
+          "expectedRentPerOpponentRoll": 7.948,
+          "paybackOpponentRolls": 144.7,
+          "yieldPer100Rolls": 69.1
+        },
+        {
+          "level": 2,
+          "capex": 1550,
+          "expectedRentPerOpponentRoll": 23.342,
+          "paybackOpponentRolls": 66.4,
+          "yieldPer100Rolls": 150.6
+        },
+        {
+          "level": 3,
+          "capex": 1950,
+          "expectedRentPerOpponentRoll": 53.129,
+          "paybackOpponentRolls": 36.7,
+          "yieldPer100Rolls": 272.5
+        },
+        {
+          "level": 4,
+          "capex": 2350,
+          "expectedRentPerOpponentRoll": 63.797,
+          "paybackOpponentRolls": 36.8,
+          "yieldPer100Rolls": 271.5
+        },
+        {
+          "level": 5,
+          "capex": 2750,
+          "expectedRentPerOpponentRoll": 74.466,
+          "paybackOpponentRolls": 36.9,
+          "yieldPer100Rolls": 270.8
+        }
+      ]
+    }
+  ]
+}
