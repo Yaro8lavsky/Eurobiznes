@@ -141,7 +141,7 @@ function makeEngine(BOARD,DECKS,CONFIG,R){
   drain(s);if(current(s).bankrupt&&s.phase==="manage")nextTurn(s)
  }
  function act(state,actor,cmd){
-  require(cmd&&typeof cmd.type==="string","Invalid command");const s=copy(state),p=player(s,actor);require(p&&!p.bankrupt&&s.phase!=="finished","Inactive actor");
+  require(cmd&&typeof cmd.type==="string","Invalid command");cmd=copy(cmd);const s=copy(state),p=player(s,actor);require(p&&!p.bankrupt&&s.phase!=="finished","Inactive actor");
   const t=s.pending;
   const allowed=s.phase==="auction"?t.actor:s.phase==="debt"||s.phase==="shield"?t.from:s.phase==="trade"?t.to:s.phase==="target"||s.phase==="purchase"?t.id:s.turn;
   require(actor===allowed,"Not your action");
@@ -154,6 +154,12 @@ function makeEngine(BOARD,DECKS,CONFIG,R){
    case "shield":require(s.phase==="shield","Wrong phase");if(cmd.use)useHeld(s,actor,t.shield);else queue(s,{...t,shield:null});drain(s);break;
    case "upgrade":case "sell":case "mortgage":case "redeem":
     require(s.phase==="manage"||(s.phase==="debt"&&["sell","mortgage"].includes(cmd.type)),"Wrong phase");liquidation(s,actor,cmd.type,cmd.field);break;
+   case "liquidateGroup":{
+    require(s.phase==="debt"&&p.cash<t.amount,"Not in unpaid debt");
+    const g=groupFields(cmd.field);
+    require(g.length&&g.every(f=>s.assets[f.id].owner===actor)&&g.some(f=>s.assets[f.id].level===5)&&supply(s).modernizations<4,"Emergency liquidation forbidden");
+    let amount=0;for(const f of g){const a=s.assets[f.id];amount+=a.level*f.upgrade/2;a.level=0}gain(s,actor,amount);log(s,"liquidateGroup",{id:actor,group:g[0].group,amount});break;
+   }
    case "settle":require(s.phase==="debt"&&p.cash>=t.amount,"Cannot settle");transfer(s,actor,t.to,t.amount);payWatch(s,t.watch,t.amount);drain(s);break;
    case "bankrupt":require(s.phase==="debt","Wrong phase");bankrupt(s,t);break;
    case "offer":{require(["manage","debt"].includes(s.phase)&&cmd.to!==actor&&player(s,cmd.to)&&!player(s,cmd.to).bankrupt,"Invalid offer");tradeSide(s,actor,cmd.give);tradeSide(s,cmd.to,cmd.take);require(cmd.give.cash+cmd.take.cash+cmd.give.fields.length+cmd.take.fields.length+cmd.give.cards.length+cmd.take.cards.length>0,"Empty trade");phase(s,"trade",{from:actor,to:cmd.to,give:cmd.give,take:cmd.take,resume:{phase:s.phase,pending:t}});break}
@@ -166,7 +172,7 @@ function makeEngine(BOARD,DECKS,CONFIG,R){
  }
  function requestTimeEnd(state){const s=copy(state);if(s.phase!=="finished"){s.stopAfterRound=true;s.version++}return s}
  function assertState(s){
-  require(s.players.every(p=>integer(p.cash)&&p.cash>=0&&p.position>=1&&p.position<=40),"Invalid player state");
+  require(s.players.every(p=>integer(p.cash)&&p.cash>=0&&integer(p.position)&&p.position>=1&&p.position<=40),"Invalid player state");
   require(supply(s).modernizations>=0&&supply(s).premium>=0,"Negative stock");
   for(const [id,a] of Object.entries(s.assets)){
    require(integer(a.level)&&a.level>=0&&a.level<=5,"Invalid level");require(a.owner===null?(!a.mortgaged&&!a.level):!!player(s,a.owner)&&!player(s,a.owner).bankrupt,"Invalid owner");
