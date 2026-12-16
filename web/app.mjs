@@ -18,6 +18,7 @@ function tick(){
  if(el){const n=remaining();el.textContent=n===0?"Kończymy rundę":Math.floor(n/60)+":"+String(n%60).padStart(2,"0")}
 }
 function render(){
+ app.classList.toggle("game-running",!!state);
  app.innerHTML=state?renderGame(state,selected,partner,error||storageWarning,remaining(),ui):renderSetup(count,error,!!readSaved());
 }
 function scrollToPart(selector,smooth=true){
@@ -35,7 +36,7 @@ function finishReplay(){
  if(timer!==null)clearTimeout(timer);timer=null;playback=null;showResult();
 }
 function play(before,frames){
- if(!frames.length){render();tick();if(state.phase==="roll")scrollToPart(".ux-board");return;}
+ if(!frames.length){render();tick();if(state.phase==="roll")scrollToPart(".ux-players");return;}
  if(window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches){showResult();return;}
  playback={before,frames,index:0};
  app.innerHTML=renderGame(before,before.players[before.turn].position,null,"",remaining(),{tab:"turn",replaying:true,frame:frames[0]});
@@ -78,7 +79,7 @@ app.addEventListener("click",ev=>{
   if(action==="resume"){const saved=readSaved();if(!saved)throw Error("Brak poprawnego zapisu.");state=saved.state;deadline=saved.deadline;selected=saved.selected??1;error="";ui={tab:state.phase==="debt"?"assets":"turn",draws:[],zoom:false};render();tick();return}
   if(!state)return;
   if(action==="inspect"){selected=Number(el.dataset.field);error="";ui.tab="field";render();scrollToPart(".selection");return}
-  if(action==="tab"){if(["turn","field","assets","log"].includes(el.dataset.tab)){ui.tab=el.dataset.tab;render();scrollToPart(ui.tab==="turn"?".ux-board":ui.tab==="field"?".selection":ui.tab==="assets"?".assets-panel":".log-panel")}return}
+  if(action==="tab"){if(["turn","field","assets","cards","log"].includes(el.dataset.tab)){ui.tab=el.dataset.tab;render();scrollToPart(ui.tab==="turn"?".ux-players":ui.tab==="field"?".selection":ui.tab==="assets"?".assets-panel":ui.tab==="cards"?".cards-panel":".log-panel")}return}
   if(action==="zoom"){if(ui.focus){ui.focus=null;ui.zoom=false;}else ui.zoom=!ui.zoom;render();return}
   if(action==="dismissEvent"){ui.draws=ui.draws.filter(e=>e.seq!==Number(el.dataset.seq));render();return}
   if(action==="timeEnd"){if(window.confirm("Zakończyć rozgrywkę po obecnej rundzie?")){state=E.requestTimeEnd(state);save();render()}return}
@@ -90,7 +91,7 @@ app.addEventListener("change",ev=>{
  if(playback)return;
  const el=ev.target;
  if(el.dataset.change==="count"){const old=new FormData(el.form);count=Number(el.value);render();for(let i=0;i<count;i++){const f=app.querySelector('[name="name'+i+'"]');if(old.has("name"+i))f.value=old.get("name"+i)}app.querySelector('[name="mode"]').value=old.get("mode");app.querySelector('[name="quickStart"]').checked=old.has("quickStart")}
- if(el.dataset.change==="field"){selected=Number(el.value);ui.tab="field";render()}
+ if(el.dataset.change==="field"){selected=Number(el.value);ui.tab="field";render();scrollToPart(".selection")}
  if(el.dataset.change==="partner"){partner=Number(el.value);render();const details=app.querySelector(".trade");if(details)details.open=true}
 });
 app.addEventListener("submit",ev=>{
