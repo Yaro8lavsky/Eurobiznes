@@ -42,10 +42,39 @@ function graphicTests(E,V,BOARD){
  check(V.renderBoard(s,1).includes("assets/watis/board.webp"),"board asset");
  for(const token of ["service","dispenser","tanker","udt"])check(V.renderBoard(s,1).includes("tokens/"+token+".webp"),"token "+token);
  for(const f of BOARD.filter(f=>s.assets[f.id]))check(V.renderGame(s,f.id).includes("properties/"+String(f.id).padStart(2,"0")+".webp"),"property "+f.id);
- s.events.push({type:"draw",id:0,card:"A01"});check(V.renderGame(s,1).includes("events/A01.webp"),"failure card");
- s.events.push({type:"draw",id:0,card:"K16"});check(V.renderGame(s,1).includes("events/K16.webp"),"control card");
+ const drawA={type:"draw",seq:++s.eventSeq,id:0,card:"A01"};s.events.push(drawA);check(V.renderGame(s,1,null,"",null,{draws:[drawA]}).includes("events/A01.webp"),"failure card");
+ const drawK={type:"draw",seq:++s.eventSeq,id:0,card:"K16"};s.events.push(drawK);check(V.renderGame(s,1,null,"",null,{draws:[drawK]}).includes("events/K16.webp"),"control card");
  s.assets[2].owner=0;s.assets[2].level=5;check(V.renderBoard(s,2).includes("★ PREMIUM"),"premium marker");
  s.assets[2].level=0;s.assets[2].mortgaged=true;check(V.renderBoard(s,2).includes(">HIP<"),"mortgage marker");
  return n;
 }
 console.log("PASS",graphicTests(E,V,BOARD),"graphic assertions");
+
+function uxTests(E,V){
+ let n=0;const check=(x,m)=>{if(!x)throw Error(m);n++};
+ const s=E.start(["A","B"],11),prev=s.eventSeq;
+ const push=(type,rest)=>{const e={type,seq:++s.eventSeq,...rest};s.events.push(e);return e};
+ const a=push("draw",{id:0,card:"K02"});push("payment",{from:0,to:null,amount:100});
+ check(V.freshDraws(s,prev).length===1,"new draw");
+ check(V.freshDraws(s,s.eventSeq).length===0,"old draw excluded");
+ const html=(ui={})=>V.renderGame(s,2,null,"",null,ui);
+ check(!html().includes("events/K02.webp"),"historical card not visible by default");
+ check(html({draws:[a]}).includes("events/K02.webp"),"new card visible");
+ check(html({draws:[a]}).includes("data-action=\"dismissEvent\""),"dismiss action");
+ check(html({draws:[a]}).includes("100 W"),"actual payment shown");
+ const b=push("draw",{id:0,card:"K07"});check(V.freshDraws(s,prev).length===2,"chain draws");
+ check(html({draws:[a,b]}).includes("events/K02.webp")&&html({draws:[a,b]}).includes("events/K07.webp"),"both chain cards");
+ check(!html({draws:[b]}).includes("events/K02.webp"),"dismiss individual");
+ push("roll",{id:0,dice:[4,6]});check(V.visibleDice(s).join(",")==="4,6","current dice");
+ push("turn",{id:1,round:2});check(V.visibleDice(s).join(",")==="0,0","dice reset after next turn");
+ check(html().includes('class="panel selection" hidden'),"field hidden by default");
+ check(!html({tab:"field"}).includes('class="panel selection" hidden'),"field on request");
+ check(html({tab:"assets"}).includes('data-tab="assets"'),"assets accessible");
+ check(html({tab:"log"}).includes('class="panel log-panel">'),"log accessible");
+ check(html({zoom:true}).includes("board-scroll zoomed"),"board zoom");
+ check(html().includes("data-action=\"roll\""),"decision available");
+ s.phase="debt";s.pending={from:0,to:null,amount:2000};check(html({tab:"assets"}).includes("Przejdź do majątku"),"debt shortcut");
+ check(html({tab:"assets"}).includes('data-action="settle"'),"debt action remains available");
+ return n;
+}
+console.log("PASS",uxTests(E,V),"UX lifecycle assertions");
