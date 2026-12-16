@@ -1,7 +1,7 @@
 import * as E from "../src/engine.mjs";
 import {actor,renderGame,renderSetup,commandFrom} from "./view.mjs";
 const app=document.querySelector("#app");
-const KEY="watisbiznes.local.v03";
+const KEY="watisbiznes.local.v04";
 let state=null,selected=1,partner=null,count=2,error="",deadline=null,storageWarning="";
 function readSaved(){
  try{const x=JSON.parse(localStorage.getItem(KEY)||"null");if(!x||x.schema!==1)return null;E.assertState(x.state);return x}catch{return null}
@@ -54,10 +54,10 @@ app.addEventListener("submit",ev=>{
    const names=Array.from({length:count},(_,i)=>String(fd.get("name"+i)).trim());
    if(names.some(n=>!n)||new Set(names.map(n=>n.toLocaleLowerCase("pl-PL"))).size!==names.length)throw Error("Wpisz różne, niepuste nazwy graczy.");
    const mode=fd.get("mode"),seed=crypto.getRandomValues(new Uint32Array(1))[0]||1;
-   state=E.start(names,seed,{roundLimit:mode==="short"?20:null});deadline=mode==="time"?Date.now()+90*60*1000:null;selected=1;partner=null;error="";save();render();return
+   state=E.start(names,seed,{roundLimit:mode==="short"?20:null,quickStart:fd.has("quickStart")});deadline=mode==="time"?Date.now()+90*60*1000:null;selected=1;partner=null;error="";save();render();return
   }
   if(form.dataset.form==="bid"){dispatch({type:"bid",amount:Number(fd.get("amount"))});return}
-  if(form.dataset.form==="trade"){const side=k=>({cash:Number(fd.get(k+"Cash")),fields:fd.getAll(k+"Field").map(Number),cards:fd.getAll(k+"Card")});dispatch({type:"offer",to:Number(form.dataset.partner),give:side("give"),take:side("take")})}
+  if(form.dataset.form==="trade"){const side=k=>({cash:Number(fd.get(k+"Cash")),fields:fd.getAll(k+"Field").map(Number),cards:fd.getAll(k+"Card")});dispatch({type:"offer",to:Number(form.dataset.partner),give:side("give"),take:side("take"),credit:Number(fd.get("credit")||0)})}
  }catch(e){error=e.message;render()}
 });
 render();setInterval(tick,1000);
