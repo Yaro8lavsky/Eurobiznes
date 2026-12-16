@@ -32,3 +32,20 @@ function groupTests(E,V){
  return n;
 }
 console.log('PASS',groupTests(E,V),'group progress assertions');
+
+function graphicTests(E,V,BOARD){
+ let n=0;const check=(x,m)=>{if(!x)throw Error(m);n++};
+ const s=E.start(["A","B","C","D"],7);s.players.forEach(p=>p.position=1);
+ const rects=BOARD.map(f=>V.boardRect(f.id));check(rects.length===40,"40 graphic hit areas");
+ for(const [x,y,w,h] of rects)check(x>=0&&y>=0&&w>0&&h>0&&x+w<=100&&y+h<=100,"valid rectangle");
+ for(let i=0;i<rects.length;i++)for(let j=i+1;j<rects.length;j++){const [x,y,w,h]=rects[i],[a,b,c,d]=rects[j];if(Math.min(x+w,a+c)-Math.max(x,a)>1e-8&&Math.min(y+h,b+d)-Math.max(y,b)>1e-8)throw Error("Overlap "+(i+1)+" "+(j+1))}
+ check(V.renderBoard(s,1).includes("assets/watis/board.webp"),"board asset");
+ for(const token of ["service","dispenser","tanker","udt"])check(V.renderBoard(s,1).includes("tokens/"+token+".webp"),"token "+token);
+ for(const f of BOARD.filter(f=>s.assets[f.id]))check(V.renderGame(s,f.id).includes("properties/"+String(f.id).padStart(2,"0")+".webp"),"property "+f.id);
+ s.events.push({type:"draw",id:0,card:"A01"});check(V.renderGame(s,1).includes("events/A01.webp"),"failure card");
+ s.events.push({type:"draw",id:0,card:"K16"});check(V.renderGame(s,1).includes("events/K16.webp"),"control card");
+ s.assets[2].owner=0;s.assets[2].level=5;check(V.renderBoard(s,2).includes("★ PREMIUM"),"premium marker");
+ s.assets[2].level=0;s.assets[2].mortgaged=true;check(V.renderBoard(s,2).includes(">HIP<"),"mortgage marker");
+ return n;
+}
+console.log("PASS",graphicTests(E,V,BOARD),"graphic assertions");
