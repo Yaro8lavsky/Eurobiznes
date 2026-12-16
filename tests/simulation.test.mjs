@@ -36,6 +36,6 @@ console.log(JSON.stringify({games:results.length,commands:results.reduce((a,x)=>
 
 // Integration: render every actionable state before executing its command.
 let rendered=0;const phases={};
-const wrapper={...E,act(s,id,cmd){const h=V.renderGame(s,s.players[s.turn].position);if(h.includes("undefined")||!h.includes('class="board"')||V.actor(s)!==id)throw Error("Bad UI "+s.phase);phases[s.phase]=(phases[s.phase]??0)+1;rendered++;return E.act(s,id,cmd)}};
+const wrapper={...E,act(s,id,cmd){const h=V.renderGame(s,s.players[s.turn].position);if(h.includes("undefined")||!h.includes('class="board graphic-board"')||V.actor(s)!==id)throw Error("Bad UI "+s.phase);phases[s.phase]=(phases[s.phase]??0)+1;rendered++;return E.act(s,id,cmd)}};
 for(let n=2;n<=4;n++)for(let seed=1;seed<=5;seed++){const r=simulate(wrapper,R,BOARD,n,seed,20);if(r.error||!r.finished)throw Error(JSON.stringify(r))}
 console.log(JSON.stringify({uiGames:15,rendered,phases}));
