@@ -204,3 +204,25 @@ function playtestCleanup(E,V){
  return n;
 }
 console.log("PASS",playtestCleanup(E,V),"playtest cleanup assertions");
+
+function cardFirstTests(E,V,BOARD){
+ let n=0;const check=(x,m)=>{if(!x)throw Error(m);n++};
+ const s=E.start(["A","B"],11),p=s.players[s.turn];
+ let h=V.renderGame(s,1);
+ check(h.indexOf('class="panel players-panel')<h.indexOf('class="panel board-panel'),"players then board");
+ check(h.indexOf('class="panel board-panel')<h.indexOf('class="toolbar ux-toolbar'),"options at bottom");
+ check(!h.includes("AKTUALNA POZYCJA"),"no start panel");
+ for(const f of BOARD.filter(f=>s.assets[f.id])){
+  p.position=f.id;s.phase="purchase";s.pending={id:p.id,field:f.id};
+  h=V.renderGame(s,f.id);
+  const art=h.indexOf('class="landing-art"'),status=h.indexOf('class="landing-summary"');
+  check(art>=0&&art<status&&status<h.indexOf('data-action="purchase"'),"card first "+f.id);
+  check(!h.includes("Odmowa rozpoczyna aukcję"),"no duplicate purchase prompt "+f.id);
+ }
+ s.phase="manage";s.pending=null;
+ h=V.renderGame(s,p.position);
+ check(!h.includes("Zarządzaj majątkiem albo zakończ turę"),"no redundant manage prompt");
+ check(h.includes('data-action="end"'),"end available");
+ return n;
+}
+console.log("PASS",cardFirstTests(E,V,BOARD),"card-first assertions");
