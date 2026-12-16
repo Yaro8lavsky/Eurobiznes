@@ -34,7 +34,7 @@ function makeEngine(BOARD,DECKS,CONFIG,R){
    for(const t of s.queue)if(t.kind==="return")returnCard(s,t.card);
    finish(s,"last");return true
   }return false}
- function payWatch(s,watch,amount){for(const w of watch??[])if(!player(s,w.owner).bankrupt)gain(s,w.owner,Math.min(75,Math.floor(amount/2)))}
+ function payWatch(s,watch,amount){if(!watch?.length||amount<=0)return;const targets=new Set(watch.map(w=>w.target));s.watch=s.watch.filter(w=>!targets.has(w.target));for(const w of watch)if(!player(s,w.owner).bankrupt)gain(s,w.owner,Math.min(75,Math.floor(amount/2)))}
  function charge(s,t){
   if(player(s,t.from).bankrupt)return;
   if(t.to!==null&&player(s,t.to).bankrupt)t={...t,to:null};
@@ -46,7 +46,8 @@ function makeEngine(BOARD,DECKS,CONFIG,R){
  function draw(s,id,deck){
   const card=s.decks[deck].shift();require(card,"Deck exhausted");
   log(s,"draw",{id,card});const p=cardPlan(s,id,card,["A04","K15"].includes(card)?die(s):1);
-  let watch=[];if(deck==="A"){watch=s.watch.filter(w=>w.target===id);s.watch=s.watch.filter(w=>w.target!==id)}
+  // A14 waits for the next actually paid direct AWARIA charge, not a reward or a cancelled charge.
+  const watch=deck==="A"&&p.kind==="pay"?s.watch.filter(w=>w.target===id):[];
   if(p.kind==="hold"){player(s,id).held.push(card);return}
   queue(s,{kind:"return",card});
   switch(p.kind){
