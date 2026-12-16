@@ -1,5 +1,5 @@
 import * as E from "../src/engine.mjs";
-import {actor,renderGame,renderSetup,commandFrom,freshDraws,replayFrames,renderReplay,renderReplayFrame} from "./view.mjs";
+import {actor,renderGame,renderSetup,commandFrom,freshDraws,replayFrames,cameraFor,boardFrame,inlineReplayStatus} from "./view.mjs";
 const app=document.querySelector("#app");
 const KEY="watisbiznes.local.v04";
 let state=null,selected=1,partner=null,count=2,error="",deadline=null,storageWarning="";
@@ -20,21 +20,43 @@ function tick(){
 function render(){
  app.innerHTML=state?renderGame(state,selected,partner,error||storageWarning,remaining(),ui):renderSetup(count,error,!!readSaved());
 }
+function scrollToPart(selector,smooth=true){
+ const reduced=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+ if(window.matchMedia?.("(max-width: 850px)")?.matches)app.querySelector(selector)?.scrollIntoView?.({block:"start",behavior:smooth&&!reduced?"smooth":"auto"});
+}
+function showResult(){
+ const current=state.players[state.turn];
+ ui.replaying=false;ui.zoom=false;ui.reveal=true;
+ ui.focus=state.phase==="finished"?null:current.position;
+ if(window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches)ui.focus=null;
+ render();tick();scrollToPart(".decision");
+}
 function finishReplay(){
- if(timer!==null)clearTimeout(timer);timer=null;playback=null;render();tick();
- if(window.matchMedia?.("(max-width: 850px)")?.matches)app.querySelector(".decision")?.scrollIntoView?.({block:"start"});
- app.querySelector(".decision .primary:not(:disabled)")?.focus?.({preventScroll:true});
+ if(timer!==null)clearTimeout(timer);timer=null;playback=null;showResult();
 }
 function play(before,frames){
- if(!frames.length||window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches){render();tick();return;}
- playback={before,frames,index:0};app.innerHTML=renderReplay(before,frames[0]);app.querySelector('[data-action="skipReplay"]')?.focus?.();
- const advance=()=>{if(!playback)return;const next=++playback.index;if(next>=frames.length){finishReplay();return;}const content=app.querySelector("[data-replay-content]");if(!content){finishReplay();return;}content.innerHTML=renderReplayFrame(before,frames[next]);timer=setTimeout(advance,frames[next].ms);};
- timer=setTimeout(advance,frames[0].ms);
+ if(!frames.length){render();tick();if(state.phase==="roll")scrollToPart(".ux-board");return;}
+ if(window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches){showResult();return;}
+ playback={before,frames,index:0};
+ app.innerHTML=renderGame(before,before.players[before.turn].position,null,"",remaining(),{tab:"turn",replaying:true,frame:frames[0]});
+ scrollToPart(".ux-board",false);
+ const update=frame=>{
+  const stage=app.querySelector(".camera-stage"),hud=app.querySelector(".live-board-hud");
+  if(!stage||!hud){finishReplay();return false;}
+  stage.innerHTML=boardFrame(before,frame);
+  const c=["rolling","dice"].includes(frame.kind)?{scale:1,x:0,y:0}:cameraFor(frame.positions[frame.id],frame.kind==="move"?1.5:2.1);
+  stage.style.setProperty("--cam-scale",c.scale);stage.style.setProperty("--cam-x",c.x+"%");stage.style.setProperty("--cam-y",c.y+"%");
+  hud.innerHTML=inlineReplayStatus(before,frame);return true;
+ };
+ const delay=f=>f.kind==="cardFront"?350:f.kind==="cardBack"?180:f.kind==="move"?Math.min(f.ms,95):f.kind==="land"?400:Math.min(f.ms,380);
+ const advance=()=>{if(!playback)return;const next=++playback.index;if(next>=frames.length){finishReplay();return;}if(update(frames[next]))timer=setTimeout(advance,delay(frames[next]));};
+ timer=setTimeout(advance,delay(frames[0]));
 }
 function dispatch(cmd){
  if(playback)return;
  const previous=state,before=state.eventSeq;
  state=E.act(state,actor(state),cmd);error="";
+ ui.reveal=false;
  ui.draws=freshDraws(state,before);
  ui.events=state.events.filter(e=>e.seq>before);
  if(state.phase==="debt")ui.tab="assets";else if(["upgrade","sell","mortgage","redeem","liquidateGroup"].includes(cmd.type)&&state.phase==="manage")ui.tab="assets";else ui.tab="turn";
@@ -42,6 +64,7 @@ function dispatch(cmd){
  if(moved)selected=moved.field;
  else if(state.phase==="purchase"||state.phase==="auction")selected=state.pending.field;
  if(state.phase==="roll"||ui.events.some(e=>e.type==="service"))selected=state.players[state.turn].position;
+ if(state.phase==="roll"||state.phase==="finished"){ui.focus=null;ui.zoom=false;}
  partner=null;save();play(previous,replayFrames(previous,state));
 }
 function reset(){if(state&&state.phase!=="finished"&&!window.confirm("Rozpocząć nową grę? Aktualny zapis zostanie usunięty."))return;state=null;deadline=null;selected=1;partner=null;error="";ui={tab:"turn",draws:[],zoom:false};removeSave();render()}
@@ -54,9 +77,9 @@ app.addEventListener("click",ev=>{
   if(action==="reset"){reset();return}
   if(action==="resume"){const saved=readSaved();if(!saved)throw Error("Brak poprawnego zapisu.");state=saved.state;deadline=saved.deadline;selected=saved.selected??1;error="";ui={tab:state.phase==="debt"?"assets":"turn",draws:[],zoom:false};render();tick();return}
   if(!state)return;
-  if(action==="inspect"){selected=Number(el.dataset.field);error="";ui.tab="field";render();return}
-  if(action==="tab"){if(["turn","field","assets","log"].includes(el.dataset.tab)){ui.tab=el.dataset.tab;render()}return}
-  if(action==="zoom"){ui.zoom=!ui.zoom;render();return}
+  if(action==="inspect"){selected=Number(el.dataset.field);error="";ui.tab="field";render();scrollToPart(".selection");return}
+  if(action==="tab"){if(["turn","field","assets","log"].includes(el.dataset.tab)){ui.tab=el.dataset.tab;render();scrollToPart(ui.tab==="turn"?".ux-board":ui.tab==="field"?".selection":ui.tab==="assets"?".assets-panel":".log-panel")}return}
+  if(action==="zoom"){if(ui.focus){ui.focus=null;ui.zoom=false;}else ui.zoom=!ui.zoom;render();return}
   if(action==="dismissEvent"){ui.draws=ui.draws.filter(e=>e.seq!==Number(el.dataset.seq));render();return}
   if(action==="timeEnd"){if(window.confirm("Zakończyć rozgrywkę po obecnej rundzie?")){state=E.requestTimeEnd(state);save();render()}return}
   if(action==="bankrupt"&&!window.confirm("Ogłosić bankructwo? Tej decyzji nie można cofnąć."))return;
