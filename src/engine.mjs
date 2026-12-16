@@ -14,11 +14,12 @@ function makeEngine(BOARD,DECKS,CONFIG,R){
  const die=s=>1+Math.floor(random(s)*6);
  function shuffled(s,values){const a=[...values];for(let i=a.length-1;i>0;i--){const j=Math.floor(random(s)*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
  function start(names,seed=1,options={}){
-  require(integer(seed),"Invalid seed");const s={...createGame(names),version:1,rng:(seed>>>0)||1,order:[],turn:0,round:1,phase:"roll",pending:null,queue:[],decks:{},watch:[],events:[],eventSeq:0,dice:[0,0],doubles:0,extra:false,roundLimit:options.roundLimit??null,stopAfterRound:false,winners:[]};
+  require(integer(seed),"Invalid seed");const s={...createGame(names),version:1,rng:(seed>>>0)||1,order:[],turn:0,round:1,phase:"roll",pending:null,queue:[],decks:{},watch:[],events:[],eventSeq:0,dice:[0,0],doubles:0,extra:false,builds:0,roundLimit:options.roundLimit??null,stopAfterRound:false,winners:[]};
   require(s.roundLimit===null||(integer(s.roundLimit)&&s.roundLimit>0),"Invalid round limit");
   for(const p of s.players)p.attempts=0;
   s.order=shuffled(s,s.players.map(p=>p.id));s.turn=s.order[0];
   for(const d of ["A","K"])s.decks[d]=shuffled(s,DECKS[d].map(c=>c.id));
+  if(options.quickStart===true){const ids=shuffled(s,BOARD.filter(f=>f.price).map(f=>f.id));for(let i=0;i<2;i++)for(const id of s.order){const f=ids.shift();buy(s,id,f,field(f).price)}}
   log(s,"start",{order:s.order});return s;
  }
  function phase(s,name,pending=null){s.phase=name;s.pending=pending}
@@ -72,6 +73,7 @@ function makeEngine(BOARD,DECKS,CONFIG,R){
   while(s.phase==="resolve"&&s.queue.length){require(--limit>0,"Resolution loop");const t=s.queue.shift();
    if(t.kind==="return"){returnCard(s,t.card);continue}
    if(t.kind==="charge"){charge(s,t);continue}
+   if(t.kind==="auction"){openAuction(s,t.field,t.after);continue}
    if(player(s,t.id).bankrupt)continue;
    if(t.kind==="land")land(s,t.id);
    else if(t.kind==="serviceMove"){const p=player(s,t.id);p.waiting=false;p.attempts=0;const m=move(p.position,t.steps);travel(s,t.id,m.position,m.bonus);queue(s,{kind:"land",id:t.id})}
@@ -81,18 +83,18 @@ function makeEngine(BOARD,DECKS,CONFIG,R){
  }
  function buy(s,id,f,amount){require(s.assets[f].owner===null,"Already owned");transfer(s,id,null,amount);s.assets[f].owner=id;log(s,"buy",{id,field:f,amount})}
  function nextAuction(s,a,after){
-  a.eligible=a.eligible.filter(id=>!player(s,id).bankrupt&&(id===a.leader||player(s,id).cash>a.bid));
+  a.eligible=a.eligible.filter(id=>!player(s,id).bankrupt&&(id===a.leader||player(s,id).cash>=Math.max(a.minimum,a.bid+1)));
   const others=a.eligible.filter(id=>id!==a.leader);
   if(!others.length){if(a.leader!==null)buy(s,a.leader,a.field,a.bid);drain(s);return}
   const index=s.order.indexOf(after);
   for(let i=1;i<=s.order.length;i++){const id=s.order[(index+i)%s.order.length];if(others.includes(id)){a.actor=id;phase(s,"auction",a);return}}
   fail("Auction stuck")
  }
- function openAuction(s,f,id){nextAuction(s,{field:f,bid:0,leader:null,eligible:live(s).filter(p=>p.cash>0).map(p=>p.id)},id)}
+ function openAuction(s,f,id){nextAuction(s,{field:f,bid:0,minimum:Math.ceil(field(f).price/2),leader:null,eligible:live(s).filter(p=>p.cash>=Math.ceil(field(f).price/2)).map(p=>p.id)},id)}
  function nextTurn(s){
   if(checkLast(s))return;const i=s.order.indexOf(s.turn);let j=i+1;while(j<s.order.length&&player(s,s.order[j]).bankrupt)j++;
   if(j===s.order.length){if(s.stopAfterRound||(s.roundLimit!==null&&s.round>=s.roundLimit)){finish(s,"time");return}s.round++;j=0;while(player(s,s.order[j]).bankrupt)j++}
-  s.turn=s.order[j];s.doubles=0;s.extra=false;phase(s,"roll");log(s,"turn",{id:s.turn,round:s.round})
+  s.turn=s.order[j];s.doubles=0;s.extra=false;s.builds=0;phase(s,"roll");log(s,"turn",{id:s.turn,round:s.round})
  }
  function roll(s,id){
   const p=player(s,id);s.dice=[die(s),die(s)];const total=s.dice[0]+s.dice[1],double=s.dice[0]===s.dice[1];s.extra=false;log(s,"roll",{id,dice:s.dice});
@@ -110,7 +112,7 @@ function makeEngine(BOARD,DECKS,CONFIG,R){
   const p=player(s,id),a=s.assets[f],b=field(f);require(a&&a.owner===id,"Not owner");
   if(action==="mortgage"){require(mortgageAllowed(s,f,id),"Mortgage forbidden");a.mortgaged=true;gain(s,id,b.mortgage)}
   else if(action==="redeem"){require(a.mortgaged&&p.cash>=redemption(f),"Redemption forbidden");transfer(s,id,null,redemption(f));a.mortgaged=false}
-  else {const delta=action==="upgrade"?1:-1;require(upgradeAllowed(s,f,id,delta),"Construction forbidden");if(delta===1)transfer(s,id,null,b.upgrade);else gain(s,id,b.upgrade/2);a.level+=delta}
+  else {const delta=action==="upgrade"?1:-1;require(upgradeAllowed(s,f,id,delta),"Construction forbidden");if(delta===1){transfer(s,id,null,b.upgrade);s.builds++}else gain(s,id,b.upgrade/2);a.level+=delta}
   log(s,action,{id,field:f})
  }
  function tradeSide(s,id,x){
@@ -120,9 +122,12 @@ function makeEngine(BOARD,DECKS,CONFIG,R){
   for(const f of x.fields){require(s.assets[f]?.owner===id&&s.assets[f].level===0&&groupFields(f).every(g=>s.assets[g.id].level===0),"Invalid trade property")}
   for(const c of x.cards)require(p.held.includes(c),"Invalid trade card");
  }
+ function mortgageFee(s,fields){return fields.reduce((n,f)=>n+(s.assets[f].mortgaged?Math.ceil(field(f).mortgage/10):0),0)}
+ function validateTrade(s,t){const {from,to,give,take}=t;tradeSide(s,from,give);tradeSide(s,to,take);const credit=t.credit??0;require(integer(credit)&&credit>=0,"Invalid debt credit");if(credit){const d=t.resume?.pending;require(t.resume?.phase==="debt"&&d.from===from&&d.to===to&&credit<=d.amount&&give.fields.length>0,"Invalid debt settlement")};require(player(s,from).cash-give.cash+take.cash>=mortgageFee(s,take.fields)&&player(s,to).cash-take.cash+give.cash>=mortgageFee(s,give.fields),"Mortgage transfer fee not affordable")}
  function applyTrade(s,t){
-  const {from,to,give,take}=t;tradeSide(s,from,give);tradeSide(s,to,take);
-  transfer(s,from,to,give.cash);transfer(s,to,from,take.cash);
+  const {from,to,give,take}=t;validateTrade(s,t);
+  const feeFrom=mortgageFee(s,take.fields),feeTo=mortgageFee(s,give.fields);
+  transfer(s,from,to,give.cash);transfer(s,to,from,take.cash);if(feeFrom)transfer(s,from,null,feeFrom);if(feeTo)transfer(s,to,null,feeTo);
   for(const [a,b,x] of [[from,to,give],[to,from,take]]){
    for(const f of x.fields)s.assets[f].owner=b;
    for(const c of x.cards){const p=player(s,a);p.held.splice(p.held.indexOf(c),1);player(s,b).held.push(c)}
@@ -135,9 +140,10 @@ function makeEngine(BOARD,DECKS,CONFIG,R){
   require(possible<t.amount,"Liquidate assets before bankruptcy");
   for(const f of BOARD){const a=s.assets[f.id];if(a?.owner===id&&a.level){gain(s,id,f.upgrade*a.level/2);a.level=0}}
   const paid=Math.min(p.cash,t.amount);transfer(s,id,to,p.cash);payWatch(s,t.watch,paid);
-  for(const a of Object.values(s.assets))if(a.owner===id){a.owner=to;if(to===null)a.mortgaged=false}
+  const seized=[];for(const [f,a] of Object.entries(s.assets))if(a.owner===id){a.owner=to;if(to===null){a.mortgaged=false;seized.push(Number(f))}}
   for(const c of p.held)returnCard(s,c);p.held=[];p.bankrupt=true;p.waiting=false;s.watch=s.watch.filter(w=>w.owner!==id&&w.target!==id);log(s,"bankruptcy",{id,to});
   if(checkLast(s))return;
+  if(seized.length)queue(s,...seized.map(field=>({kind:"auction",field,after:id})));
   drain(s);if(current(s).bankrupt&&s.phase==="manage")nextTurn(s)
  }
  function act(state,actor,cmd){
@@ -148,10 +154,10 @@ function makeEngine(BOARD,DECKS,CONFIG,R){
   switch(cmd.type){
    case "roll":require(s.phase==="roll","Wrong phase");roll(s,actor);break;
    case "leaveService":require(s.phase==="roll"&&p.waiting,"Not waiting");if(cmd.card)useHeld(s,actor,"A16");else transfer(s,actor,null,50);p.waiting=false;p.attempts=0;break;
-   case "purchase":require(s.phase==="purchase","Wrong phase");if(cmd.buy){buy(s,actor,t.field,field(t.field).price);drain(s)}else openAuction(s,t.field,actor);break;
-   case "bid":case "pass":require(s.phase==="auction","Wrong phase");if(cmd.type==="bid"){require(integer(cmd.amount)&&cmd.amount>t.bid&&cmd.amount<=p.cash,"Invalid bid");t.bid=cmd.amount;t.leader=actor;log(s,"bid",{id:actor,amount:cmd.amount})}else t.eligible=t.eligible.filter(x=>x!==actor);nextAuction(s,t,actor);break;
+   case "purchase":require(s.phase==="purchase"&&typeof cmd.buy==="boolean","Wrong phase or invalid choice");if(cmd.buy){buy(s,actor,t.field,field(t.field).price);drain(s)}else openAuction(s,t.field,actor);break;
+   case "bid":case "pass":require(s.phase==="auction","Wrong phase");if(cmd.type==="bid"){require(integer(cmd.amount)&&cmd.amount>=Math.max(t.minimum,t.bid+1)&&cmd.amount<=p.cash,"Invalid bid");t.bid=cmd.amount;t.leader=actor;log(s,"bid",{id:actor,amount:cmd.amount})}else t.eligible=t.eligible.filter(x=>x!==actor);nextAuction(s,t,actor);break;
    case "target":require(s.phase==="target"&&t.plan.eligible.includes(cmd.target),"Invalid target");if(t.plan.kind==="watch")s.watch.push({owner:actor,target:cmd.target});else {if(t.plan.bankBonus)gain(s,actor,t.plan.bankBonus);queue(s,{kind:"charge",from:cmd.target,to:t.plan.recipient,amount:t.plan.amount})}drain(s);break;
-   case "shield":require(s.phase==="shield","Wrong phase");if(cmd.use)useHeld(s,actor,t.shield);else queue(s,{...t,shield:null});drain(s);break;
+   case "shield":require(s.phase==="shield"&&typeof cmd.use==="boolean","Wrong phase or invalid choice");if(cmd.use)useHeld(s,actor,t.shield);else queue(s,{...t,shield:null});drain(s);break;
    case "upgrade":case "sell":case "mortgage":case "redeem":
     require(s.phase==="manage"||(s.phase==="debt"&&["sell","mortgage"].includes(cmd.type)),"Wrong phase");liquidation(s,actor,cmd.type,cmd.field);break;
    case "liquidateGroup":{
@@ -162,8 +168,8 @@ function makeEngine(BOARD,DECKS,CONFIG,R){
    }
    case "settle":require(s.phase==="debt"&&p.cash>=t.amount,"Cannot settle");transfer(s,actor,t.to,t.amount);payWatch(s,t.watch,t.amount);drain(s);break;
    case "bankrupt":require(s.phase==="debt","Wrong phase");bankrupt(s,t);break;
-   case "offer":{require(["manage","debt"].includes(s.phase)&&cmd.to!==actor&&player(s,cmd.to)&&!player(s,cmd.to).bankrupt,"Invalid offer");tradeSide(s,actor,cmd.give);tradeSide(s,cmd.to,cmd.take);require(cmd.give.cash+cmd.take.cash+cmd.give.fields.length+cmd.take.fields.length+cmd.give.cards.length+cmd.take.cards.length>0,"Empty trade");phase(s,"trade",{from:actor,to:cmd.to,give:cmd.give,take:cmd.take,resume:{phase:s.phase,pending:t}});break}
-   case "respond":require(s.phase==="trade","Wrong phase");if(cmd.accept)applyTrade(s,t);phase(s,t.resume.phase,t.resume.pending);break;
+   case "offer":{require(["manage","debt"].includes(s.phase)&&cmd.to!==actor&&player(s,cmd.to)&&!player(s,cmd.to).bankrupt,"Invalid offer");tradeSide(s,actor,cmd.give);tradeSide(s,cmd.to,cmd.take);require(cmd.give.cash+cmd.take.cash+cmd.give.fields.length+cmd.take.fields.length+cmd.give.cards.length+cmd.take.cards.length>0,"Empty trade");const proposal={from:actor,to:cmd.to,give:cmd.give,take:cmd.take,credit:cmd.credit??0,resume:{phase:s.phase,pending:t}};validateTrade(s,proposal);phase(s,"trade",proposal);break}
+   case "respond":require(s.phase==="trade"&&typeof cmd.accept==="boolean","Wrong phase or invalid choice");if(cmd.accept)applyTrade(s,t);phase(s,t.resume.phase,t.resume.pending);if(cmd.accept&&t.credit){s.pending.amount-=t.credit;log(s,"debtCredit",{from:t.from,to:t.to,amount:t.credit});if(s.pending.amount===0)drain(s)}break;
    case "end":require(s.phase==="manage","Wrong phase");if(s.extra&&!p.waiting){s.extra=false;phase(s,"roll")}else nextTurn(s);break;
    default:fail("Unknown command")
   }
@@ -173,6 +179,7 @@ function makeEngine(BOARD,DECKS,CONFIG,R){
  function requestTimeEnd(state){const s=copy(state);if(s.phase!=="finished"){s.stopAfterRound=true;s.version++}return s}
  function assertState(s){
   require(s.players.every(p=>integer(p.cash)&&p.cash>=0&&integer(p.position)&&p.position>=1&&p.position<=40),"Invalid player state");
+  require(integer(s.builds)&&s.builds>=0&&s.builds<=CONFIG.buildLimit,"Invalid build counter");
   require(supply(s).modernizations>=0&&supply(s).premium>=0,"Negative stock");
   for(const [id,a] of Object.entries(s.assets)){
    require(integer(a.level)&&a.level>=0&&a.level<=5,"Invalid level");require(a.owner===null?(!a.mortgaged&&!a.level):!!player(s,a.owner)&&!player(s,a.owner).bankrupt,"Invalid owner");
