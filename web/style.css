@@ -98,3 +98,16 @@ body:has(#app.game-running)>header{display:none}
  .ux-layout .decision:has(.roll-actions){padding:8px}
  .ux-layout .decision .event-stack .event-art,.held-card .event-art{width:100%;max-width:390px}
 }
+
+/* Card first: art is the headline, actions and minimal dynamic context follow. */
+.location-panel{border:0;padding:0;background:transparent;margin:0 0 8px}
+.location-panel .landing-art{display:block;width:100%;max-width:520px;margin:0 auto 8px}
+.landing-summary{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 12px;font-size:14px;padding:4px 0}
+.landing-summary .location-cash{margin:0;display:grid;gap:4px;font-size:14px}
+.compact-actions button{flex:1}
+.board-tools{margin:5px 0 0}.board-tools small{color:#62695c}
+.board-tools .small-button{min-height:32px;padding:4px 8px}
+.board-hud{padding:4px 0}
+.ux-side .decision{padding:8px}
+.decision-prompt{margin:5px 0 9px}
+@media(max-width:850px){.ux-layout .decision .compact-actions{display:flex;flex-wrap:wrap}.compact-actions button{min-height:48px}.ux-board .board-tools{margin:4px 0 0}.ux-board{padding:5px}.location-panel .landing-art{max-width:100%}}
