@@ -1,5 +1,5 @@
 import * as E from "../src/engine.mjs";
-import {actor,renderGame,renderSetup,commandFrom,freshDraws,replayFrames,cameraFor,boardFrame,inlineReplayStatus} from "./view.mjs?v=074";
+import {actor,renderGame,renderSetup,commandFrom,freshDraws,replayFrames,cameraFor,boardFrame,inlineReplayStatus,financialNotices} from "./view.mjs?v=075";
 const app=document.querySelector("#app");
 const KEY="watisbiznes.local.v04";
 let state=null,selected=1,partner=null,count=2,error="",deadline=null,storageWarning="";
@@ -8,7 +8,7 @@ let playback=null,timer=null;
 function readSaved(){
  try{const x=JSON.parse(localStorage.getItem(KEY)||"null");if(!x||x.schema!==1)return null;E.assertState(x.state);return x}catch{return null}
 }
-function save(){try{if(state)localStorage.setItem(KEY,JSON.stringify({schema:1,state,deadline,selected}));storageWarning=""}catch{storageWarning="Nie można zapisać gry w tej przeglądarce."}}
+function save(){try{if(state)localStorage.setItem(KEY,JSON.stringify({schema:1,state,deadline,selected,finance:ui.finance??[]}));storageWarning=""}catch{storageWarning="Nie można zapisać gry w tej przeglądarce."}}
 function removeSave(){try{localStorage.removeItem(KEY)}catch{}}
 function remaining(){return deadline===null?null:Math.max(0,Math.ceil((deadline-Date.now())/1000))}
 function tick(){
@@ -21,6 +21,7 @@ function render(){
  app.classList.toggle("game-running",!!state);
  const header=document.querySelector("body > header");if(header)header.hidden=!!state;
  app.innerHTML=state?renderGame(state,selected,partner,error||storageWarning,remaining(),ui):renderSetup(count,error,!!readSaved());
+ if(state&&ui.finance?.length){for(const child of app.children)if(!child.classList.contains("finance-overlay"))child.inert=true;app.querySelector(".finance-ok")?.focus({preventScroll:true});}
 }
 function scrollToPart(selector,smooth=true){
  const reduced=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
@@ -55,12 +56,13 @@ function play(before,frames){
  timer=setTimeout(advance,delay(frames[0]));
 }
 function dispatch(cmd){
- if(playback)return;
+ if(playback||ui.finance?.length)return;
  const previous=state,before=state.eventSeq;
  state=E.act(state,actor(state),cmd);error="";
  ui.reveal=false;
  ui.draws=freshDraws(state,before);
  ui.events=state.events.filter(e=>e.seq>before);
+ ui.finance=financialNotices(previous,state);
  if(state.phase==="debt")ui.tab="assets";else if(["upgrade","sell","mortgage","redeem","liquidateGroup"].includes(cmd.type)&&state.phase==="manage")ui.tab="assets";else ui.tab="turn";
  const moved=state.events.filter(e=>e.seq>before&&e.type==="land").at(-1);
  if(moved)selected=moved.field;
@@ -76,8 +78,10 @@ app.addEventListener("click",ev=>{
   const action=el.dataset.action;
   if(action==="skipReplay"){if(playback)finishReplay();return}
   if(playback)return;
+  if(action==="ackFinance"){if(ui.finance?.length){ui.finance=[];save();render();scrollToPart(".decision");}return}
+  if(ui.finance?.length)return;
   if(action==="reset"){reset();return}
-  if(action==="resume"){const saved=readSaved();if(!saved)throw Error("Brak poprawnego zapisu.");state=saved.state;deadline=saved.deadline;selected=saved.selected??1;error="";ui={tab:state.phase==="debt"?"assets":"turn",draws:[],zoom:false};render();tick();scrollToPart(".ux-players",false);return}
+  if(action==="resume"){const saved=readSaved();if(!saved)throw Error("Brak poprawnego zapisu.");state=saved.state;deadline=saved.deadline;selected=saved.selected??1;error="";ui={tab:state.phase==="debt"?"assets":"turn",draws:[],zoom:false,finance:Array.isArray(saved.finance)?saved.finance:[]};render();tick();scrollToPart(ui.finance.length?".decision":".ux-players",false);return}
   if(!state)return;
   if(action==="inspect"){selected=Number(el.dataset.field);error="";ui.tab="field";render();scrollToPart(".selection");return}
   if(action==="tab"){if(["turn","field","assets","cards","log"].includes(el.dataset.tab)){ui.tab=el.dataset.tab;render();scrollToPart(ui.tab==="turn"?".ux-players":ui.tab==="field"?".selection":ui.tab==="assets"?".assets-panel":ui.tab==="cards"?".cards-panel":".log-panel")}return}
@@ -89,14 +93,14 @@ app.addEventListener("click",ev=>{
  }catch(e){error=e.message;render()}
 });
 app.addEventListener("change",ev=>{
- if(playback)return;
+ if(playback||ui.finance?.length)return;
  const el=ev.target;
  if(el.dataset.change==="count"){const old=new FormData(el.form);count=Number(el.value);render();for(let i=0;i<count;i++){const f=app.querySelector('[name="name'+i+'"]');if(old.has("name"+i))f.value=old.get("name"+i)}app.querySelector('[name="mode"]').value=old.get("mode");app.querySelector('[name="quickStart"]').checked=old.has("quickStart")}
  if(el.dataset.change==="field"){selected=Number(el.value);ui.tab="field";render();scrollToPart(".selection")}
  if(el.dataset.change==="partner"){partner=Number(el.value);render();const details=app.querySelector(".trade");if(details)details.open=true}
 });
 app.addEventListener("submit",ev=>{
- const form=ev.target;if(!form.dataset.form)return;ev.preventDefault();if(playback)return;
+ const form=ev.target;if(!form.dataset.form)return;ev.preventDefault();if(playback||ui.finance?.length)return;
  try{
   const fd=new FormData(form);
   if(form.dataset.form==="start"){
