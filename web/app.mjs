@@ -23,10 +23,12 @@ function dispatch(cmd){
  const before=state.eventSeq;
  state=E.act(state,actor(state),cmd);error="";
  ui.draws=freshDraws(state,before);
+ ui.events=state.events.filter(e=>e.seq>before);
  if(state.phase==="debt")ui.tab="assets";else if(["upgrade","sell","mortgage","redeem","liquidateGroup"].includes(cmd.type)&&state.phase==="manage")ui.tab="assets";else ui.tab="turn";
  const moved=state.events.filter(e=>e.seq>before&&e.type==="land").at(-1);
  if(moved)selected=moved.field;
  else if(state.phase==="purchase"||state.phase==="auction")selected=state.pending.field;
+ if(state.phase==="roll"||ui.events.some(e=>e.type==="service"))selected=state.players[state.turn].position;
  partner=null;save();render();tick();
 }
 function reset(){if(state&&state.phase!=="finished"&&!window.confirm("Rozpocząć nową grę? Aktualny zapis zostanie usunięty."))return;state=null;deadline=null;selected=1;partner=null;error="";ui={tab:"turn",draws:[],zoom:false};removeSave();render()}
