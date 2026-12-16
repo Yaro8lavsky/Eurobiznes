@@ -226,3 +226,32 @@ function cardFirstTests(E,V,BOARD){
  return n;
 }
 console.log("PASS",cardFirstTests(E,V,BOARD),"card-first assertions");
+
+function financeTests(E,V){
+ let n=0;const check=(x,m)=>{if(!x)throw Error(m);n++};
+ const b=E.start(["A","B"],11),p=b.players[b.turn],other=1-p.id;
+ b.assets[17].owner=other;
+ const after=events=>({...b,events:[...b.events,...events.map((e,i)=>({...e,seq:b.eventSeq+i+1}))]});
+ const result=events=>V.financialNotices(b,after(events));
+ let f=result([{type:"gain",id:p.id,amount:200},{type:"move",id:p.id,position:2,bonus:200},{type:"land",id:p.id,field:17},{type:"payment",from:p.id,to:other,amount:14}]);
+ check(f.length===2&&f[0].kind==="start"&&f[0].amount===200,"real START");
+ check(f[1].kind==="rent"&&f[1].field===17&&f[1].amount===-14,"real rent");
+ let h=V.renderFinancePopup(b,f);check(h.includes("Przejście przez START")&&h.includes("+200 W")&&h.includes("Opłata za Legnica")&&h.includes("−14 W"),"both actual messages");
+ check(h.includes('data-action="ackFinance"')&&!h.includes('data-action="settle"'),"ack only");
+ check(V.renderGame(b,1,null,"",null,{finance:f}).includes("finance-overlay"),"popup in game");
+ check(!V.renderGame(b).includes("finance-overlay"),"no old popup");
+ check(result([{type:"gain",id:p.id,amount:200},{type:"draw",id:p.id,card:"K02"}])[0].kind==="gain","200 other reward not START");
+ check(result([{type:"land",id:p.id,field:17},{type:"draw",id:p.id,card:"A01"},{type:"payment",from:p.id,to:other,amount:14}])[0].kind==="payment","card payment not rent");
+ check(result([{type:"payment",from:p.id,to:null,amount:180},{type:"buy",id:p.id,field:17,amount:180}]).length===0,"no duplicate purchase notice");
+ check(result([{type:"payment",from:p.id,to:null,amount:0}]).length===0,"zero excluded");
+ check(result([{type:"land",id:p.id,field:17}]).length===0,"no claim unpaid debt paid");
+ check(V.financialNotices(b,b).length===0,"no historical finance");
+ for(let seed=1;seed<=60;seed++){
+  const start=E.start(["A","B"],seed);start.players[start.turn].position=39;
+  const end=E.act(start,start.turn,{type:"roll"}),notices=V.financialNotices(start,end);
+  const move=end.events.find(e=>e.seq>start.eventSeq&&e.type==="move"&&e.bonus>0);
+  if(move)check(notices.some(x=>x.kind==="start"&&x.amount===move.bonus),"actual start "+seed);
+ }
+ return n;
+}
+console.log("PASS",financeTests(E,V),"finance feedback assertions");
