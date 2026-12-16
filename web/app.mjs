@@ -1,5 +1,5 @@
 import * as E from "../src/engine.mjs";
-import {actor,renderGame,renderSetup,commandFrom,freshDraws,replayFrames,cameraFor,boardFrame,inlineReplayStatus} from "./view.mjs";
+import {actor,renderGame,renderSetup,commandFrom,freshDraws,replayFrames,cameraFor,boardFrame,inlineReplayStatus} from "./view.mjs?v=074";
 const app=document.querySelector("#app");
 const KEY="watisbiznes.local.v04";
 let state=null,selected=1,partner=null,count=2,error="",deadline=null,storageWarning="";
@@ -19,6 +19,7 @@ function tick(){
 }
 function render(){
  app.classList.toggle("game-running",!!state);
+ const header=document.querySelector("body > header");if(header)header.hidden=!!state;
  app.innerHTML=state?renderGame(state,selected,partner,error||storageWarning,remaining(),ui):renderSetup(count,error,!!readSaved());
 }
 function scrollToPart(selector,smooth=true){
