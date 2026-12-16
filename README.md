@@ -1,4 +1,4 @@
-# Watisbiznes
+# EUROBIZNES
 ## WATIS - Gra o przetrwanie na stacji
 
 Projekt wewnętrzny, poufny. Nie publikować materiałów ani danych bez zgody właściciela.
