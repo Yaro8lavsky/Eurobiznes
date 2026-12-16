@@ -757,4 +757,4 @@ export const DECKS = {
     }
   ]
 };
-export const CONFIG = Object.freeze({minPlayers:2,maxPlayers:4,initialCash:1500,startBonus:200,serviceFee:50,modernizations:40,premium:12});
+export const CONFIG = Object.freeze({minPlayers:2,maxPlayers:4,initialCash:1500,startBonus:200,serviceFee:50,modernizations:32,premium:12,buildLimit:3});
