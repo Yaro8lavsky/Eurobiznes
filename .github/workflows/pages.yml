@@ -1,0 +1,66 @@
+name: Publish WATISBIZNES
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test game
+        run: npm test
+      - name: Prepare only public game files
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p _site/web _site/src _site/assets/watis/{properties,events,backs,tokens}
+          cp index.html _site/index.html
+          cp web/style.css _site/web/
+          for file in web/app.mjs web/view.mjs src/data.mjs src/rules.mjs src/engine.mjs; do
+            sed 's/\.mjs"/.js"/g; s/\.mjs\x27/.js\x27/g' "$file" > "_site/${file%.mjs}.js"
+          done
+          sed -i 's|./web/app.mjs|./web/app.js|g' _site/index.html
+          cp assets/watis/board.webp _site/assets/watis/
+          for folder in properties events backs tokens; do
+            cp assets/watis/"$folder"/*.webp _site/assets/watis/"$folder"/
+          done
+          test "$(find _site/assets/watis -type f -name '*.webp' | wc -l)" -eq 68
+          test -f _site/assets/watis/tokens/udt.webp
+          touch _site/.nojekyll
+          printf 'User-agent: *\nDisallow: /\n' > _site/robots.txt
+          printf '{"type":"module"}\n' > _site/package.json
+          node --input-type=module -e 'await import("./_site/web/view.js"); await import("./_site/src/engine.js")'
+          rm _site/package.json
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+      contents: read
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
