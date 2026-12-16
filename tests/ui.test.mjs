@@ -104,3 +104,37 @@ function focusTests(E,V,BOARD){
  return n;
 }
 console.log("PASS",focusTests(E,V,BOARD),"gameplay focus assertions");
+
+function replayTests(E,V){
+ let n=0;const check=(x,m)=>{if(!x)throw Error(m);n++};
+ const b=E.start(["A","B"],11),p=b.players[b.turn];p.position=39;
+ const make=events=>V.replayFrames(b,{...b,events:[...b.events,...events.map((e,i)=>({...e,id:p.id,seq:b.eventSeq+i+1}))]});
+ let f=make([{type:"roll",dice:[2,3]},{type:"move",position:4},{type:"land",field:4}]);
+ check(f.map(x=>x.kind).join(",")==="rolling,dice,move,move,move,move,move,land","ordered ordinary roll");
+ check(f.filter(x=>x.kind==="move").map(x=>x.positions[p.id]).join(",")==="40,1,2,3,4","wrap around start");
+ check(f[1].dice.join(",")==="2,3","real dice");
+ check(p.position===39,"unchanged source");
+ f=make([{type:"draw",card:"A08"},{type:"move",position:36},{type:"land",field:36}]);
+ check(f.map(x=>x.kind).join(",")==="cardBack,cardFront,move,move,move,land","backwards card");
+ check(f.filter(x=>x.kind==="move").map(x=>x.positions[p.id]).join(",")==="38,37,36","backwards path");
+ check(V.renderReplay(b,f[0]).includes("backs/A.webp"),"actual back");
+ check(V.renderReplayFrame(b,f[1]).includes("events/A08.webp"),"actual front");
+ check(V.renderReplay(b,f[0]).includes("skipReplay"),"skip available");
+ check(!V.renderReplay(b,f[0]).includes('data-action="roll"'),"no duplicate roll action");
+ f=make([{type:"draw",card:"K12"},{type:"move",position:3},{type:"land",field:3},{type:"draw",card:"K02"}]);
+ check(f.filter(x=>x.kind==="move").map(x=>x.positions[p.id]).join(",")==="40,1,2,3","next control across start");
+ check(f.at(-1).card==="K02","chain draws");
+ f=make([{type:"draw",card:"A09"},{type:"service"}]);
+ check(f.at(-1).kind==="service"&&f.at(-1).positions[p.id]===11,"service transfer");
+ f=make([{type:"draw",card:"A07"},{type:"move",position:26}]);check(f.at(-1).kind==="transfer","direct card transfer");
+ f=make([{type:"roll",dice:[1,3]}]);check(f.length===2,"failed service attempt no false movement");
+ check(make([{type:"payment",from:p.id,to:null,amount:50}]).length===0,"payment no replay");
+ check(V.replayFrames(b,b).length===0,"no historical replay");
+ for(let seed=1;seed<=60;seed++){
+  const start=E.start(["A","B","C"],seed),end=E.act(start,start.turn,{type:"roll"}),frames=V.replayFrames(start,end);
+  check(frames[1].dice.join(",")===end.dice.join(","),"real roll "+seed);
+  check(frames.at(-1).positions.every((pos,i)=>pos===end.players[i].position),"real final position "+seed);
+ }
+ return n;
+}
+console.log("PASS",replayTests(E,V),"replay assertions");
