@@ -4,12 +4,14 @@
 Projekt wewnętrzny, poufny. Nie publikować materiałów ani danych bez zgody właściciela.
 Gra przeglądarkowa dla 2-4 osób, inspirowana Eurobiznesem. Wszystkie wartości są fikcyjne.
 
-Status: v0.2.0-alpha - kanoniczne dane, reguły i silnik rozgrywki. Interfejs i multiplayer nie są jeszcze wdrożone.
+Status: v0.3.0-alpha - lokalna wersja przeglądarkowa hot-seat dla 2-4 osób. Multiplayer internetowy i docelowa oprawa graficzna nie są jeszcze wdrożone.
 
 Źródło: MASTER v1.0 z 10.12.2026 i dostarczone grafiki. Reguły tekstowe mają pierwszeństwo nad grafiką.
 - `src/data.mjs`: kanoniczne pola, stawki, talie.
 - `src/rules.mjs`: czyste reguły i plany efektów kart, niezależne od UI.
 - `src/engine.mjs`: serializowalny silnik gry (tury, aukcje, długi, handel, karty, bankructwa).
+- `index.html`, `web/`: interfejs gry, plansza i kontroler.
+- `scripts/serve.mjs`: serwer lokalny (tylko 127.0.0.1).
 - `tests/`: testy.
 - `docs/`: decyzje projektowe i audyt.
 
@@ -19,5 +21,18 @@ Nie umieszczać sekretów ani oryginalnej dokumentacji służbowej w publicznym 
 ## Testy
 Node.js 20+: `npm test` (bez zależności). 215 asercji reguł z v0.1, 20 asercji scenariuszy v0.2, 180 partii botów, 113397 poleceń, wszystkie 32 karty w symulacjach. Testy wykonano w V8 na kodzie odczytanym z repozytorium. Szczegóły: `docs/TEST_REPORT_V02.json`. Node/CI i testy wieloklientowe pozostają odrębnymi etapami.
 
+## Uruchomienie lokalne (Windows)
+W PowerShell, po zainstalowaniu Git i Node.js 20+:
+```powershell
+git clone https://github.com/Yaro8lavsky/Watisbiznes.git
+Set-Location Watisbiznes
+npm test
+npm start
+```
+W drugim oknie: `Start-Process http://127.0.0.1:8080`. Jeśli repo już sklonowano, zamiast clone użyj git pull. W razie ograniczeń PowerShell użyj npm.cmd. Bez instalacji zależności. Serwer wyłącznie lokalny; nie publikować na GitHub Pages.
+
+## v0.3 - weryfikacja
+49 asercji widoków i mapowania akcji, 15 partii integracyjnych (2795 renderów), składnia kontrolera sprawdzona w V8. Nie przeprowadzono realnego testu DOM/kliknięć, zapisu w przeglądarce ani urządzenia mobilnego. Zapis localStorage jest tylko lokalny i nie jest bezpiecznym stanem multiplayer. Grafika CSS jest tymczasowa.
+
 ## Następny etap
-Lokalna przeglądarkowa wersja hot-seat: plansza 40 pól, panel decyzji, aukcje, zarządzanie majątkiem i dziennik. Dopiero potem adapter sieciowy, prywatny deployment i testy wieloklientowe. Nie udostępniać klientom stanu RNG, przyszłych kart ani funkcji zakończenia czasowego bez autoryzacji serwerowej.
+Test przeglądarkowy (desktop i telefon), poprawki UX, zasoby graficzne WATIS, a następnie adapter autorytatywnego backendu pokojów. Nie ujawniać klientom RNG ani przyszłych kart. Lokalny tryb 90 minut liczy czas rzeczywisty, także po zamknięciu karty.
