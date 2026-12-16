@@ -10,7 +10,7 @@ function simulate(E,R,BOARD,n,seed,roundLimit=80){
   let cmd;const owns=BOARD.filter(f=>s.assets[f.id]?.owner===id);
   if(s.phase==="roll")cmd=p.waiting&&p.held.includes("A16")?{type:"leaveService",card:true}:p.waiting&&p.cash>350?{type:"leaveService"}:{type:"roll"};
   if(s.phase==="purchase")cmd={type:"purchase",buy:p.cash>=R.field(t.field).price+100};
-  if(s.phase==="auction"){const max=Math.min(p.cash-75,Math.floor(R.field(t.field).price*.85));cmd=t.bid+20<=max?{type:"bid",amount:t.bid+20}:{type:"pass"}}
+  if(s.phase==="auction"){const max=Math.min(p.cash-75,Math.floor(R.field(t.field).price*.85));const offer=Math.max(t.minimum,t.bid+20);cmd=offer<=max?{type:"bid",amount:offer}:{type:"pass"}}
   if(s.phase==="target")cmd={type:"target",target:pick(t.plan.eligible)};
   if(s.phase==="shield")cmd={type:"shield",use:true};
   if(s.phase==="debt"){
