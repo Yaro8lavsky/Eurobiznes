@@ -37,7 +37,7 @@ export function upgradeAllowed(s,id,player,delta=1){
  const levels=g.map(x=>x.id===id?next:s.assets[x.id].level);
  if(Math.max(...levels)-Math.min(...levels)>1)return false;
  const stock=supply(s);
- if(delta===1)return p.cash>=f.upgrade&&(next===5?stock.premium>0:stock.modernizations>0);
+ if(delta===1)return (s.builds??0)<CONFIG.buildLimit&&p.cash>=f.upgrade&&(next===5?stock.premium>0:stock.modernizations>0);
  return a.level!==5||stock.modernizations>=4;
 }
 
