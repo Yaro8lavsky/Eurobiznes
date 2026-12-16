@@ -1,9 +1,10 @@
 import * as E from "../src/engine.mjs";
-import {actor,renderGame,renderSetup,commandFrom,freshDraws} from "./view.mjs";
+import {actor,renderGame,renderSetup,commandFrom,freshDraws,replayFrames,renderReplay,renderReplayFrame} from "./view.mjs";
 const app=document.querySelector("#app");
 const KEY="watisbiznes.local.v04";
 let state=null,selected=1,partner=null,count=2,error="",deadline=null,storageWarning="";
 let ui={tab:"turn",draws:[],zoom:false};
+let playback=null,timer=null;
 function readSaved(){
  try{const x=JSON.parse(localStorage.getItem(KEY)||"null");if(!x||x.schema!==1)return null;E.assertState(x.state);return x}catch{return null}
 }
@@ -11,7 +12,7 @@ function save(){try{if(state)localStorage.setItem(KEY,JSON.stringify({schema:1,s
 function removeSave(){try{localStorage.removeItem(KEY)}catch{}}
 function remaining(){return deadline===null?null:Math.max(0,Math.ceil((deadline-Date.now())/1000))}
 function tick(){
- if(!state||deadline===null||state.phase==="finished")return;
+ if(playback||!state||deadline===null||state.phase==="finished")return;
  if(remaining()===0&&!state.stopAfterRound){state=E.requestTimeEnd(state);save();render();return}
  const el=app.querySelector(".ticker");
  if(el){const n=remaining();el.textContent=n===0?"Kończymy rundę":Math.floor(n/60)+":"+String(n%60).padStart(2,"0")}
@@ -19,8 +20,20 @@ function tick(){
 function render(){
  app.innerHTML=state?renderGame(state,selected,partner,error||storageWarning,remaining(),ui):renderSetup(count,error,!!readSaved());
 }
+function finishReplay(){
+ if(timer!==null)clearTimeout(timer);timer=null;playback=null;render();tick();
+ if(window.matchMedia?.("(max-width: 850px)")?.matches)app.querySelector(".decision")?.scrollIntoView?.({block:"start"});
+ app.querySelector(".decision .primary:not(:disabled)")?.focus?.({preventScroll:true});
+}
+function play(before,frames){
+ if(!frames.length||window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches){render();tick();return;}
+ playback={before,frames,index:0};app.innerHTML=renderReplay(before,frames[0]);app.querySelector('[data-action="skipReplay"]')?.focus?.();
+ const advance=()=>{if(!playback)return;const next=++playback.index;if(next>=frames.length){finishReplay();return;}const content=app.querySelector("[data-replay-content]");if(!content){finishReplay();return;}content.innerHTML=renderReplayFrame(before,frames[next]);timer=setTimeout(advance,frames[next].ms);};
+ timer=setTimeout(advance,frames[0].ms);
+}
 function dispatch(cmd){
- const before=state.eventSeq;
+ if(playback)return;
+ const previous=state,before=state.eventSeq;
  state=E.act(state,actor(state),cmd);error="";
  ui.draws=freshDraws(state,before);
  ui.events=state.events.filter(e=>e.seq>before);
@@ -29,13 +42,15 @@ function dispatch(cmd){
  if(moved)selected=moved.field;
  else if(state.phase==="purchase"||state.phase==="auction")selected=state.pending.field;
  if(state.phase==="roll"||ui.events.some(e=>e.type==="service"))selected=state.players[state.turn].position;
- partner=null;save();render();tick();
+ partner=null;save();play(previous,replayFrames(previous,state));
 }
 function reset(){if(state&&state.phase!=="finished"&&!window.confirm("Rozpocząć nową grę? Aktualny zapis zostanie usunięty."))return;state=null;deadline=null;selected=1;partner=null;error="";ui={tab:"turn",draws:[],zoom:false};removeSave();render()}
 app.addEventListener("click",ev=>{
  const el=ev.target.closest("[data-action]");if(!el||el.disabled)return;
  try{
   const action=el.dataset.action;
+  if(action==="skipReplay"){if(playback)finishReplay();return}
+  if(playback)return;
   if(action==="reset"){reset();return}
   if(action==="resume"){const saved=readSaved();if(!saved)throw Error("Brak poprawnego zapisu.");state=saved.state;deadline=saved.deadline;selected=saved.selected??1;error="";ui={tab:state.phase==="debt"?"assets":"turn",draws:[],zoom:false};render();tick();return}
   if(!state)return;
@@ -49,13 +64,14 @@ app.addEventListener("click",ev=>{
  }catch(e){error=e.message;render()}
 });
 app.addEventListener("change",ev=>{
+ if(playback)return;
  const el=ev.target;
  if(el.dataset.change==="count"){const old=new FormData(el.form);count=Number(el.value);render();for(let i=0;i<count;i++){const f=app.querySelector('[name="name'+i+'"]');if(old.has("name"+i))f.value=old.get("name"+i)}app.querySelector('[name="mode"]').value=old.get("mode");app.querySelector('[name="quickStart"]').checked=old.has("quickStart")}
  if(el.dataset.change==="field"){selected=Number(el.value);ui.tab="field";render()}
  if(el.dataset.change==="partner"){partner=Number(el.value);render();const details=app.querySelector(".trade");if(details)details.open=true}
 });
 app.addEventListener("submit",ev=>{
- const form=ev.target;if(!form.dataset.form)return;ev.preventDefault();
+ const form=ev.target;if(!form.dataset.form)return;ev.preventDefault();if(playback)return;
  try{
   const fd=new FormData(form);
   if(form.dataset.form==="start"){
@@ -68,4 +84,5 @@ app.addEventListener("submit",ev=>{
   if(form.dataset.form==="trade"){const side=k=>({cash:Number(fd.get(k+"Cash")),fields:fd.getAll(k+"Field").map(Number),cards:fd.getAll(k+"Card")});dispatch({type:"offer",to:Number(form.dataset.partner),give:side("give"),take:side("take"),credit:Number(fd.get("credit")||0)})}
  }catch(e){error=e.message;render()}
 });
+app.addEventListener("keydown",ev=>{if(playback&&ev.key==="Escape"){ev.preventDefault();finishReplay()}});
 render();setInterval(tick,1000);
