@@ -13,8 +13,8 @@ function simulate(E,R,BOARD,n,seed,roundLimit=80){
   if(s.phase==="target")cmd={type:"target",target:pick(t.plan.eligible)};
   if(s.phase==="shield")cmd={type:"shield",use:true};
   if(s.phase==="debt"){
-   const sell=owns.find(f=>R.upgradeAllowed(s,f.id,id,-1)),mort=owns.find(f=>R.mortgageAllowed(s,f.id,id));
-   cmd=p.cash>=t.amount?{type:"settle"}:sell?{type:"sell",field:sell.id}:mort?{type:"mortgage",field:mort.id}:{type:"bankrupt"};
+   const sell=owns.find(f=>R.upgradeAllowed(s,f.id,id,-1)),mort=owns.find(f=>R.mortgageAllowed(s,f.id,id)),emergency=owns.find(f=>s.assets[f.id].level===5&&R.supply(s).modernizations<4);
+   cmd=p.cash>=t.amount?{type:"settle"}:sell?{type:"sell",field:sell.id}:mort?{type:"mortgage",field:mort.id}:emergency?{type:"liquidateGroup",field:emergency.id}:{type:"bankrupt"};
   }
   if(s.phase==="manage"){
    const up=owns.find(f=>f.type==="station"&&p.cash>=f.upgrade+250&&R.upgradeAllowed(s,f.id,id));
@@ -30,5 +30,5 @@ function simulate(E,R,BOARD,n,seed,roundLimit=80){
  }
  return {seed,n,steps,round:s.round,finished:s.phase==="finished",reason:s.events.at(-1)?.reason,winners:s.winners,counts,cards:[...cards],cash:s.players.map(p=>p.cash)}
 }
-const results=[];for(let n=2;n<=4;n++)for(let seed=1;seed<=30;seed++){const r=simulate(E,R,BOARD,n,seed);if(r.error||!r.finished)throw Error(JSON.stringify(r));results.push(r)}
+const results=[];for(let n=2;n<=4;n++)for(let seed=1;seed<=60;seed++){const r=simulate(E,R,BOARD,n,seed);if(r.error||!r.finished)throw Error(JSON.stringify(r));results.push(r)}
 console.log(JSON.stringify({games:results.length,commands:results.reduce((a,x)=>a+x.steps,0),cards:new Set(results.flatMap(x=>x.cards)).size},null,2));
