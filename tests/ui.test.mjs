@@ -19,3 +19,16 @@ function uiTests(E,R,V,BOARD){
  return n;
 }
 console.log("PASS",uiTests(E,R,V,BOARD),"UI assertions");
+
+function groupTests(E,V){
+ let n=0;const check=(x,m)=>{if(!x)throw Error(m);n++};
+ const s=E.start(["A","B"],11);check(V.groupProgress(s,0).length===0,"empty groups");
+ s.assets[2].owner=0;let g=V.groupProgress(s,0)[0];check(g.owned===1&&g.size===2&&g.missing[0].id===4,"missing station");check(g.missing[0].owner===null,"free property");
+ s.assets[4].owner=1;g=V.groupProgress(s,0)[0];check(g.missing[0].owner===1&&g.missing[0].tradable,"negotiable property");
+ s.assets[4].owner=0;g=V.groupProgress(s,0)[0];check(g.complete&&g.buildCost===300,"complete group cost");
+ s.assets[4].mortgaged=true;g=V.groupProgress(s,0)[0];check(!g.complete&&g.blocked.length===1,"mortgaged group");
+ s.assets[4].mortgaged=false;s.assets[2].level=1;s.assets[4].level=1;g=V.groupProgress(s,0)[0];check(g.buildCost===200,"remaining construction cost");
+ s.turn=0;s.phase="manage";check(V.renderGame(s).includes("Grupy stacji i możliwości negocjacji"),"panel rendered");
+ return n;
+}
+console.log('PASS',groupTests(E,V),'group progress assertions');
