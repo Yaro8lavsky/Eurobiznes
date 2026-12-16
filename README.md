@@ -4,7 +4,7 @@
 Projekt wewnętrzny, poufny. Nie publikować materiałów ani danych bez zgody właściciela.
 Gra przeglądarkowa dla 2-4 osób, inspirowana Eurobiznesem. Wszystkie wartości są fikcyjne.
 
-Status: v0.3.0-alpha - lokalna wersja przeglądarkowa hot-seat dla 2-4 osób. Multiplayer internetowy i docelowa oprawa graficzna nie są jeszcze wdrożone.
+Status: v0.4.0-alpha - lokalna wersja przeglądarkowa hot-seat dla 2-4 osób. Multiplayer internetowy i docelowa oprawa graficzna nie są jeszcze wdrożone.
 
 Źródło: MASTER v1.0 z 10.12.2026 i dostarczone grafiki. Reguły tekstowe mają pierwszeństwo nad grafiką.
 - `src/data.mjs`: kanoniczne pola, stawki, talie.
@@ -36,3 +36,6 @@ W drugim oknie: `Start-Process http://127.0.0.1:8080`. Jeśli repo już sklonowa
 
 ## Następny etap
 Test przeglądarkowy (desktop i telefon), poprawki UX, zasoby graficzne WATIS, a następnie adapter autorytatywnego backendu pokojów. Nie ujawniać klientom RNG ani przyszłych kart. Lokalny tryb 90 minut liczy czas rzeczywisty, także po zamknięciu karty.
+
+## Obowiązujące zasady v0.4
+`docs/INSTRUKCJA_GRACZA_V04.md` jest aktualną instrukcją i zastępuje wcześniejsze ustalenia w razie rozbieżności. Zmieniono limit znaczników na 32, minimalną ofertę na 50% ceny, limit budowy na 3 w turze, aukcje przejętych własności, dobrowolny transfer hipoteki, spłatę długu majątkiem i opcjonalny szybki start. Zachowano reguły dubletów i serwisu z MASTER. Zapis v0.3 pozostaje oddzielony. Raport `docs/TEST_REPORT_V04.json`: 270 symulacji (180 standardowych i 90 szybkiego startu), 215+29+49 asercji oraz 15 rozgrywek integracyjnych. Nadal brak testów w prawdziwej przeglądarce i multiplayera.
