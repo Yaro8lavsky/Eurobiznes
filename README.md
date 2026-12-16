@@ -39,3 +39,11 @@ Test przeglądarkowy (desktop i telefon), poprawki UX, zasoby graficzne WATIS, a
 
 ## Obowiązujące zasady v0.4
 `docs/INSTRUKCJA_GRACZA_V04.md` jest aktualną instrukcją i zastępuje wcześniejsze ustalenia w razie rozbieżności. Zmieniono limit znaczników na 32, minimalną ofertę na 50% ceny, limit budowy na 3 w turze, aukcje przejętych własności, dobrowolny transfer hipoteki, spłatę długu majątkiem i opcjonalny szybki start. Zachowano reguły dubletów i serwisu z MASTER. Zapis v0.3 pozostaje oddzielony. Raport `docs/TEST_REPORT_V04.json`: 270 symulacji (180 standardowych i 90 szybkiego startu), 215+29+49 asercji oraz 15 rozgrywek integracyjnych. Nadal brak testów w prawdziwej przeglądarce i multiplayera.
+
+## Analiza balansu i strategii (16.12.2026)
+- `node scripts/analyze-traffic.mjs`: 40 partii neutralnych, 150 rund, 28 288 rzutów, 27 393 rozpatrzone pola. Dane: `docs/TRAFFIC_V04.json`.
+- `node scripts/analyze-strategy.mjs`: 180 partii strategii, w tym 120 porównawczych (z handlem i bez) oraz 60 z trzema profilami płynności. Dane: `docs/STRATEGY_V04.json`.
+- Dla 4 graczy handel skrócił średnią z 72,55 do 59,30 rundy i zwiększył odsetek zwycięstw przez eliminację z 35% do 75% (20 partii w każdej próbie, limit 80 rund). Wyniki są zależne od heurystyk botów; nie są pomiarem ludzkich rozgrywek.
+- Decyzja: pozostawiamy obecne ceny, utargi i układ planszy. Najpierw wspieramy kompletowanie grup oraz handel.
+- Interfejs: panel grup pokazuje kompletność, właścicieli brakujących stacji, hipoteki, możliwość negocjacji i nakłady potrzebne do poziomu 3. Dodano 8 testów tej funkcji (łącznie 57 asercji UI). Testy wykonano w V8, nie w przeglądarce.
+- Skrypty strategiczne są narzędziami analitycznymi, nie przeciwnikami dostępnymi jeszcze w interfejsie.
