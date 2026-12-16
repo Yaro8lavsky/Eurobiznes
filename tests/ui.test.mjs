@@ -78,3 +78,29 @@ function uxTests(E,V){
  return n;
 }
 console.log("PASS",uxTests(E,V),"UX lifecycle assertions");
+
+function focusTests(E,V,BOARD){
+ let n=0;const check=(x,m)=>{if(!x)throw Error(m);n++};
+ const s=E.start(["A","B"],11),p=s.players[s.turn];p.position=35;
+ const html=(ui={})=>V.renderGame(s,2,null,"",null,ui);
+ check(V.locationContext(s).field.id===35,"actual position not inspected");
+ check(html().includes("AKTUALNA POZYCJA • 35"),"position displayed");
+ check(!html().includes("Ostatnie ruchy"),"no recent moves pane");
+ check(html({tab:"log"}).includes("Dziennik zdarzeń"),"history preserved");
+ check(/graphic-current[^>]*data-field="35"/.test(html()),"current highlight independent of inspection");
+ for(const f of BOARD){p.position=f.id;check(V.locationContext(s).field.id===f.id,"location "+f.id);check(html().includes("AKTUALNA POZYCJA • "+f.id),"all field types "+f.id)}
+ p.position=35;s.phase="purchase";s.pending={id:p.id,field:35};
+ check(html().includes('class="landing-art" src="./assets/watis/properties/35.webp"'),"automatic purchase card");
+ check(html().includes("Po zakupie:"),"cash preview");
+ s.phase="manage";s.pending=null;
+ const events=[{type:"land",id:p.id,field:35},{type:"payment",from:p.id,to:null,amount:100},{type:"gain",id:p.id,amount:200}];
+ check(V.locationContext(s,{events}).cash.map(x=>x.amount).join(",")==="-100,200","actual cash effects");
+ check(html({events}).includes("AKTUALNE POLE PO RUCHU"),"landing displayed");
+ check(html({events}).includes("cash-out"),"expense shown");
+ check(!html().includes("cash-out"),"old effect absent");
+ s.phase="auction";s.pending={actor:1-p.id,field:35,bid:1,leader:null,eligible:[0,1]};
+ check(html().includes("LICYTOWANE POLE • 35"),"auction context");
+ s.phase="finished";s.pending=null;s.winners=[p.id];check(V.locationContext(s)===null,"finished no location");
+ return n;
+}
+console.log("PASS",focusTests(E,V,BOARD),"gameplay focus assertions");
