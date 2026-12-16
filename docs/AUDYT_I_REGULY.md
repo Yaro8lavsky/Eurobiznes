@@ -41,3 +41,8 @@ Status: decyzje robocze dla wersji cyfrowej; nie są dowodem zakończonych test�
 3. Interfejs planszy i kart, responsywność, lokalny hot-seat.
 4. Autorytatywny backend pokojów, walidacja tożsamości i poleceń, blokady współbieżności, idempotencja, reconnect.
 5. Testy wieloklientowe, balans (czas gry, wygrane per pozycja, płynność, bankructwa), poprawki i prywatny deployment.
+
+## Uzupełnienie v0.2
+- Awaryjna likwidacja grupy w fazie niespłaconego długu: jeżeli grupa posiada Premium i bank ma mniej niż 4 zwykłe modernizacje, właściciel może jednorazowo sprzedać wszystkie ulepszenia tej grupy za połowę ich łącznego kosztu. Zapobiega blokadzie płynności przez wyczerpanie znaczników. Nie zmienia cen ani zwykłej ścieżki sprzedaży.
+- Przy bankructwie przymusowa likwidacja ulepszeń za połowę kosztu nie wymaga dostępności znaczników; przy możliwości pełnej spłaty z majątku bankructwo jest niedozwolone.
+- Limit rund w testach jest techniczny i nie oznacza 90 minut. Zakończenie czasowe wywołuje wyłącznie zaufany serwer w przyszłym adapterze online.
