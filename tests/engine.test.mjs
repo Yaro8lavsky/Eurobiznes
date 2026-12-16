@@ -23,12 +23,8 @@ function scenarios(E,R,BOARD){
  check(t.phase==="debt"&&t.players[0].cash===50,"trade resumes debt");t=E.act(t,0,{type:"settle"});
  check(t.players[1].cash===1550&&t.players[0].cash===0&&t.phase==="manage","debt paid");
  s=base();s.phase="debt";s.players[0].cash=0;s.pending={kind:"charge",from:0,to:null,amount:100};s.assets[2].owner=0;s.assets[4].owner=0;s.assets[2].level=5;s.assets[4].level=5;
- // Fill 40 ordinary markers on complete groups of another player.
- for(const g of ["lightblue","pink","orange","red"]){for(const f of BOARD.filter(f=>f.group===g)){s.assets[f.id].owner=1;s.assets[f.id].level=g==="red"?1:4}}
- // 39 markers; use two in a separate complete group (one would exceed stock).
- for(const f of BOARD.filter(f=>f.group==="yellow"))s.assets[f.id].owner=2;
- s.assets[27].level=1;
- // 40 total ordinary markers? 9*4+3+1=40.
+ // Fill all 32 markers: 24 + 6 + 2.
+ for(const g of ["lightblue","pink","orange","red"]){for(const f of BOARD.filter(f=>f.group===g)){s.assets[f.id].owner=1;s.assets[f.id].level=g==="red"?(f.id===25?0:1):g==="orange"?2:4}}
  check(R.supply(s).modernizations===0,"stock fixture");
  E.assertState(s);
  rejected(()=>E.act(s,0,{type:"sell",field:2}),"premium downgrade requires markers");
@@ -40,13 +36,31 @@ function scenarios(E,R,BOARD){
  t=E.act(s,0,{type:"bankrupt"});check(t.players[0].bankrupt&&t.assets[2].owner===1&&t.assets[2].mortgaged,"creditor transfer");
  check(t.players[1].cash===1510,"creditor receives residual cash");
  s=base();s.phase="purchase";s.pending={id:0,field:2};t=E.act(s,0,{type:"purchase",buy:false});
- const first=t.pending.actor;t=E.act(t,first,{type:"bid",amount:25});
+ const first=t.pending.actor;rejected(()=>E.act(t,first,{type:"bid",amount:29}),"half-price minimum");t=E.act(t,first,{type:"bid",amount:30});
  while(t.phase==="auction")t=E.act(t,t.pending.actor,{type:"pass"});
- check(t.assets[2].owner===first&&t.players[first].cash===1475,"auction settles winning price");
+ check(t.assets[2].owner===first&&t.players[first].cash===1470,"auction settles winning price");
  s=base();s.turn=s.order.at(-1);t=E.requestTimeEnd(s);t=E.act(t,t.turn,{type:"end"});
  check(t.phase==="finished"&&t.winners.length===3,"time end at round boundary, shared ties");
  s=base();s.phase="shield";s.pending={kind:"charge",from:0,to:null,amount:125,shield:"K16"};s.decks.K=s.decks.K.filter(c=>c!=="K16");s.players[0].held=["K16"];
  t=E.act(s,0,{type:"shield",use:true});check(t.players[0].cash===1500&&t.decks.K.at(-1)==="K16","protection used and returned");
+ // New reference-aligned rules.
+ s=base();s.assets[2].owner=0;s.assets[4].owner=0;
+ for(const f of [2,4,2])s=E.act(s,0,{type:"upgrade",field:f});
+ rejected(()=>E.act(s,0,{type:"upgrade",field:4}),"three builds per turn");
+ check(s.builds===3,"build limit counter");
+ s=base();s.phase="debt";s.players[0].cash=0;s.pending={kind:"charge",from:0,to:1,amount:60};s.assets[2].owner=0;
+ t=E.act(s,0,{type:"offer",to:1,give:side(0,[2]),take:side(),credit:60});t=E.act(t,1,{type:"respond",accept:true});
+ check(t.phase==="manage"&&t.assets[2].owner===1&&t.players[0].cash===0,"property settles debt without fictitious cash");
+ s=base();s.assets[2].owner=0;s.assets[2].mortgaged=true;
+ t=E.act(s,0,{type:"offer",to:1,give:side(0,[2]),take:side(40)});t=E.act(t,1,{type:"respond",accept:true});
+ check(t.players[1].cash===1457&&t.assets[2].mortgaged,"mortgage transfer fee");
+ s=base();s.phase="debt";s.pending={kind:"charge",from:0,to:null,amount:500};s.players[0].cash=0;s.assets[2].owner=0;s.assets[4].owner=0;
+ t=E.act(s,0,{type:"bankrupt"});check(t.phase==="auction"&&t.pending.field===2,"bank insolvency auction");
+ while(t.phase==="auction")t=E.act(t,t.pending.actor,{type:"pass"});
+ check(t.assets[2].owner===null&&t.assets[4].owner===null&&!t.players[t.turn].bankrupt,"both seized properties auctioned; no stuck turn");
+ s=E.start(["A","B","C","D"],42,{quickStart:true});
+ check(s.players.every(p=>BOARD.filter(f=>s.assets[f.id]?.owner===p.id).length===2),"quick start two assets each");
+ check(s.players.every(p=>p.cash===1500-BOARD.filter(f=>s.assets[f.id]?.owner===p.id).reduce((a,f)=>a+f.price,0)),"quick start paid");
  return count;
 }
 console.log("PASS",scenarios(E,R,BOARD),"scenario assertions");
