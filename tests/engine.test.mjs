@@ -64,3 +64,36 @@ function scenarios(E,R,BOARD){
  return count;
 }
 console.log("PASS",scenarios(E,R,BOARD),"scenario assertions");
+
+function watchScenarios(E){
+ let n=0;const check=(x,m)=>{if(!x)throw Error(m);n++};
+ const base=()=>E.start(["A","B","C"],42);
+ function draw(s,id,card){
+  // Arrange a deterministic landing on AWARIA 23, then use the real public roll command.
+  s=JSON.parse(JSON.stringify(s));s.turn=id;s.phase="roll";s.pending=null;s.queue=[];s.doubles=0;s.extra=false;s.players[id].waiting=false;
+  let x=s.rng>>>0;function die(){x^=x<<13;x^=x>>>17;x^=x<<5;return 1+Math.floor((x>>>0)/4294967296*6)}
+  s.players[id].position=23-die()-die();s.decks.A=[card,...s.decks.A.filter(c=>c!==card)];
+  return E.act(s,id,{type:"roll"});
+ }
+ let s=draw(base(),0,"A14");
+ check(s.phase==="target","A14 target prompt");
+ s=E.act(s,0,{type:"target",target:1});
+ check(s.watch.length===1,"watch registered");
+ s=draw(s,1,"A10");check(s.watch.length===1&&s.players[0].cash===1500,"reward does not consume watch");
+ s=draw(s,1,"A12");check(s.watch.length===1,"second reward does not consume watch");
+ s=draw(s,2,"A01");check(s.watch.length===1&&s.players[0].cash===1500,"different rival does not consume watch");
+ s=draw(s,1,"A06");check(s.watch.length===0&&s.players[0].cash===1575,"paid event consumes and caps reward");
+ s=draw(s,1,"A01");check(s.players[0].cash===1575,"no repeat reward");
+ s=base();s.watch=[{owner:0,target:1}];s.assets[13].owner=1;
+ s=draw(s,1,"A03");check(s.players[0].cash===1512&&s.players[1].cash===1475,"discounted actual amount rounded down");
+ s=base();s.watch=[{owner:0,target:1}];s.decks.A=s.decks.A.filter(c=>c!=="A16");s.players[1].held=["A16"];
+ s=draw(s,1,"A01");check(s.phase==="shield"&&s.watch.length===1,"shield pending");
+ s=E.act(s,1,{type:"shield",use:true});check(s.watch.length===1&&s.players[0].cash===1500,"cancelled payment preserves watch");
+ s=draw(s,1,"A02");check(s.watch.length===0&&s.players[0].cash===1525,"next actual payment rewards");
+ s=base();s.watch=[{owner:0,target:1}];s.players[1].cash=0;s.assets[2].owner=1;
+ s=draw(s,1,"A02");check(s.phase==="debt"&&s.watch.length===1,"unpaid debt pending");
+ s=E.act(s,1,{type:"mortgage",field:2});s.assets[4].owner=1;s=E.act(s,1,{type:"mortgage",field:4});
+ s=E.act(s,1,{type:"settle"});check(s.watch.length===0&&s.players[0].cash===1525,"settlement triggers reward");
+ return n;
+}
+console.log("PASS",watchScenarios(E),"A14 regression assertions");
