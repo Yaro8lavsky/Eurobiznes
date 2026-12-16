@@ -1,0 +1,1285 @@
+{
+  "paired": [
+    {
+      "n": 2,
+      "trade": false,
+      "games": 20,
+      "elimination": 6,
+      "rounds": 74.95,
+      "trades": 0,
+      "proposals": 0,
+      "builds": 18.25,
+      "groups": 2.05,
+      "commands": 9052,
+      "gamesWithBuild": 19
+    },
+    {
+      "n": 2,
+      "trade": true,
+      "games": 20,
+      "elimination": 9,
+      "rounds": 71.6,
+      "trades": 29,
+      "proposals": 29,
+      "builds": 31.6,
+      "groups": 4.05,
+      "commands": 9281,
+      "gamesWithBuild": 20
+    },
+    {
+      "n": 3,
+      "trade": false,
+      "games": 20,
+      "elimination": 9,
+      "rounds": 75,
+      "trades": 0,
+      "proposals": 0,
+      "builds": 21.65,
+      "groups": 2.05,
+      "commands": 12640,
+      "gamesWithBuild": 16
+    },
+    {
+      "n": 3,
+      "trade": true,
+      "games": 20,
+      "elimination": 16,
+      "rounds": 62.4,
+      "trades": 48,
+      "proposals": 49,
+      "builds": 44.5,
+      "groups": 4.85,
+      "commands": 11487,
+      "gamesWithBuild": 20
+    },
+    {
+      "n": 4,
+      "trade": false,
+      "games": 20,
+      "elimination": 7,
+      "rounds": 72.55,
+      "trades": 0,
+      "proposals": 0,
+      "builds": 12.85,
+      "groups": 1.5,
+      "commands": 15208,
+      "gamesWithBuild": 8
+    },
+    {
+      "n": 4,
+      "trade": true,
+      "games": 20,
+      "elimination": 15,
+      "rounds": 59.3,
+      "trades": 52,
+      "proposals": 52,
+      "builds": 48.85,
+      "groups": 4.55,
+      "commands": 13292,
+      "gamesWithBuild": 20
+    }
+  ],
+  "mixed": [
+    {
+      "seed": 1,
+      "n": 2,
+      "trade": true,
+      "style": "mixed",
+      "steps": 476,
+      "round": 80,
+      "finished": true,
+      "reason": "time",
+      "winners": [
+        0
+      ],
+      "trades": 3,
+      "proposals": 3,
+      "rejected": 0,
+      "builds": 32,
+      "firstGroup": 13,
+      "firstBuild": 13,
+      "maxGroups": 5
+    },
+    {
+      "seed": 2,
+      "n": 2,
+      "trade": true,
+      "style": "mixed",
+      "steps": 528,
+      "round": 78,
+      "finished": true,
+      "reason": "last",
+      "winners": [
+        0
+      ],
+      "trades": 2,
+      "proposals": 2,
+      "rejected": 0,
+      "builds": 52,
+      "firstGroup": 23,
+      "firstBuild": 23,
+      "maxGroups": 4
+    },
+    {
+      "seed": 3,
+      "n": 2,
+      "trade": true,
+      "style": "mixed",
+      "steps": 545,
+      "round": 80,
+      "finished": true,
+      "reason": "time",
+      "winners": [
+        0
+      ],
+      "trades": 3,
+      "proposals": 3,
+      "rejected": 0,
+      "builds": 45,
+      "firstGroup": 7,
+      "firstBuild": 7,
+      "maxGroups": 6
+    },
+    {
+      "seed": 4,
+      "n": 2,
+      "trade": true,
+      "style": "mixed",
+      "steps": 505,
+      "round": 76,
+      "finished": true,
+      "reason": "last",
+      "winners": [
+        1
+      ],
+      "trades": 2,
+      "proposals": 2,
+      "rejected": 0,
+      "builds": 40,
+      "firstGroup": 24,
+      "firstBuild": 25,
+      "maxGroups": 5
+    },
+    {
+      "seed": 5,
+      "n": 2,
+      "trade": true,
+      "style": "mixed",
+      "steps": 516,
+      "round": 80,
+      "finished": true,
+      "reason": "time",
+      "winners": [
+        1
+      ],
+      "trades": 1,
+      "proposals": 1,
+      "rejected": 0,
+      "builds": 26,
+      "firstGroup": 17,
+      "firstBuild": 23,
+      "maxGroups": 5
+    },
+    {
+      "seed": 6,
+      "n": 2,
+      "trade": true,
+      "style": "mixed",
+      "steps": 444,
+      "round": 64,
+      "finished": true,
+      "reason": "last",
+      "winners": [
+        0
+      ],
+      "trades": 1,
+      "proposals": 1,
+      "rejected": 0,
+      "builds": 30,
+      "firstGroup": 27,
+      "firstBuild": 27,
+      "maxGroups": 3
+    },
+    {
+      "seed": 7,
+      "n": 2,
+      "trade": true,
+      "style": "mixed",
+      "steps": 320,
+      "round": 45,
+      "finished": true,
+      "reason": "last",
+      "winners": [
+        0
+      ],
+      "trades": 2,
+      "proposals": 2,
+      "rejected": 0,
+      "builds": 29,
+      "firstGroup": 7,
+      "firstBuild": 7,
+      "maxGroups": 4
+    },
+    {
+      "seed": 8,
+      "n": 2,
+      "trade": true,
+      "style": "mixed",
+      "steps": 371,
+      "round": 55,
+      "finished": true,
+      "reason": "last",
+      "winners": [
+        0
+      ],
+      "trades": 1,
+      "proposals": 1,
+      "rejected": 0,
+      "builds": 29,
+      "firstGroup": 15,
+      "firstBuild": 15,
+      "maxGroups": 3
+    },
+    {
+      "seed": 9,
+      "n": 2,
+      "trade": true,
+      "style": "mixed",
+      "steps": 336,
+      "round": 43,
+      "finished": true,
+      "reason": "last",
+      "winners": [
+        1
+      ],
+      "trades": 1,
+      "proposals": 1,
+      "rejected": 0,
+      "builds": 27,
+      "firstGroup": 11,
+      "firstBuild": 12,
+      "maxGroups": 4
+    },
+    {
+      "seed": 10,
+      "n": 2,
+      "trade": true,
+      "style": "mixed",
+      "steps": 514,
+      "round": 80,
+      "finished": true,
+      "reason": "time",
+      "winners": [
+        1
+      ],
+      "trades": 2,
+      "proposals": 2,
+      "rejected": 0,
+      "builds": 35,
+      "firstGroup": 16,
+      "firstBuild": 17,
+      "maxGroups": 7
+    },
+    {
+      "seed": 11,
+      "n": 2,
+      "trade": true,
+      "style": "mixed",
+      "steps": 479,
+      "round": 69,
+      "finished": true,
+      "reason": "last",
+      "winners": [
+        1
+      ],
+      "trades": 1,
+      "proposals": 1,
+      "rejected": 0,
+      "builds": 45,
+      "firstGroup": 5,
+      "firstBuild": 5,
+      "maxGroups": 4
+    },
+    {
+      "seed": 12,
+      "n": 2,
+      "trade": true,
+      "style": "mixed",
+      "steps": 516,
+      "round": 80,
+      "finished": true,
+      "reason": "time",
+      "winners": [
+        0
+      ],
+      "trades": 2,
+      "proposals": 2,
+      "rejected": 0,
+      "builds": 41,
+      "firstGroup": 19,
+      "firstBuild": 42,
+      "maxGroups": 5
+    },
+    {
+      "seed": 13,
+      "n": 2,
+      "trade": true,
+      "style": "mixed",
+      "steps": 468,
+      "round": 71,
+      "finished": true,
+      "reason": "last",
+      "winners": [
+        1
+      ],
+      "trades": 2,
+      "proposals": 2,
+      "rejected": 0,
+      "builds": 34,
+      "firstGroup": 32,
+      "firstBuild": 33,
+      "maxGroups": 5
+    },
+    {
+      "seed": 14,
+      "n": 2,
+      "trade": true,
+      "style": "mixed",
+      "steps": 528,
+      "round": 80,
+      "finished": true,
+      "reason": "time",
+      "winners": [
+        1
+      ],
+      "trades": 2,
+      "proposals": 2,
+      "rejected": 0,
+      "builds": 42,
+      "firstGroup": 23,
+      "firstBuild": 23,
+      "maxGroups": 5
+    },
+    {
+      "seed": 15,
+      "n": 2,
+      "trade": true,
+      "style": "mixed",
+      "steps": 526,
+      "round": 80,
+      "finished": true,
+      "reason": "time",
+      "winners": [
+        0
+      ],
+      "trades": 2,
+      "proposals": 2,
+      "rejected": 0,
+      "builds": 35,
+      "firstGroup": 30,
+      "firstBuild": 30,
+      "maxGroups": 3
+    },
+    {
+      "seed": 16,
+      "n": 2,
+      "trade": true,
+      "style": "mixed",
+      "steps": 296,
+      "round": 37,
+      "finished": true,
+      "reason": "last",
+      "winners": [
+        1
+      ],
+      "trades": 1,
+      "proposals": 1,
+      "rejected": 0,
+      "builds": 39,
+      "firstGroup": 4,
+      "firstBuild": 4,
+      "maxGroups": 3
+    },
+    {
+      "seed": 17,
+      "n": 2,
+      "trade": true,
+      "style": "mixed",
+      "steps": 506,
+      "round": 80,
+      "finished": true,
+      "reason": "time",
+      "winners": [
+        0
+      ],
+      "trades": 2,
+      "proposals": 2,
+      "rejected": 0,
+      "builds": 26,
+      "firstGroup": 11,
+      "firstBuild": 11,
+      "maxGroups": 5
+    },
+    {
+      "seed": 18,
+      "n": 2,
+      "trade": true,
+      "style": "mixed",
+      "steps": 449,
+      "round": 68,
+      "finished": true,
+      "reason": "last",
+      "winners": [
+        0
+      ],
+      "trades": 2,
+      "proposals": 2,
+      "rejected": 0,
+      "builds": 33,
+      "firstGroup": 22,
+      "firstBuild": 23,
+      "maxGroups": 5
+    },
+    {
+      "seed": 19,
+      "n": 2,
+      "trade": true,
+      "style": "mixed",
+      "steps": 374,
+      "round": 56,
+      "finished": true,
+      "reason": "last",
+      "winners": [
+        0
+      ],
+      "trades": 1,
+      "proposals": 1,
+      "rejected": 0,
+      "builds": 29,
+      "firstGroup": 8,
+      "firstBuild": 13,
+      "maxGroups": 2
+    },
+    {
+      "seed": 20,
+      "n": 2,
+      "trade": true,
+      "style": "mixed",
+      "steps": 537,
+      "round": 77,
+      "finished": true,
+      "reason": "last",
+      "winners": [
+        1
+      ],
+      "trades": 1,
+      "proposals": 1,
+      "rejected": 0,
+      "builds": 42,
+      "firstGroup": 10,
+      "firstBuild": 10,
+      "maxGroups": 3
+    },
+    {
+      "seed": 1,
+      "n": 3,
+      "trade": true,
+      "style": "mixed",
+      "steps": 405,
+      "round": 44,
+      "finished": true,
+      "reason": "last",
+      "winners": [
+        1
+      ],
+      "trades": 1,
+      "proposals": 1,
+      "rejected": 0,
+      "builds": 33,
+      "firstGroup": 19,
+      "firstBuild": 19,
+      "maxGroups": 3
+    },
+    {
+      "seed": 2,
+      "n": 3,
+      "trade": true,
+      "style": "mixed",
+      "steps": 560,
+      "round": 57,
+      "finished": true,
+      "reason": "last",
+      "winners": [
+        0
+      ],
+      "trades": 2,
+      "proposals": 2,
+      "rejected": 0,
+      "builds": 49,
+      "firstGroup": 9,
+      "firstBuild": 10,
+      "maxGroups": 4
+    },
+    {
+      "seed": 3,
+      "n": 3,
+      "trade": true,
+      "style": "mixed",
+      "steps": 764,
+      "round": 79,
+      "finished": true,
+      "reason": "last",
+      "winners": [
+        1
+      ],
+      "trades": 0,
+      "proposals": 0,
+      "rejected": 0,
+      "builds": 64,
+      "firstGroup": 5,
+      "firstBuild": 5,
+      "maxGroups": 4
+    },
+    {
+      "seed": 4,
+      "n": 3,
+      "trade": true,
+      "style": "mixed",
+      "steps": 377,
+      "round": 45,
+      "finished": true,
+      "reason": "last",
+      "winners": [
+        0
+      ],
+      "trades": 0,
+      "proposals": 0,
+      "rejected": 0,
+      "builds": 10,
+      "firstGroup": 17,
+      "firstBuild": 18,
+      "maxGroups": 1
+    },
+    {
+      "seed": 5,
+      "n": 3,
+      "trade": true,
+      "style": "mixed",
+      "steps": 700,
+      "round": 80,
+      "finished": true,
+      "reason": "time",
+      "winners": [
+        2
+      ],
+      "trades": 3,
+      "proposals": 3,
+      "rejected": 0,
+      "builds": 53,
+      "firstGroup": 31,
+      "firstBuild": 31,
+      "maxGroups": 4
+    },
+    {
+      "seed": 6,
+      "n": 3,
+      "trade": true,
+      "style": "mixed",
+      "steps": 316,
+      "round": 36,
+      "finished": true,
+      "reason": "last",
+      "winners": [
+        0
+      ],
+      "trades": 1,
+      "proposals": 1,
+      "rejected": 0,
+      "builds": 22,
+      "firstGroup": 6,
+      "firstBuild": 6,
+      "maxGroups": 4
+    },
+    {
+      "seed": 7,
+      "n": 3,
+      "trade": true,
+      "style": "mixed",
+      "steps": 677,
+      "round": 72,
+      "finished": true,
+      "reason": "last",
+      "winners": [
+        0
+      ],
+      "trades": 4,
+      "proposals": 4,
+      "rejected": 0,
+      "builds": 57,
+      "firstGroup": 20,
+      "firstBuild": 20,
+      "maxGroups": 4
+    },
+    {
+      "seed": 8,
+      "n": 3,
+      "trade": true,
+      "style": "mixed",
+      "steps": 505,
+      "round": 48,
+      "finished": true,
+      "reason": "last",
+      "winners": [
+        0
+      ],
+      "trades": 2,
+      "proposals": 3,
+      "rejected": 1,
+      "builds": 36,
+      "firstGroup": 7,
+      "firstBuild": 7,
+      "maxGroups": 3
+    },
+    {
+      "seed": 9,
+      "n": 3,
+      "trade": true,
+      "style": "mixed",
+      "steps": 674,
+      "round": 65,
+      "finished": true,
+      "reason": "last",
+      "winners": [
+        1
+      ],
+      "trades": 3,
+      "proposals": 3,
+      "rejected": 0,
+      "builds": 57,
+      "firstGroup": 6,
+      "firstBuild": 6,
+      "maxGroups": 4
+    },
+    {
+      "seed": 10,
+      "n": 3,
+      "trade": true,
+      "style": "mixed",
+      "steps": 592,
+      "round": 55,
+      "finished": true,
+      "reason": "last",
+      "winners": [
+        1
+      ],
+      "trades": 5,
+      "proposals": 5,
+      "rejected": 0,
+      "builds": 69,
+      "firstGroup": 9,
+      "firstBuild": 9,
+      "maxGroups": 7
+    },
+    {
+      "seed": 11,
+      "n": 3,
+      "trade": true,
+      "style": "mixed",
+      "steps": 710,
+      "round": 80,
+      "finished": true,
+      "reason": "time",
+      "winners": [
+        1
+      ],
+      "trades": 3,
+      "proposals": 3,
+      "rejected": 0,
+      "builds": 42,
+      "firstGroup": 8,
+      "firstBuild": 17,
+      "maxGroups": 4
+    },
+    {
+      "seed": 12,
+      "n": 3,
+      "trade": true,
+      "style": "mixed",
+      "steps": 747,
+      "round": 80,
+      "finished": true,
+      "reason": "time",
+      "winners": [
+        1
+      ],
+      "trades": 2,
+      "proposals": 2,
+      "rejected": 0,
+      "builds": 78,
+      "firstGroup": 6,
+      "firstBuild": 10,
+      "maxGroups": 6
+    },
+    {
+      "seed": 13,
+      "n": 3,
+      "trade": true,
+      "style": "mixed",
+      "steps": 694,
+      "round": 78,
+      "finished": true,
+      "reason": "last",
+      "winners": [
+        1
+      ],
+      "trades": 3,
+      "proposals": 3,
+      "rejected": 0,
+      "builds": 61,
+      "firstGroup": 5,
+      "firstBuild": 5,
+      "maxGroups": 4
+    },
+    {
+      "seed": 14,
+      "n": 3,
+      "trade": true,
+      "style": "mixed",
+      "steps": 549,
+      "round": 59,
+      "finished": true,
+      "reason": "last",
+      "winners": [
+        0
+      ],
+      "trades": 2,
+      "proposals": 2,
+      "rejected": 0,
+      "builds": 44,
+      "firstGroup": 18,
+      "firstBuild": 18,
+      "maxGroups": 5
+    },
+    {
+      "seed": 15,
+      "n": 3,
+      "trade": true,
+      "style": "mixed",
+      "steps": 590,
+      "round": 69,
+      "finished": true,
+      "reason": "last",
+      "winners": [
+        0
+      ],
+      "trades": 2,
+      "proposals": 2,
+      "rejected": 0,
+      "builds": 44,
+      "firstGroup": 6,
+      "firstBuild": 6,
+      "maxGroups": 5
+    },
+    {
+      "seed": 16,
+      "n": 3,
+      "trade": true,
+      "style": "mixed",
+      "steps": 568,
+      "round": 70,
+      "finished": true,
+      "reason": "last",
+      "winners": [
+        0
+      ],
+      "trades": 2,
+      "proposals": 2,
+      "rejected": 0,
+      "builds": 47,
+      "firstGroup": 7,
+      "firstBuild": 7,
+      "maxGroups": 5
+    },
+    {
+      "seed": 17,
+      "n": 3,
+      "trade": true,
+      "style": "mixed",
+      "steps": 386,
+      "round": 38,
+      "finished": true,
+      "reason": "last",
+      "winners": [
+        1
+      ],
+      "trades": 3,
+      "proposals": 3,
+      "rejected": 0,
+      "builds": 31,
+      "firstGroup": 11,
+      "firstBuild": 12,
+      "maxGroups": 4
+    },
+    {
+      "seed": 18,
+      "n": 3,
+      "trade": true,
+      "style": "mixed",
+      "steps": 510,
+      "round": 49,
+      "finished": true,
+      "reason": "last",
+      "winners": [
+        2
+      ],
+      "trades": 1,
+      "proposals": 1,
+      "rejected": 0,
+      "builds": 34,
+      "firstGroup": 8,
+      "firstBuild": 8,
+      "maxGroups": 4
+    },
+    {
+      "seed": 19,
+      "n": 3,
+      "trade": true,
+      "style": "mixed",
+      "steps": 491,
+      "round": 49,
+      "finished": true,
+      "reason": "last",
+      "winners": [
+        1
+      ],
+      "trades": 2,
+      "proposals": 2,
+      "rejected": 0,
+      "builds": 34,
+      "firstGroup": 6,
+      "firstBuild": 6,
+      "maxGroups": 4
+    },
+    {
+      "seed": 20,
+      "n": 3,
+      "trade": true,
+      "style": "mixed",
+      "steps": 455,
+      "round": 46,
+      "finished": true,
+      "reason": "last",
+      "winners": [
+        0
+      ],
+      "trades": 1,
+      "proposals": 1,
+      "rejected": 0,
+      "builds": 34,
+      "firstGroup": 11,
+      "firstBuild": 11,
+      "maxGroups": 3
+    },
+    {
+      "seed": 1,
+      "n": 4,
+      "trade": true,
+      "style": "mixed",
+      "steps": 361,
+      "round": 27,
+      "finished": true,
+      "reason": "last",
+      "winners": [
+        0
+      ],
+      "trades": 1,
+      "proposals": 1,
+      "rejected": 0,
+      "builds": 20,
+      "firstGroup": 14,
+      "firstBuild": 14,
+      "maxGroups": 5
+    },
+    {
+      "seed": 2,
+      "n": 4,
+      "trade": true,
+      "style": "mixed",
+      "steps": 627,
+      "round": 53,
+      "finished": true,
+      "reason": "last",
+      "winners": [
+        0
+      ],
+      "trades": 3,
+      "proposals": 3,
+      "rejected": 0,
+      "builds": 52,
+      "firstGroup": 12,
+      "firstBuild": 12,
+      "maxGroups": 5
+    },
+    {
+      "seed": 3,
+      "n": 4,
+      "trade": true,
+      "style": "mixed",
+      "steps": 787,
+      "round": 80,
+      "finished": true,
+      "reason": "time",
+      "winners": [
+        3
+      ],
+      "trades": 5,
+      "proposals": 5,
+      "rejected": 0,
+      "builds": 60,
+      "firstGroup": 7,
+      "firstBuild": 7,
+      "maxGroups": 6
+    },
+    {
+      "seed": 4,
+      "n": 4,
+      "trade": true,
+      "style": "mixed",
+      "steps": 919,
+      "round": 80,
+      "finished": true,
+      "reason": "time",
+      "winners": [
+        2
+      ],
+      "trades": 3,
+      "proposals": 3,
+      "rejected": 0,
+      "builds": 70,
+      "firstGroup": 13,
+      "firstBuild": 14,
+      "maxGroups": 5
+    },
+    {
+      "seed": 5,
+      "n": 4,
+      "trade": true,
+      "style": "mixed",
+      "steps": 780,
+      "round": 77,
+      "finished": true,
+      "reason": "last",
+      "winners": [
+        3
+      ],
+      "trades": 2,
+      "proposals": 2,
+      "rejected": 0,
+      "builds": 69,
+      "firstGroup": 11,
+      "firstBuild": 11,
+      "maxGroups": 4
+    },
+    {
+      "seed": 6,
+      "n": 4,
+      "trade": true,
+      "style": "mixed",
+      "steps": 849,
+      "round": 73,
+      "finished": true,
+      "reason": "last",
+      "winners": [
+        2
+      ],
+      "trades": 3,
+      "proposals": 3,
+      "rejected": 0,
+      "builds": 71,
+      "firstGroup": 10,
+      "firstBuild": 10,
+      "maxGroups": 6
+    },
+    {
+      "seed": 7,
+      "n": 4,
+      "trade": true,
+      "style": "mixed",
+      "steps": 526,
+      "round": 48,
+      "finished": true,
+      "reason": "last",
+      "winners": [
+        2
+      ],
+      "trades": 4,
+      "proposals": 4,
+      "rejected": 0,
+      "builds": 49,
+      "firstGroup": 7,
+      "firstBuild": 7,
+      "maxGroups": 5
+    },
+    {
+      "seed": 8,
+      "n": 4,
+      "trade": true,
+      "style": "mixed",
+      "steps": 649,
+      "round": 56,
+      "finished": true,
+      "reason": "last",
+      "winners": [
+        2
+      ],
+      "trades": 4,
+      "proposals": 4,
+      "rejected": 0,
+      "builds": 60,
+      "firstGroup": 10,
+      "firstBuild": 10,
+      "maxGroups": 6
+    },
+    {
+      "seed": 9,
+      "n": 4,
+      "trade": true,
+      "style": "mixed",
+      "steps": 626,
+      "round": 63,
+      "finished": true,
+      "reason": "last",
+      "winners": [
+        0
+      ],
+      "trades": 3,
+      "proposals": 3,
+      "rejected": 0,
+      "builds": 51,
+      "firstGroup": 4,
+      "firstBuild": 4,
+      "maxGroups": 5
+    },
+    {
+      "seed": 10,
+      "n": 4,
+      "trade": true,
+      "style": "mixed",
+      "steps": 532,
+      "round": 44,
+      "finished": true,
+      "reason": "last",
+      "winners": [
+        0
+      ],
+      "trades": 4,
+      "proposals": 4,
+      "rejected": 0,
+      "builds": 39,
+      "firstGroup": 11,
+      "firstBuild": 11,
+      "maxGroups": 8
+    },
+    {
+      "seed": 11,
+      "n": 4,
+      "trade": true,
+      "style": "mixed",
+      "steps": 446,
+      "round": 41,
+      "finished": true,
+      "reason": "last",
+      "winners": [
+        0
+      ],
+      "trades": 1,
+      "proposals": 1,
+      "rejected": 0,
+      "builds": 20,
+      "firstGroup": 11,
+      "firstBuild": 11,
+      "maxGroups": 2
+    },
+    {
+      "seed": 12,
+      "n": 4,
+      "trade": true,
+      "style": "mixed",
+      "steps": 626,
+      "round": 54,
+      "finished": true,
+      "reason": "last",
+      "winners": [
+        0
+      ],
+      "trades": 2,
+      "proposals": 2,
+      "rejected": 0,
+      "builds": 51,
+      "firstGroup": 4,
+      "firstBuild": 4,
+      "maxGroups": 4
+    },
+    {
+      "seed": 13,
+      "n": 4,
+      "trade": true,
+      "style": "mixed",
+      "steps": 512,
+      "round": 47,
+      "finished": true,
+      "reason": "last",
+      "winners": [
+        3
+      ],
+      "trades": 1,
+      "proposals": 1,
+      "rejected": 0,
+      "builds": 23,
+      "firstGroup": 8,
+      "firstBuild": 8,
+      "maxGroups": 3
+    },
+    {
+      "seed": 14,
+      "n": 4,
+      "trade": true,
+      "style": "mixed",
+      "steps": 802,
+      "round": 80,
+      "finished": true,
+      "reason": "time",
+      "winners": [
+        3
+      ],
+      "trades": 2,
+      "proposals": 2,
+      "rejected": 0,
+      "builds": 25,
+      "firstGroup": 14,
+      "firstBuild": 14,
+      "maxGroups": 3
+    },
+    {
+      "seed": 15,
+      "n": 4,
+      "trade": true,
+      "style": "mixed",
+      "steps": 560,
+      "round": 47,
+      "finished": true,
+      "reason": "last",
+      "winners": [
+        1
+      ],
+      "trades": 0,
+      "proposals": 0,
+      "rejected": 0,
+      "builds": 49,
+      "firstGroup": 6,
+      "firstBuild": 6,
+      "maxGroups": 7
+    },
+    {
+      "seed": 16,
+      "n": 4,
+      "trade": true,
+      "style": "mixed",
+      "steps": 845,
+      "round": 80,
+      "finished": true,
+      "reason": "time",
+      "winners": [
+        1
+      ],
+      "trades": 5,
+      "proposals": 5,
+      "rejected": 0,
+      "builds": 48,
+      "firstGroup": 9,
+      "firstBuild": 9,
+      "maxGroups": 7
+    },
+    {
+      "seed": 17,
+      "n": 4,
+      "trade": true,
+      "style": "mixed",
+      "steps": 777,
+      "round": 64,
+      "finished": true,
+      "reason": "last",
+      "winners": [
+        1
+      ],
+      "trades": 4,
+      "proposals": 4,
+      "rejected": 0,
+      "builds": 73,
+      "firstGroup": 20,
+      "firstBuild": 20,
+      "maxGroups": 5
+    },
+    {
+      "seed": 18,
+      "n": 4,
+      "trade": true,
+      "style": "mixed",
+      "steps": 596,
+      "round": 53,
+      "finished": true,
+      "reason": "last",
+      "winners": [
+        2
+      ],
+      "trades": 3,
+      "proposals": 3,
+      "rejected": 0,
+      "builds": 61,
+      "firstGroup": 7,
+      "firstBuild": 7,
+      "maxGroups": 6
+    },
+    {
+      "seed": 19,
+      "n": 4,
+      "trade": true,
+      "style": "mixed",
+      "steps": 636,
+      "round": 53,
+      "finished": true,
+      "reason": "last",
+      "winners": [
+        2
+      ],
+      "trades": 3,
+      "proposals": 3,
+      "rejected": 0,
+      "builds": 48,
+      "firstGroup": 19,
+      "firstBuild": 19,
+      "maxGroups": 6
+    },
+    {
+      "seed": 20,
+      "n": 4,
+      "trade": true,
+      "style": "mixed",
+      "steps": 859,
+      "round": 80,
+      "finished": true,
+      "reason": "time",
+      "winners": [
+        3
+      ],
+      "trades": 4,
+      "proposals": 4,
+      "rejected": 0,
+      "builds": 36,
+      "firstGroup": 14,
+      "firstBuild": 14,
+      "maxGroups": 4
+    }
+  ],
+  "limitations": "20 seeds per arm; simple trade heuristics, no human behavior claim; 80 rounds; mixed seat profiles not randomized."
+}
