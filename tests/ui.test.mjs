@@ -81,7 +81,7 @@ console.log("PASS",uxTests(E,V),"UX lifecycle assertions");
 
 function focusTests(E,V,BOARD){
  let n=0;const check=(x,m)=>{if(!x)throw Error(m);n++};
- const s=E.start(["A","B"],11),p=s.players[s.turn];p.position=35;
+ const s=E.start(["A","B"],11),p=s.players[s.turn];p.position=35;s.phase="manage";
  const html=(ui={})=>V.renderGame(s,2,null,"",null,ui);
  check(V.locationContext(s).field.id===35,"actual position not inspected");
  check(html().includes("AKTUALNA POZYCJA • 35"),"position displayed");
@@ -170,3 +170,37 @@ function cameraFlowTests(E,V,BOARD){
  return n;
 }
 console.log("PASS",cameraFlowTests(E,V,BOARD),"board-first camera assertions");
+
+function playtestCleanup(E,V){
+ let n=0;const check=(x,m)=>{if(!x)throw Error(m);n++};
+ const s=E.start(["A","B"],11),p=s.players[s.turn];
+ let h=V.renderGame(s,1);
+ check(!h.includes("AKTUALNA POZYCJA"),"no duplicate start before roll");
+ check(!h.includes("Rzuć dwiema kostkami"),"no duplicate roll instruction");
+ check(h.includes('data-action="roll"'),"roll accessible");
+ check(!h.includes('>Szczegóły</button>'),"no redundant details action");
+ check(h.includes("Karty (0)"),"inventory count");
+ p.position=15;s.phase="purchase";s.pending={id:p.id,field:15};h=V.renderGame(s,15);
+ check(h.includes("properties/15.webp"),"purchase art");
+ check(h.includes('data-action="purchase"'),"purchase action");
+ p.held=["A16","K16"];s.phase="manage";s.pending=null;
+ const draw={type:"draw",seq:++s.eventSeq,id:p.id,card:"A16"};s.events.push(draw);
+ h=V.renderGame(s,15,null,"",null,{draws:[draw],tab:"cards"});
+ check(h.includes("Karta automatycznie zachowana"),"held notice");
+ check(h.includes("Zachowaj i zamknij"),"clear hold acknowledgement");
+ check(h.includes("Karty (2)"),"inventory count updated");
+ check(h.includes('class="panel cards-panel">'),"inventory visible");
+ check(V.heldCards(s,p.id).includes("events/A16.webp")&&V.heldCards(s,p.id).includes("events/K16.webp"),"both actual held cards");
+ check(!V.heldCards(s,p.id).includes('data-action="leaveCard"'),"no invalid use");
+ s.phase="roll";p.waiting=true;
+ check(V.heldCards(s,p.id).includes('data-action="leaveCard"'),"valid service use");
+ s.phase="shield";s.pending={from:p.id,to:null,amount:75,shield:"K16"};
+ check(V.heldCards(s,p.id).includes('data-action="shieldYes"'),"valid shield use");
+ s.phase="manage";s.pending=null;p.position=3;
+ h=V.renderGame(s,3,null,"",null,{draws:[draw]});
+ check(!h.includes('class="location-panel"'),"no duplicate event location");
+ check(!h.includes("Pokaż / ukryj kartę"),"event always visible");
+ check(V.renderGame(s,3,null,"",null,{tab:"field"}).includes("Wróć do tury"),"field inspect return");
+ return n;
+}
+console.log("PASS",playtestCleanup(E,V),"playtest cleanup assertions");
