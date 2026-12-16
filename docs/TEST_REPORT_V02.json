@@ -1,0 +1,47 @@
+{
+  "games": 180,
+  "commands": 113397,
+  "cards": 32,
+  "groups": [
+    {
+      "n": 2,
+      "games": 60,
+      "last": 27,
+      "time": 33,
+      "avgRounds": 71.95,
+      "winsByInitialSeat": {
+        "0": 28,
+        "1": 32
+      }
+    },
+    {
+      "n": 3,
+      "games": 60,
+      "last": 14,
+      "time": 46,
+      "avgRounds": 76.03,
+      "winsByInitialSeat": {
+        "0": 20,
+        "1": 19,
+        "2": 21
+      }
+    },
+    {
+      "n": 4,
+      "games": 60,
+      "last": 12,
+      "time": 48,
+      "avgRounds": 75.47,
+      "winsByInitialSeat": {
+        "0": 10,
+        "1": 15,
+        "2": 20,
+        "3": 15
+      }
+    }
+  ],
+  "scenarioAssertions": 20,
+  "roundLimit": 80,
+  "execution": "V8 with repository source loaded directly; Node CI pending",
+  "strategy": "Bots purchase, auction, upgrade, liquidate; no voluntary trade in simulation."
+}
