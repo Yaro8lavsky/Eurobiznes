@@ -1,5 +1,5 @@
 import * as E from "../src/engine.mjs";
-import {actor,renderGame,renderSetup,commandFrom,freshDraws,replayFrames,renderReplay,renderReplayFrame} from "./view.mjs";
+import {actor,renderGame,renderSetup,commandFrom,freshDraws,replayFrames,renderReplay,renderReplayFrame,renderLanding} from "./view.mjs";
 const app=document.querySelector("#app");
 const KEY="watisbiznes.local.v04";
 let state=null,selected=1,partner=null,count=2,error="",deadline=null,storageWarning="";
@@ -18,14 +18,15 @@ function tick(){
  if(el){const n=remaining();el.textContent=n===0?"Kończymy rundę":Math.floor(n/60)+":"+String(n%60).padStart(2,"0")}
 }
 function render(){
- app.innerHTML=state?renderGame(state,selected,partner,error||storageWarning,remaining(),ui):renderSetup(count,error,!!readSaved());
+ app.innerHTML=state?(ui.landing&&state.phase!=="finished"?renderLanding(state,ui,error||storageWarning):renderGame(state,selected,partner,error||storageWarning,remaining(),ui)):renderSetup(count,error,!!readSaved());
 }
 function finishReplay(){
  if(timer!==null)clearTimeout(timer);timer=null;playback=null;render();tick();
- if(window.matchMedia?.("(max-width: 850px)")?.matches)app.querySelector(".decision")?.scrollIntoView?.({block:"start"});
- app.querySelector(".decision .primary:not(:disabled)")?.focus?.({preventScroll:true});
+ if(!ui.landing&&window.matchMedia?.("(max-width: 850px)")?.matches)app.querySelector(".decision")?.scrollIntoView?.({block:"start"});
+ app.querySelector(".landing-actions .primary:not(:disabled), .decision .primary:not(:disabled)")?.focus?.({preventScroll:true});
 }
 function play(before,frames){
+ frames=frames.filter(f=>!["cardBack","cardFront","land"].includes(f.kind));
  if(!frames.length||window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches){render();tick();return;}
  playback={before,frames,index:0};app.innerHTML=renderReplay(before,frames[0]);app.querySelector('[data-action="skipReplay"]')?.focus?.();
  const advance=()=>{if(!playback)return;const next=++playback.index;if(next>=frames.length){finishReplay();return;}const content=app.querySelector("[data-replay-content]");if(!content){finishReplay();return;}content.innerHTML=renderReplayFrame(before,frames[next]);timer=setTimeout(advance,frames[next].ms);};
@@ -37,6 +38,7 @@ function dispatch(cmd){
  state=E.act(state,actor(state),cmd);error="";
  ui.draws=freshDraws(state,before);
  ui.events=state.events.filter(e=>e.seq>before);
+ ui.landing=state.phase!=="finished"&&(["purchase","auction"].includes(state.phase)||ui.events.some(e=>["land","draw","service","roll","buy"].includes(e.type))||(ui.landing&&["target","shield","debt"].includes(state.phase)));
  if(state.phase==="debt")ui.tab="assets";else if(["upgrade","sell","mortgage","redeem","liquidateGroup"].includes(cmd.type)&&state.phase==="manage")ui.tab="assets";else ui.tab="turn";
  const moved=state.events.filter(e=>e.seq>before&&e.type==="land").at(-1);
  if(moved)selected=moved.field;
@@ -51,8 +53,9 @@ app.addEventListener("click",ev=>{
   const action=el.dataset.action;
   if(action==="skipReplay"){if(playback)finishReplay();return}
   if(playback)return;
+  if(action==="closeLanding"||action==="landingAssets"){ui.landing=false;ui.tab=action==="landingAssets"?"assets":"turn";render();return}
   if(action==="reset"){reset();return}
-  if(action==="resume"){const saved=readSaved();if(!saved)throw Error("Brak poprawnego zapisu.");state=saved.state;deadline=saved.deadline;selected=saved.selected??1;error="";ui={tab:state.phase==="debt"?"assets":"turn",draws:[],zoom:false};render();tick();return}
+  if(action==="resume"){const saved=readSaved();if(!saved)throw Error("Brak poprawnego zapisu.");state=saved.state;deadline=saved.deadline;selected=saved.selected??1;error="";ui={tab:state.phase==="debt"?"assets":"turn",draws:[],zoom:false,landing:["purchase","auction"].includes(state.phase)};render();tick();return}
   if(!state)return;
   if(action==="inspect"){selected=Number(el.dataset.field);error="";ui.tab="field";render();return}
   if(action==="tab"){if(["turn","field","assets","log"].includes(el.dataset.tab)){ui.tab=el.dataset.tab;render()}return}
@@ -84,5 +87,5 @@ app.addEventListener("submit",ev=>{
   if(form.dataset.form==="trade"){const side=k=>({cash:Number(fd.get(k+"Cash")),fields:fd.getAll(k+"Field").map(Number),cards:fd.getAll(k+"Card")});dispatch({type:"offer",to:Number(form.dataset.partner),give:side("give"),take:side("take"),credit:Number(fd.get("credit")||0)})}
  }catch(e){error=e.message;render()}
 });
-app.addEventListener("keydown",ev=>{if(playback&&ev.key==="Escape"){ev.preventDefault();finishReplay()}});
+app.addEventListener("keydown",ev=>{if(ev.key==="Escape"){if(playback){ev.preventDefault();finishReplay()}else if(ui.landing){ev.preventDefault();ui.landing=false;render()}}});
 render();setInterval(tick,1000);
