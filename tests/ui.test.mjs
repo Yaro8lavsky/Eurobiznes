@@ -138,3 +138,17 @@ function replayTests(E,V){
  return n;
 }
 console.log("PASS",replayTests(E,V),"replay assertions");
+
+function landingTests(E,V,BOARD){
+ let n=0;const check=(x,m)=>{if(!x)throw Error(m);n++};
+ const s=E.start(["A","B"],11),p=s.players[s.turn];s.phase="manage";
+ for(const f of BOARD){p.position=f.id;const h=V.renderLanding(s);check(h.includes("landing-dialog")&&h.includes("landing-title"),"modal "+f.id);check(h.includes(f.name),"correct name "+f.id);check(s.assets[f.id]?h.includes("properties/"+String(f.id).padStart(2,"0")+".webp"):h.includes("landing-tile"),"correct art "+f.id)}
+ p.position=35;s.phase="purchase";s.pending={id:p.id,field:35};let h=V.renderLanding(s);check(h.includes('data-action="purchase"')&&h.includes('data-action="auction"'),"purchase decisions");check(h.includes("320 W"),"actual price");check(h.includes("properties/35.webp"),"actual art");p.cash=1;check(/data-action="purchase"[^>]*disabled/.test(V.renderLanding(s)),"cannot buy without cash");p.cash=1500;
+ s.phase="auction";s.pending={actor:1-p.id,field:35,bid:10,leader:null,eligible:[0,1]};check(V.renderLanding(s).includes('data-form="bid"'),"auction controls");
+ s.phase="manage";s.pending=null;p.position=3;let events=[{type:"land",id:p.id,field:3},{type:"draw",id:p.id,card:"K02"},{type:"payment",from:p.id,to:null,amount:100}];h=V.renderLanding(s,{events});check(h.includes("events/K02.webp")&&h.includes("100 W"),"event art and actual amount");check(!h.includes("landing-tile"),"event card is primary");check(h.includes('data-action="end"'),"continue after event");check(h.includes('data-action="closeLanding"'),"return to board");
+ p.position=35;h=V.renderLanding(s,{events});check(h.includes("events/K02.webp")&&h.includes("properties/35.webp"),"chain card and destination");check(h.includes("Pole zdarzenia:"),"origin displayed");
+ s.phase="debt";s.pending={from:p.id,to:null,amount:2000};check(V.renderLanding(s).includes('data-action="landingAssets"'),"debt asset escape");
+ s.phase="finished";s.pending=null;check(V.renderLanding(s)==="","no final modal");
+ return n;
+}
+console.log("PASS",landingTests(E,V,BOARD),"landing card assertions");
