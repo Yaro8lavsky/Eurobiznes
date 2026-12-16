@@ -74,18 +74,18 @@ export function replayFrames(before,after){
  let dice=null,card=null;
  const add=(kind,id,ms,extra={})=>frames.push({kind,id,ms,positions:[...positions],...extra});
  for(const e of after.events.filter(e=>e.seq>before.eventSeq)){
-  if(e.type==="roll"){dice=e.dice;card=null;add("rolling",e.id,360);add("dice",e.id,480,{dice:[...dice]});}
+  if(e.type==="roll"){dice=e.dice;card=null;add("rolling",e.id,200);add("dice",e.id,360,{dice:[...dice]});}
   else if(e.type==="draw"){card=CARDS[e.card];add("cardBack",e.id,280,{card:e.card});add("cardFront",e.id,850,{card:e.card});}
   else if(e.type==="move"){
    const from=positions[e.id],to=e.position,forward=(to-from+40)%40;
    let steps=card?.effect==="back"?-card.args[0]:card?.effect==="nextControl"?forward:!card&&dice&&forward===dice[0]+dice[1]?forward:0;
    if(steps&&((from-1+steps+40)%40)+1===to){
-    const ms=Math.max(65,Math.min(135,Math.floor(1600/Math.abs(steps))));
+    const ms=Math.max(45,Math.min(85,Math.floor(950/Math.abs(steps))));
     for(let i=1;i<=Math.abs(steps);i++){positions[e.id]=((from-1+i*Math.sign(steps)+40)%40)+1;add("move",e.id,ms,{step:i,total:Math.abs(steps),back:steps<0});}
    }else{positions[e.id]=to;add("transfer",e.id,380);}
    dice=null;card=null;
   }else if(e.type==="service"){positions[e.id]=11;add("service",e.id,650);dice=null;card=null;}
-  else if(e.type==="land"){add("land",e.id,350);}
+  else if(e.type==="land"){add("land",e.id,160);}
  }
  return frames;
 }
@@ -149,6 +149,34 @@ function decision(s){
  case "finished":prompt="Wygrywa: "+s.winners.map(q=>name(s,q)).join(", ")+". Wynik wg majątku netto.";actions=button("Nowa gra","reset");break;
  }
  return `<h2>${esc(LABELS[s.phase])}</h2><p><strong>${id===null?"Wynik końcowy":esc(p.name)}</strong></p><p>${esc(prompt)}</p><div class="actions">${actions}</div>`;
+}
+// Landing is a persistent decision, not a timed animation.
+export function landingContext(s,ui={}){
+ if(s.phase==="finished")return null;
+ const events=ui.events??[],id=s.turn,p=s.players[id];
+ const lands=events.filter(e=>e.type==="land"&&e.id===id);
+ const field=R.field(["purchase","auction"].includes(s.phase)?s.pending.field:p.position);
+ const cards=events.filter(e=>e.type==="draw"&&CARDS[e.card]);
+ const cash=events.filter(e=>["gain","payment"].includes(e.type));
+ const origin=lands.at(-1)?.field??field.id;
+ return {field,origin,cards,cash,id};
+}
+function tileArt(f,a){
+ if(a)return '<img class="landing-hero" src="'+propertyImage(f.id)+'" alt="Karta: '+esc(f.name)+'">';
+ const [x,y,w,h]=BOARD_RECTS[f.id-1],r=w-x,b=h-y;
+ return '<svg class="landing-tile" viewBox="'+[x,y,r,b].join(" ")+'" role="img" aria-label="'+esc(f.name)+'"><image href="'+ASSET+'board.webp" width="1248" height="1248"/></svg>';
+}
+export function renderLanding(s,ui={},error=""){
+ const c=landingContext(s,ui);if(!c)return "";
+ const f=c.field,a=s.assets[f.id],who=actor(s),p=s.players[who];
+ const status=a?(a.owner===null?"Wolna nieruchomość":a.owner===c.id?"Nieruchomość gracza w turze":"Właściciel: "+name(s,a.owner))+(a.mortgaged?" • hipoteka":""):({start:"START",wait:s.players[c.id].waiting?"Oczekujesz na serwis":"Tylko odwiedziny",parking:"Darmowy postój",failure:"AWARIA",control:"KONTROLA",tax:"Opłata do banku",goWait:"Przejście na serwis"})[f.type]??"Pole specjalne";
+ const stats=a&&a.owner===null?'<div class="landing-stats"><div><small>Cena zakupu</small><strong>'+money(f.price)+'</strong></div>'+(f.type==="station"?'<div><small>Utarg podstawowy</small><strong>'+money(f.rents[0])+'</strong></div>':"")+'<div><small>Gotówka gracza</small><strong>'+money(p.cash)+'</strong></div></div>':"";
+ const cards=c.cards.map(e=>'<article class="landing-drawn"><strong>'+esc(CARDS[e.card].title)+'</strong><img class="landing-event" src="'+ASSET+'events/'+esc(e.card)+'.webp" alt="'+esc(CARDS[e.card].title)+'"></article>').join("");
+ const sameEvent=c.cards.length&&["failure","control"].includes(f.type);
+ const origin=c.origin!==f.id?'<p class="landing-origin">Pole zdarzenia: '+esc(R.field(c.origin).name)+' → '+esc(f.name)+'</p>':"";
+ const effects=c.cash.map(e=>'<li class="'+(e.type==="gain"||e.to===c.id?"cash-in":"cash-out")+'">'+esc(eventText(s,e))+'</li>').join("");
+ const canManage=["manage","debt"].includes(s.phase);
+ return '<section class="landing-screen" role="dialog" aria-modal="true" aria-labelledby="landing-title"><div class="landing-dialog" style="--landing-accent:'+(GROUPS[f.group]??"#4c6542")+'"><header class="landing-header"><div><small>RUNDA '+s.round+' • '+esc(name(s,s.turn))+' • POLE '+f.id+'</small><h1 id="landing-title">'+esc(f.name)+'</h1><p>'+esc(status)+'</p></div>'+button("Plansza","closeLanding")+'</header><div class="landing-body">'+(error?'<p class="error" role="alert">'+esc(error)+'</p>':"")+origin+cards+(!sameEvent?tileArt(f,a):"")+stats+(effects?'<ul class="landing-effects">'+effects+'</ul>':"")+'</div><div class="landing-actions">'+decision(s)+(canManage?button(s.phase==="debt"?"Zarządzaj majątkiem, aby spłacić":"Majątek i handel","landingAssets"):"")+'</div></div></section>';
 }
 function describeSide(x){return [x.cash?money(x.cash):"",...x.fields.map(f=>R.field(f).name),...x.cards.map(c=>CARDS[c].title)].filter(Boolean).join(", ")||"nic"}
 function upgradeHint(s,f,id){
