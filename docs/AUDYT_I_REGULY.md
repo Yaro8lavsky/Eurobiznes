@@ -46,3 +46,6 @@ Status: decyzje robocze dla wersji cyfrowej; nie są dowodem zakończonych test�
 - Awaryjna likwidacja grupy w fazie niespłaconego długu: jeżeli grupa posiada Premium i bank ma mniej niż 4 zwykłe modernizacje, właściciel może jednorazowo sprzedać wszystkie ulepszenia tej grupy za połowę ich łącznego kosztu. Zapobiega blokadzie płynności przez wyczerpanie znaczników. Nie zmienia cen ani zwykłej ścieżki sprzedaży.
 - Przy bankructwie przymusowa likwidacja ulepszeń za połowę kosztu nie wymaga dostępności znaczników; przy możliwości pełnej spłaty z majątku bankructwo jest niedozwolone.
 - Limit rund w testach jest techniczny i nie oznacza 90 minut. Zakończenie czasowe wywołuje wyłącznie zaufany serwer w przyszłym adapterze online.
+
+## Aktualizacja v0.4 – nadrzędna
+Wiążąca instrukcja: `INSTRUKCJA_GRACZA_V04.md`. Zastępuje wcześniejsze ustalenia dotyczące limitu znaczników, aukcji, budowy, dobrowolnego handlu hipotecznego i bankructwa wobec banku. Raport testowy: `TEST_REPORT_V04.json`.
