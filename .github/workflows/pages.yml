@@ -38,6 +38,11 @@ jobs:
           for folder in properties events backs tokens; do
             cp assets/watis/"$folder"/*.webp _site/assets/watis/"$folder"/
           done
+          if [ -f assets/watis/effects/awaria.mp4 ]; then
+            mkdir -p _site/assets/watis/effects
+            cp assets/watis/effects/awaria.mp4 _site/assets/watis/effects/
+            sed -i 's|id="app"|id="app" data-awaria-effect="1"|' _site/index.html
+          fi
           test "$(find _site/assets/watis -type f -name '*.webp' | wc -l)" -eq 68
           test -f _site/assets/watis/tokens/udt.webp
           touch _site/.nojekyll
