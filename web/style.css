@@ -122,3 +122,10 @@ body:has(#app.game-running)>header{display:none}
 .finance-ok{width:100%;min-height:48px;margin-top:12px;font-size:17px}
 @keyframes finance-in{from{transform:translateY(12px);opacity:0}to{transform:translateY(0);opacity:1}}
 @media(prefers-reduced-motion:reduce){.finance-dialog{animation:none}}
+
+/* Read one event at a time; the final property is not shown before its turn. */
+.checkpoint-host:empty{display:none}
+.turn-card-dialog{width:min(100%,440px);padding:10px;max-height:92dvh}
+.turn-event-art{display:block;width:auto;max-width:100%;max-height:72dvh;height:auto;margin:auto;object-fit:contain}
+.turn-card-dialog .finance-ok{margin-top:8px}
+#app:has(>.finance-overlay) .decision{visibility:hidden}
