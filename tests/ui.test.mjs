@@ -289,3 +289,17 @@ function chronologyTests(E,V){
  return n;
 }
 console.log("PASS",chronologyTests(E,V),"chronological checkpoint assertions");
+
+function effectTests(V){
+ let n=0;const check=(x,m)=>{if(!x)throw Error(m);n++};
+ const f={kind:"cardBack",card:"A07"};
+ check(V.effectForFrame(f)===null,"absent asset fallback");
+ check(V.effectForFrame(f,true).ms===1800,"short effect");
+ check(V.renderTurnEffect(f,true).includes("effects/awaria.mp4"),"canonical asset path");
+ check(V.renderTurnEffect(f,true).includes("muted autoplay playsinline"),"mobile muted playback");
+ check(V.renderTurnEffect(f,false)==="","no missing asset request");
+ check(V.effectForFrame({kind:"cardBack",card:"K02"},true)===null,"no wrong deck effect");
+ check(V.effectForFrame({kind:"cardAck",card:"A07"},true)===null,"card remains independent");
+ return n;
+}
+console.log("PASS",effectTests(V),"optional animation assertions");
