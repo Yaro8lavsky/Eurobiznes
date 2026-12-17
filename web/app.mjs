@@ -1,5 +1,5 @@
 import * as E from "../src/engine.mjs";
-import {actor,renderGame,renderSetup,commandFrom,freshDraws,replayFrames,cameraFor,boardFrame,inlineReplayStatus,financialNotices,isCheckpoint,renderTurnCheckpoint} from "./view.mjs?v=076";
+import {actor,renderGame,renderSetup,commandFrom,freshDraws,replayFrames,cameraFor,boardFrame,inlineReplayStatus,financialNotices,isCheckpoint,renderTurnCheckpoint,effectForFrame,renderTurnEffect} from "./view.mjs?v=077";
 const app=document.querySelector("#app");
 const KEY="watisbiznes.local.v04";
 let state=null,selected=1,partner=null,count=2,error="",deadline=null,storageWarning="";
@@ -50,12 +50,13 @@ function play(before,frames){
   const c=reduced||["rolling","dice"].includes(frame.kind)?{scale:1,x:0,y:0}:cameraFor(frame.positions[frame.id],frame.kind==="move"?1.5:2.1);
   stage.style.setProperty("--cam-scale",c.scale);stage.style.setProperty("--cam-x",c.x+"%");stage.style.setProperty("--cam-y",c.y+"%");
   hud.innerHTML=inlineReplayStatus(before,frame);
-  host.innerHTML=isCheckpoint(frame)?renderTurnCheckpoint(state,frame):"";
+  host.innerHTML=isCheckpoint(frame)?renderTurnCheckpoint(state,frame):renderTurnEffect(frame,app.dataset.awariaEffect==="1"&&!reduced);
+  const video=host.querySelector("video");if(video){video.addEventListener("error",()=>{video.closest(".turn-effect")?.remove()},{once:true});}
   for(const child of app.children)if(child!==host)child.inert=isCheckpoint(frame);
   if(isCheckpoint(frame))host.querySelector(".finance-ok")?.focus({preventScroll:true});
   return true;
  };
- const delay=f=>f.kind==="cardBack"?180:f.kind==="move"?Math.min(f.ms,95):f.kind==="land"?350:Math.min(f.ms,380);
+ const delay=f=>effectForFrame(f,app.dataset.awariaEffect==="1"&&!reduced)?.ms??(f.kind==="cardBack"?180:f.kind==="move"?Math.min(f.ms,95):f.kind==="land"?350:Math.min(f.ms,380));
  const advance=(skip=false)=>{
   if(!playback||playback.paused)return;
   if(timer!==null)clearTimeout(timer);timer=null;
