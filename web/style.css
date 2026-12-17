@@ -129,3 +129,8 @@ body:has(#app.game-running)>header{display:none}
 .turn-event-art{display:block;width:auto;max-width:100%;max-height:72dvh;height:auto;margin:auto;object-fit:contain}
 .turn-card-dialog .finance-ok{margin-top:8px}
 #app:has(>.finance-overlay) .decision{visibility:hidden}
+
+/* Optional short AWARIA clip. The card still follows even when playback fails. */
+.turn-effect{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:1050;background:#18231d60;padding:16px}
+.turn-effect video{display:block;width:min(78vw,360px);max-height:65dvh;object-fit:contain;border-radius:12px;box-shadow:0 10px 24px #0005}
+@media(prefers-reduced-motion:reduce){.turn-effect{display:none}}
