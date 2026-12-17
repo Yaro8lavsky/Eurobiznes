@@ -69,26 +69,32 @@ export function visibleDice(s){
 }
 export function freshDraws(s,before){return s.events.filter(e=>e.seq>before&&e.type==="draw");}
 // Presentation only: replay the authoritative engine event stream.
-export function replayFrames(before,after){
+export function replayFrames(before,after,ordered=false){
  const frames=[],positions=before.players.map(p=>p.position);
- let dice=null,card=null;
+ let dice=null,card=null,startNotice=null;
+ const notices=ordered?new Map(financialNotices(before,after).map(n=>[n.seq,n])):new Map();
  const add=(kind,id,ms,extra={})=>frames.push({kind,id,ms,positions:[...positions],...extra});
  for(const e of after.events.filter(e=>e.seq>before.eventSeq)){
+  const notice=notices.get(e.seq);
+  if(notice){if(notice.kind==="start")startNotice=notice;else add("notice",notice.id,0,{seq:e.seq,notice});}
   if(e.type==="roll"){dice=e.dice;card=null;add("rolling",e.id,360);add("dice",e.id,480,{dice:[...dice]});}
-  else if(e.type==="draw"){card=CARDS[e.card];add("cardBack",e.id,280,{card:e.card});add("cardFront",e.id,850,{card:e.card});}
+  else if(e.type==="draw"){card=CARDS[e.card];add("cardBack",e.id,280,{card:e.card});add(ordered?"cardAck":"cardFront",e.id,ordered?0:850,{card:e.card,seq:e.seq,held:after.players[e.id].held.includes(e.card)});}
   else if(e.type==="move"){
    const from=positions[e.id],to=e.position,forward=(to-from+40)%40;
    let steps=card?.effect==="back"?-card.args[0]:card?.effect==="nextControl"?forward:!card&&dice&&forward===dice[0]+dice[1]?forward:0;
    if(steps&&((from-1+steps+40)%40)+1===to){
     const ms=Math.max(65,Math.min(135,Math.floor(1600/Math.abs(steps))));
-    for(let i=1;i<=Math.abs(steps);i++){positions[e.id]=((from-1+i*Math.sign(steps)+40)%40)+1;add("move",e.id,ms,{step:i,total:Math.abs(steps),back:steps<0});}
+    for(let i=1;i<=Math.abs(steps);i++){positions[e.id]=((from-1+i*Math.sign(steps)+40)%40)+1;add("move",e.id,ms,{step:i,total:Math.abs(steps),back:steps<0});if(startNotice&&positions[e.id]===1){add("notice",e.id,0,{seq:startNotice.seq,notice:startNotice});startNotice=null;}}
    }else{positions[e.id]=to;add("transfer",e.id,380);}
+   if(startNotice){add("notice",e.id,0,{seq:startNotice.seq,notice:startNotice});startNotice=null;}
    dice=null;card=null;
   }else if(e.type==="service"){positions[e.id]=11;add("service",e.id,650);dice=null;card=null;}
   else if(e.type==="land"){add("land",e.id,350);}
  }
+ if(startNotice)add("notice",startNotice.id,0,{seq:startNotice.seq,notice:startNotice});
  return frames;
 }
+export const isCheckpoint=f=>f?.kind==="notice"||f?.kind==="cardAck";
 const diceFace=n=>["⚀","⚁","⚂","⚃","⚄","⚅"][n-1]??"?";
 export function renderReplayFrame(before,frame){
  const p=before.players[frame.id],id=frame.positions[frame.id],f=R.field(id);
@@ -160,6 +166,12 @@ export function renderFinancePopup(s,notices=[]){
   const detail=positive?"Otrzymuje: "+name(s,n.id):name(s,n.id)+" płaci: "+name(s,n.to);
   return '<div class="finance-line '+(positive?"positive":"negative")+'"><strong>'+esc(heading)+'</strong><div class="finance-amount">'+(positive?"+":"−")+money(Math.abs(n.amount))+'</div><small>'+esc(detail)+'</small></div>';
  }).join("")+button("OK","ackFinance","",false,"primary finance-ok")+'</section></div>';
+}
+export function renderTurnCheckpoint(s,frame){
+ if(!isCheckpoint(frame))return "";
+ if(frame.kind==="notice")return renderFinancePopup(s,[frame.notice]).replace('data-action="ackFinance"','data-action="ackStep"');
+ const ev=CARDS[frame.card];if(!ev)return "";
+ return '<div class="finance-overlay"><section class="finance-dialog turn-card-dialog" role="dialog" aria-modal="true" aria-label="'+esc(ev.title)+'"><img class="turn-event-art" src="'+ASSET+'events/'+esc(frame.card)+'.webp" alt="'+esc(ev.title)+'">'+(frame.held?'<p>Karta zachowana automatycznie.</p>':"")+button(frame.held?"Zachowaj i dalej":"OK, dalej","ackStep","",false,"primary finance-ok")+'</section></div>';
 }
 export function locationContext(s,ui={}){
  const p=s.players[s.turn];if(!p||s.phase==="finished")return null;
@@ -272,7 +284,7 @@ export function renderGame(s,selected=1,partner=null,error="",remaining=null,ui=
  const nav=tabs.map(([key,label])=>`<button type="button" class="ux-tab ${key===tab?"chosen":""}" data-action="tab" data-tab="${key}" aria-pressed="${key===tab}">${label}</button>`).join("");
  const history=n=>s.events.slice(-n).reverse().map(e=>`<li>${esc(eventText(s,e))}</li>`).join("");
  const hide=key=>tab===key?"":" hidden";
- return `${error?`<p class="error" role="alert">${esc(error)}</p>`:""}<section class="panel players-panel ux-players" aria-label="Gracze"><div class="players">${ordered.map(p=>`<div class="player ${p.id===id?"active":""} ${p.bankrupt?"out":""}" style="--player:${COLORS[p.id]}"><div class="player-name">${tokenImage(p)}<strong>${esc(p.name)}</strong></div><div class="money">${money(p.cash)}</div><div class="muted">Netto ${money(R.netWorth(s,p.id))} • ${p.bankrupt?"Bankrut":p.waiting?"Serwis":esc(R.field(p.position).name)}</div></div>`).join("")}</div></section><div class="layout ux-layout" data-tab="${tab}" data-replaying="${!!ui.replaying}"><section class="panel board-panel ux-board"><div class="board-scroll ${ui.zoom?"zoomed":""} ${ui.focus&&!ui.zoom||ui.replaying?"camera-active":""}"${ui.replaying?" inert":""}><div class="camera-stage" style="${cameraAttrs(ui.zoom?null:ui.focus)}">${renderBoard(s,selected)}</div></div><div class="board-tools"><small>Runda ${s.round}</small>${button(ui.focus?"Cała plansza":ui.zoom?"Dopasuj":"Powiększ","zoom","",!!ui.replaying,"small-button")}</div><div class="live-board-hud">${ui.replaying?inlineReplayStatus(s,ui.frame):s.phase==="roll"?"":boardHud(s)}</div><label class="mobile-fields"${ui.replaying?" hidden":""}>Podgląd dowolnego pola<select data-change="field">${BOARD.map(f=>`<option value="${f.id}" ${f.id===selected?"selected":""}>${esc(f.id+". "+f.name)}</option>`).join("")}</select></label></section><div class="ux-side"${ui.replaying?" inert":""}><section class="panel decision${ui.reveal?" card-arrival":""}" aria-live="polite">${eventNotice(s,draws)}${locationPanel(s,ui)}${decision(s)}${s.phase==="debt"?button("Przejdź do majątku","tab",'data-tab="assets"',false,""):""}</section><nav class="ux-tabs" aria-label="Widoki gry">${nav}</nav><section class="panel selection"${hide("field")}>${details(s,selected)}${button("Wróć do tury","tab",'data-tab="turn"')}</section><section class="panel assets-panel"${hide("assets")}>${assets(s,id)}${id===null?"":groupPanel(s,id)+tradeForm(s,id,partner)}</section><section class="panel cards-panel"${hide("cards")}>${heldCards(s,id)}</section><section class="panel log-panel"${hide("log")}><h2>Dziennik zdarzeń</h2><ol class="log">${history(100)}</ol></section></div></div><div class="toolbar ux-toolbar"><strong>Runda ${s.round} • Tura: ${esc(name(s,s.turn))}</strong><span class="ticker">${remaining===null?"Tryb klasyczny":remaining<=0?"Kończymy rundę":Math.floor(remaining/60)+":"+String(remaining%60).padStart(2,"0")}</span><details class="game-menu"><summary>Opcje • v0.7.5</summary><div class="actions">${button("Zakończ po rundzie","timeEnd","",s.stopAfterRound||s.phase==="finished")}${button("Nowa gra","reset")}</div></details></div>${renderFinancePopup(s,ui.finance??[])}`;
+ return `${error?`<p class="error" role="alert">${esc(error)}</p>`:""}<section class="panel players-panel ux-players" aria-label="Gracze"><div class="players">${ordered.map(p=>`<div class="player ${p.id===id?"active":""} ${p.bankrupt?"out":""}" style="--player:${COLORS[p.id]}"><div class="player-name">${tokenImage(p)}<strong>${esc(p.name)}</strong></div><div class="money">${money(p.cash)}</div><div class="muted">Netto ${money(R.netWorth(s,p.id))} • ${p.bankrupt?"Bankrut":p.waiting?"Serwis":esc(R.field(p.position).name)}</div></div>`).join("")}</div></section><div class="layout ux-layout" data-tab="${tab}" data-replaying="${!!ui.replaying}"><section class="panel board-panel ux-board"><div class="board-scroll ${ui.zoom?"zoomed":""} ${ui.focus&&!ui.zoom||ui.replaying?"camera-active":""}"${ui.replaying?" inert":""}><div class="camera-stage" style="${cameraAttrs(ui.zoom?null:ui.focus)}">${renderBoard(s,selected)}</div></div><div class="board-tools"><small>Runda ${s.round}</small>${button(ui.focus?"Cała plansza":ui.zoom?"Dopasuj":"Powiększ","zoom","",!!ui.replaying,"small-button")}</div><div class="live-board-hud">${ui.replaying?inlineReplayStatus(s,ui.frame):s.phase==="roll"?"":boardHud(s)}</div><label class="mobile-fields"${ui.replaying?" hidden":""}>Podgląd dowolnego pola<select data-change="field">${BOARD.map(f=>`<option value="${f.id}" ${f.id===selected?"selected":""}>${esc(f.id+". "+f.name)}</option>`).join("")}</select></label></section><div class="ux-side"${ui.replaying?" inert":""}><section class="panel decision${ui.reveal?" card-arrival":""}" aria-live="polite">${eventNotice(s,draws)}${locationPanel(s,ui)}${decision(s)}${s.phase==="debt"?button("Przejdź do majątku","tab",'data-tab="assets"',false,""):""}</section><nav class="ux-tabs" aria-label="Widoki gry">${nav}</nav><section class="panel selection"${hide("field")}>${details(s,selected)}${button("Wróć do tury","tab",'data-tab="turn"')}</section><section class="panel assets-panel"${hide("assets")}>${assets(s,id)}${id===null?"":groupPanel(s,id)+tradeForm(s,id,partner)}</section><section class="panel cards-panel"${hide("cards")}>${heldCards(s,id)}</section><section class="panel log-panel"${hide("log")}><h2>Dziennik zdarzeń</h2><ol class="log">${history(100)}</ol></section></div></div><div class="toolbar ux-toolbar"><strong>Runda ${s.round} • Tura: ${esc(name(s,s.turn))}</strong><span class="ticker">${remaining===null?"Tryb klasyczny":remaining<=0?"Kończymy rundę":Math.floor(remaining/60)+":"+String(remaining%60).padStart(2,"0")}</span><details class="game-menu"><summary>Opcje • v0.7.6</summary><div class="actions">${button("Zakończ po rundzie","timeEnd","",s.stopAfterRound||s.phase==="finished")}${button("Nowa gra","reset")}</div></details></div>${ui.replaying?'<div class="checkpoint-host"></div>':ui.queue?.length?renderTurnCheckpoint(s,ui.queue[0]):renderFinancePopup(s,ui.finance??[])}`;
 }
 export function renderSetup(count=2,error="",saved=false){
  return `<section class="panel setup"><h1>Gra o przetrwanie na stacji</h1><p>Buduj sieć, kompletuj grupy i przeżyj kolejną kontrolę. Gra lokalna: gracze przekazują sobie urządzenie.</p>${error?`<p role="alert" class="error">${esc(error)}</p>`:""}${saved?button("Wznów zapisaną grę","resume","",false,"primary"):""}<form data-form="start"><label>Liczba graczy<select data-change="count">${[2,3,4].map(n=>`<option value="${n}" ${count===n?"selected":""}>${n}</option>`).join("")}</select></label>${Array.from({length:count},(_,i)=>`<label>Gracz ${i+1}<input name="name${i}" value="Gracz ${i+1}" required maxlength="30"></label>`).join("")}<label>Tryb<select name="mode"><option value="classic">Klasyczny (do bankructwa)</option><option value="time">90 minut + dokończenie rundy</option><option value="short">Testowy (20 rund)</option></select></label><label class="check"><span><input type="checkbox" name="quickStart"> Szybki start: 2 losowe nieruchomości kupione po cenie katalogowej przez każdego</span></label><button class="primary">Rozpocznij grę</button></form></section>`;
