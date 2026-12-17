@@ -255,3 +255,37 @@ function financeTests(E,V){
  return n;
 }
 console.log("PASS",financeTests(E,V),"finance feedback assertions");
+
+function chronologyTests(E,V){
+ let n=0;const check=(x,m)=>{if(!x)throw Error(m);n++};
+ let seedFound=false;
+ for(let seed=1;seed<100;seed++){
+  const b=E.start(["A","B"],seed),id=b.turn,d=E.act(b,id,{type:"roll"}).dice,total=d[0]+d[1];
+  if(total<8)continue;
+  seedFound=true;
+  for(const landing of [8,23]){
+   const s=E.start(["A","B"],seed);s.players[id].position=(landing-total-1+40)%40+1;
+   s.decks.A=["A07",...s.decks.A.filter(x=>x!=="A07")];
+   const end=E.act(s,id,{type:"roll"}),frames=V.replayFrames(s,end,true),q=frames.filter(V.isCheckpoint);
+   check(end.players[id].position===26&&end.phase==="purchase","real A07 destination");
+   check(q.map(f=>f.kind).join(",")===(landing===8?"notice,cardAck":"cardAck"),"correct chronology");
+   const card=frames.findIndex(f=>f.kind==="cardAck"),move=frames.findIndex(f=>f.kind==="transfer");
+   check(card<move,"card before transfer");
+   check(end.players[id].cash-s.players[id].cash===(landing===8?200:0),"actual start only");
+   if(landing===8)check(q[0].positions[id]===1&&q[0].notice.kind==="start","popup at START");
+   check(V.renderTurnCheckpoint(end,q.at(-1)).includes("events/A07.webp"),"actual card");
+   check(V.renderTurnCheckpoint(end,q.at(-1)).includes('data-action="ackStep"'),"acknowledgement only");
+   check(!V.renderTurnCheckpoint(end,q.at(-1)).includes("properties/26.webp"),"no destination card in popup");
+   check(V.renderGame(end,26,null,"",null,{queue:q}).includes("finance-overlay"),"resume checkpoint");
+   check(V.renderGame(end,26).includes("properties/26.webp"),"final property");
+  }
+  break;
+ }
+ check(seedFound,"real deterministic fixture");
+ const b=E.start(["A","B"],42),id=b.turn;
+ b.players[id].position=39;for(const f of Object.keys(b.assets))b.assets[f].owner=1-id;
+ const end=E.act(b,id,{type:"roll"}),frames=V.replayFrames(b,end,true);
+ check(frames.filter(V.isCheckpoint).filter(f=>f.kind==="notice").length===V.financialNotices(b,end).length,"all real finance once");
+ return n;
+}
+console.log("PASS",chronologyTests(E,V),"chronological checkpoint assertions");
